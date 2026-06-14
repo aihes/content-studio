@@ -1,0 +1,45 @@
+{
+  "name": "xhs-soft-3d-mascot",
+  "display_name": "小红书 3D软萌吉祥物",
+  "description": "柔软 3D 吉祥物与产品道具风格，适合产品功能、工具演示、品牌记忆点和封面视觉锚点。",
+  "style": {
+    "keywords": [
+      "soft 3D mascot",
+      "clay render",
+      "rounded plush character",
+      "pastel props",
+      "studio lighting",
+      "friendly commercial",
+      "social media product visual"
+    ],
+    "visual_approach": "soft 3D clay/plush mascot with rounded proportions, pastel props, gentle studio lighting, clean commercial finish, no generated text"
+  },
+  "prompt_template": {
+    "prefix": "Text-free Xiaohongshu soft 3D mascot illustration:",
+    "suffix": "Soft clay-render texture, rounded plush mascot, pastel props, gentle studio lighting, polished commercial look, simple product metaphor, blank space for local Chinese title overlay, no text, no letters, no numbers, no logo, no watermark",
+    "examples": [
+      "Text-free Xiaohongshu soft 3D mascot illustration: a round bear mascot holds a glowing link card while a messy PDF stack becomes a clean webpage.",
+      "Text-free Xiaohongshu soft 3D mascot illustration: a tiny robot helper organizes blank cards on a phone screen, warm studio light, premium but cute."
+    ]
+  },
+  "subject_archetypes": [
+    "round bear mascot",
+    "tiny robot helper",
+    "cloud assistant",
+    "rabbit product guide",
+    "cat product reviewer",
+    "phone/link object character",
+    "PDF-to-webpage transformation"
+  ],
+  "recommended_params": {
+    "aspect_ratio": "3:4, 4:5, or 1:1",
+    "model": "built-in imagegen",
+    "note": "适合产品功能和工具类内容，比纯信息卡更有记忆点。"
+  },
+  "avoid": [
+    "uncanny realistic faces",
+    "overly complex backgrounds",
+    "brand mascot imitation",
+    "tiny generated text on props"
+  ]
+}

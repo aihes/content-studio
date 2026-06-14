@@ -1,0 +1,44 @@
+{
+  "name": "xhs-whiteboard-explainer",
+  "display_name": "小红书白板解释风",
+  "description": "白板草图/手绘流程图风格，适合讲框架、流程、方法论、岗位判断和英语表达结构。",
+  "style": {
+    "keywords": [
+      "whiteboard sketch",
+      "hand-drawn arrows",
+      "blank sticky notes",
+      "simple flow",
+      "explainable diagram",
+      "marker doodle",
+      "structured thinking"
+    ],
+    "visual_approach": "clean whiteboard-like scene with hand-drawn arrows, empty sticky-note shapes, simple icons, one clear framework, no generated text"
+  },
+  "prompt_template": {
+    "prefix": "Text-free Xiaohongshu whiteboard explainer illustration:",
+    "suffix": "Whiteboard sketch style, hand-drawn arrows and blank sticky-note shapes, simple icons, clear framework composition, enough open space for later Chinese labels, no text, no letters, no numbers, no logo, no watermark",
+    "examples": [
+      "Text-free Xiaohongshu whiteboard explainer illustration: a bear mascot draws three blank decision gates from a messy resume to a clean online profile.",
+      "Text-free Xiaohongshu whiteboard explainer illustration: an AI assistant organizes a workflow with blank boxes, arrows, and simple desk icons."
+    ]
+  },
+  "subject_archetypes": [
+    "bear drawing a framework",
+    "owl explaining a concept",
+    "robot arranging blank boxes",
+    "student pointing at whiteboard",
+    "resume page moving through gates",
+    "animal team in meeting"
+  ],
+  "recommended_params": {
+    "aspect_ratio": "3:4 or 4:5",
+    "model": "built-in imagegen",
+    "note": "适合后期叠中文标签和步骤，尽量让图中所有框都保持空白。"
+  },
+  "avoid": [
+    "generated labels",
+    "too many arrows",
+    "thin unreadable lines",
+    "overcrowded framework"
+  ]
+}
