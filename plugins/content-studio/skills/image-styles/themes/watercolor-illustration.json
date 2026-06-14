@@ -1,0 +1,66 @@
+{
+  "name": "watercolor-illustration",
+  "display_name": "水彩插画",
+  "description": "柔和艺术的水彩插画风格，适合文艺内容、书籍封面、情感表达、知识总结图",
+  "default": true,
+  "default_note": "用户首选的博客配图风格，温暖有质感",
+
+  "style": {
+    "keywords": [
+      "watercolor",
+      "artistic",
+      "soft colors",
+      "dreamy",
+      "delicate",
+      "traditional art",
+      "pastel"
+    ],
+    "visual_approach": "soft flowing colors, artistic brushstrokes, dreamy atmosphere, delicate details, traditional watercolor painting aesthetic"
+  },
+
+  "prompt_template": {
+    "prefix": "水彩插画风格：",
+    "suffix": "柔和流动的色彩，艺术笔触，梦幻氛围，精致细节，传统水彩画风格，柔和色调，纸张纹理",
+    "chinese_note": "所有文字内容必须使用中文，面向华人用户",
+    "examples": [
+      "水彩插画风格：宁静的花园，樱花盛开。柔和的粉色和绿色，梦幻氛围，精致的笔触。",
+      "水彩插画风格：日出时的山景。流动的色彩，艺术风格，柔和的天空。",
+      "水彩插画风格信息图：知识总结，清晰的分区布局。柔和色调，艺术笔触，教育海报风格，中文标注。"
+    ]
+  },
+
+  "recommended_params": {
+    "aspect_ratio": "3:4",
+    "model": "poe",
+    "note": "3:4 适合书籍封面和海报；9:16 适合知识总结长图；POE 的艺术风格更自然"
+  },
+
+  "use_cases": [
+    "博客文章封面",
+    "知识总结图/信息图",
+    "诗歌、文学作品配图",
+    "节日贺卡",
+    "情感表达类内容",
+    "书籍封面",
+    "艺术海报",
+    "个人品牌配图"
+  ],
+
+  "tips": [
+    "使用 pastel（柔和）色调",
+    "添加 paper texture（纸张纹理）增加真实感",
+    "描述情感氛围：peaceful、romantic、nostalgic",
+    "自然主题最适合水彩风格",
+    "知识图可添加 infographic 布局元素"
+  ],
+
+  "subject_suggestions": [
+    "自然风景（山、海、森林、花园）",
+    "花卉植物",
+    "季节变化",
+    "城市街景",
+    "人物肖像",
+    "动物插画",
+    "知识总结/概念图解"
+  ]
+}

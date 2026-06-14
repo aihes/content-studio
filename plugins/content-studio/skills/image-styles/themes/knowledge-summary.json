@@ -1,0 +1,56 @@
+{
+  "name": "knowledge-summary",
+  "display_name": "知识总结图",
+  "description": "文章核心框架的可视化，信息图/思维导图风格，信息密度高，收藏价值",
+
+  "style": {
+    "keywords": [
+      "infographic",
+      "mind map",
+      "knowledge summary",
+      "information design",
+      "visual framework",
+      "educational"
+    ],
+    "visual_approach": "structured layout with clear hierarchy, connected elements showing relationships, clean lines and shapes, information-rich design"
+  },
+
+  "prompt_template": {
+    "prefix": "Knowledge summary infographic design:",
+    "suffix": "Structured layout, connected nodes and lines, clear visual hierarchy, information architecture, clean geometric shapes, professional infographic style, space for text labels",
+    "examples": [
+      "Knowledge summary infographic: Three pillar concept with connected elements. Clean layout, geometric shapes, professional design.",
+      "Knowledge summary infographic: Step-by-step process visualization. Flow chart style, clear arrows, modern aesthetic."
+    ]
+  },
+
+  "recommended_params": {
+    "aspect_ratio": "9:16",
+    "model": "gemini",
+    "note": "9:16 用于长图/手机阅读；2:3 用于海报"
+  },
+
+  "use_cases": [
+    "文章框架总结",
+    "知识体系可视化",
+    "方法论流程图",
+    "读书笔记图解",
+    "长图分享内容"
+  ],
+
+  "tips": [
+    "使用连接线展示关系",
+    "用形状区分不同层级",
+    "留出文字标签空间",
+    "保持视觉层次清晰",
+    "颜色不超过 4 种主色"
+  ],
+
+  "layout_types": {
+    "树状图": "hierarchical tree structure, branching nodes",
+    "流程图": "flow chart, step-by-step process",
+    "思维导图": "mind map, radiating from center",
+    "框架图": "framework, structured boxes",
+    "时间线": "timeline, chronological flow"
+  }
+}

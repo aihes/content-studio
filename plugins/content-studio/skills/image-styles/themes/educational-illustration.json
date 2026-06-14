@@ -1,0 +1,49 @@
+{
+  "name": "educational-illustration",
+  "display_name": "教育插画 - 概念故事化",
+  "description": "用友好、易懂的插画风格将复杂概念转化为视觉故事，适合学习材料、教程、知识分享",
+
+  "style": {
+    "keywords": [
+      "friendly illustration style",
+      "educational and approachable",
+      "clear visual storytelling",
+      "warm and inviting colors",
+      "simple but informative",
+      "concept visualization",
+      "easy to understand"
+    ],
+    "visual_approach": "cartoon-like but professional, clean lines, minimal details focused on key concepts"
+  },
+
+  "prompt_template": {
+    "prefix": "Educational illustration in friendly, approachable style:",
+    "suffix": "Clear visual storytelling, warm colors, simple and easy to understand, professional but friendly cartoon style, clean composition, concept-focused",
+    "examples": [
+      "Educational illustration in friendly style: How photosynthesis works shown as a plant factory with sun panels collecting energy. Clear storytelling, warm colors, simple and easy to understand.",
+      "Educational illustration in friendly style: The Internet explained as a city with buildings (servers) connected by roads (cables) and messengers (data packets) traveling between them."
+    ]
+  },
+
+  "recommended_params": {
+    "aspect_ratio": "16:9",
+    "model": "glm",
+    "note": "16:9 宽屏最适合教育内容，GLM 快速且经济；需要高清印刷时切换到 gemini + 4K"
+  },
+
+  "use_cases": [
+    "复杂技术概念可视化（如：区块链、量子计算、神经网络）",
+    "学习教程配图（如：编程概念、数学原理、科学过程）",
+    "知识分享内容（如：历史事件、经济学原理、哲学思想）",
+    "儿童教育材料（如：自然科学、社会常识、安全知识）",
+    "培训和演示文稿（如：流程说明、系统架构、操作指南）"
+  ],
+
+  "tips": [
+    "使用类比和隐喻：将抽象概念比作具体事物（如：CPU 像大脑，RAM 像工作台）",
+    "讲故事：用角色和场景来展示概念（如：数据像快递员在网络中传递）",
+    "分步骤：复杂流程可以拆成多个场景的系列图",
+    "添加标注：可以在 prompt 中要求「带有简单标签」来指示关键元素",
+    "保持简洁：避免过多细节，聚焦核心概念"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "sketch-handdrawn",
+  "display_name": "手绘素描",
+  "description": "自然的手绘素描风格，适合概念草图、设计稿、笔记配图",
+
+  "style": {
+    "keywords": [
+      "hand-drawn",
+      "sketch",
+      "pencil",
+      "ink",
+      "loose lines",
+      "concept art",
+      "artistic"
+    ],
+    "visual_approach": "pencil or ink drawing style, loose organic lines, artistic roughness, concept art aesthetic, white background, simple shading"
+  },
+
+  "prompt_template": {
+    "prefix": "Hand-drawn sketch style:",
+    "suffix": "Pencil or ink drawing, loose lines, artistic roughness, concept art style, white background, simple shading, organic strokes",
+    "examples": [
+      "Hand-drawn sketch style: Product design concept for a smart watch. Loose pencil lines, annotations, white background.",
+      "Hand-drawn sketch style: Architecture concept for modern house. Ink drawing style, cross-hatching shading."
+    ]
+  },
+
+  "recommended_params": {
+    "aspect_ratio": "4:3",
+    "model": "poe",
+    "note": "4:3 适合概念草图；白色背景便于叠加到文档"
+  },
+
+  "use_cases": [
+    "概念草图",
+    "设计稿",
+    "笔记配图",
+    "白板风格插图",
+    "头脑风暴可视化",
+    "产品原型"
+  ],
+
+  "tips": [
+    "指定 pencil（铅笔）或 ink（墨水）风格",
+    "添加 annotations（注释）增加设计感",
+    "使用 loose lines（放松线条）保持手绘感",
+    "white background 便于后期处理"
+  ],
+
+  "style_variations": {
+    "铅笔素描": "pencil sketch, graphite, soft shading",
+    "墨水线稿": "ink drawing, line art, cross-hatching",
+    "速写": "quick sketch, gestural lines, minimal detail",
+    "技术绘图": "technical drawing, precise lines, measurements"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "presentation-slide",
+  "display_name": "PPT 演示 - 专业商务",
+  "description": "专为 PPT 演示设计的专业视觉风格，清晰的层次结构，适合投影展示和商务场合",
+
+  "style": {
+    "keywords": [
+      "professional presentation style",
+      "clean business aesthetic",
+      "high contrast and clear hierarchy",
+      "suitable for projection",
+      "modern and minimalist",
+      "corporate professional",
+      "clear visual communication"
+    ],
+    "visual_approach": "clean, professional design with strong visual hierarchy, high contrast colors, plenty of white space, suitable for large screen projection"
+  },
+
+  "prompt_template": {
+    "prefix": "Professional presentation slide design with clean modern aesthetic:",
+    "suffix": "High contrast colors, clear visual hierarchy, minimal clutter, plenty of white space for text overlay, professional corporate style, suitable for business presentations and projection, clean composition, modern design, sharp and clear",
+    "examples": [
+      "Professional presentation slide design: Data analytics dashboard showing key metrics and trends. High contrast, clean hierarchy, white space for text.",
+      "Professional presentation slide design: Project timeline with milestones and phases clearly marked. Clean corporate style, suitable for projection."
+    ]
+  },
+
+  "recommended_params": {
+    "aspect_ratio": "16:9",
+    "model": "glm",
+    "note": "16:9 是标准 PPT 比例；GLM 快速生成用于草稿和迭代；Gemini 4K 用于最终高质量演示"
+  },
+
+  "use_cases": [
+    "业务汇报 PPT 配图（销售数据、业绩报告、市场分析）",
+    "产品介绍和演示（功能展示、架构图、用户界面）",
+    "项目进度和规划（时间线、里程碑、甘特图）",
+    "数据可视化（图表、仪表板、趋势分析）",
+    "流程说明（工作流程、系统架构、决策树）",
+    "培训和教学 PPT（课程内容、知识框架、步骤说明）",
+    "商业计划书（战略规划、竞争分析、财务预测）",
+    "会议演示（团队更新、季度总结、年度回顾）"
+  ],
+
+  "tips": [
+    "保持简洁：每张 PPT 一个核心观点，避免信息过载",
+    "高对比度：使用明确的色彩对比，确保投影时清晰可见",
+    "留白空间：预留足够空间用于添加文字和标题",
+    "清晰层次：用大小、颜色、位置区分信息层级",
+    "一致性：同一套 PPT 使用相同的视觉风格",
+    "图表优先：用图表、图示代替大段文字",
+    "专业配色：使用企业色或经典的商务配色（蓝、灰、白）",
+    "可读性：确保远距离也能看清关键信息"
+  ],
+
+  "ppt_specific_tips": [
+    "数据图表：要求明确标注轴标签、图例、数值",
+    "流程图：使用箭头和连接线清晰展示流程",
+    "对比展示：左右或上下对比两个概念/方案",
+    "时间线：横向或纵向展示项目进度和里程碑",
+    "层级结构：用金字塔、树状图展示组织或概念层次",
+    "要点总结：用图标配合关键词的形式",
+    "Before/After：展示改进前后的对比效果"
+  ],
+
+  "color_schemes": {
+    "corporate_blue": "深蓝 + 浅蓝 + 白色（专业、可信赖）",
+    "business_gray": "深灰 + 中灰 + 白色（沉稳、现代）",
+    "tech_modern": "蓝色 + 橙色 + 白色（科技、创新）",
+    "fresh_green": "绿色 + 白色 + 灰色（成长、环保）",
+    "vibrant_accent": "深色背景 + 亮色点缀（现代、时尚）"
+  }
+}

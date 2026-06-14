@@ -1,0 +1,56 @@
+{
+  "name": "handdrawn-warm",
+  "display_name": "手绘插画风格",
+  "description": "暖色调手绘风格，亲切有温度，差异化明显，个人特色强",
+
+  "style": {
+    "keywords": [
+      "hand-drawn",
+      "illustration",
+      "warm colors",
+      "friendly",
+      "personal",
+      "doodle",
+      "sketch"
+    ],
+    "visual_approach": "warm color palette, hand-drawn illustration style, friendly doodle elements, personal touch, approachable and warm atmosphere"
+  },
+
+  "prompt_template": {
+    "prefix": "Hand-drawn illustration in warm style:",
+    "suffix": "Warm color palette (orange, yellow, peach), friendly doodle elements, personal touch, soft lines, approachable atmosphere, cozy feel, handcrafted aesthetic",
+    "examples": [
+      "Hand-drawn illustration: Person thinking with light bulb. Warm colors, friendly style, cozy atmosphere.",
+      "Hand-drawn illustration: Team collaboration scene. Soft warm tones, doodle style, approachable feel."
+    ]
+  },
+
+  "recommended_params": {
+    "aspect_ratio": "4:5",
+    "model": "poe",
+    "note": "差异化明显，个人特色强"
+  },
+
+  "use_cases": [
+    "个人品牌配图",
+    "故事性内容",
+    "情感类文章",
+    "生活化主题",
+    "差异化视觉"
+  ],
+
+  "tips": [
+    "使用暖色调（橙、黄、桃色）",
+    "保持手绘的不完美感",
+    "添加小装饰元素（点点、线条）",
+    "人物形象保持统一风格",
+    "背景简洁不抢戏"
+  ],
+
+  "color_palettes": {
+    "暖橙": "orange, peach, cream",
+    "柔和粉": "pink, blush, warm white",
+    "阳光黄": "yellow, gold, cream",
+    "大地色": "brown, beige, terracotta"
+  }
+}

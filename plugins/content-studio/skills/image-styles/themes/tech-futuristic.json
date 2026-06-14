@@ -1,0 +1,56 @@
+{
+  "name": "tech-futuristic",
+  "display_name": "科技未来 - 未来主义风格",
+  "description": "展示未来科技的视觉风格，适合科技产品、创新概念展示",
+
+  "style": {
+    "keywords": [
+      "futuristic",
+      "holographic",
+      "neon",
+      "advanced technology",
+      "sci-fi",
+      "cyber aesthetic",
+      "glowing elements"
+    ],
+    "visual_approach": "sleek modern design with holographic elements, neon accents, dark background with glowing elements, advanced technology aesthetic"
+  },
+
+  "prompt_template": {
+    "prefix": "Futuristic technology visualization:",
+    "suffix": "Holographic elements, neon accents, clean lines, advanced technology aesthetic, blue and cyan color scheme, dark background with glowing elements, sci-fi inspired",
+    "examples": [
+      "Futuristic technology visualization: AI neural network visualization with data flowing through nodes. Holographic elements, neon blue accents, dark background.",
+      "Futuristic technology visualization: Smart city with connected IoT devices. Glowing data streams, holographic displays, cyber aesthetic."
+    ]
+  },
+
+  "recommended_params": {
+    "aspect_ratio": "16:9",
+    "model": "gemini",
+    "note": "16:9 适合科技博客和演示；深色背景突出发光元素"
+  },
+
+  "use_cases": [
+    "AI/科技产品介绍",
+    "创新概念展示",
+    "科技博客配图",
+    "产品发布会素材",
+    "技术白皮书插图",
+    "科技品牌视觉"
+  ],
+
+  "tips": [
+    "使用深色背景突出发光元素",
+    "蓝绿色系（blue, cyan, teal）最适合科技感",
+    "添加 holographic（全息）元素增加未来感",
+    "用 data streams（数据流）表现信息流动"
+  ],
+
+  "color_schemes": {
+    "经典科技": "blue, cyan, white on dark background",
+    "AI 紫色": "purple, violet, pink accents",
+    "矩阵绿": "matrix green on black",
+    "医疗科技": "teal, white, soft blue"
+  }
+}

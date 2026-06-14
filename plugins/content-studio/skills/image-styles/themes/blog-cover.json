@@ -1,0 +1,54 @@
+{
+  "name": "blog-cover",
+  "display_name": "文章封面图",
+  "description": "博客/公众号主图风格，渐变背景 + 标题 + 简约图形元素，一眼识别是你的文章",
+
+  "style": {
+    "keywords": [
+      "blog cover",
+      "gradient background",
+      "minimal typography",
+      "clean design",
+      "modern",
+      "professional"
+    ],
+    "visual_approach": "gradient background with bold typography, simple geometric elements, clean modern design, suitable for article header"
+  },
+
+  "prompt_template": {
+    "prefix": "Blog article cover image design:",
+    "suffix": "Gradient background, bold minimalist typography, simple geometric shapes, clean modern design, professional aesthetic, suitable for blog header, no text (use for background only)",
+    "examples": [
+      "Blog article cover image design: Abstract technology concept with flowing data. Gradient blue background, geometric shapes, clean modern style.",
+      "Blog article cover image design: Creative thinking concept with light bulb. Soft gradient background, minimal elements, professional look."
+    ]
+  },
+
+  "recommended_params": {
+    "aspect_ratio": "16:9",
+    "model": "gemini",
+    "note": "16:9 用于博客/公众号；2:3 用于小红书封面"
+  },
+
+  "use_cases": [
+    "博客文章头图",
+    "公众号封面",
+    "Notion 页面封面",
+    "小红书封面图",
+    "Medium 文章配图"
+  ],
+
+  "tips": [
+    "留出中央空间用于叠加标题",
+    "渐变色选择与文章主题相关的色调",
+    "避免过于复杂的元素干扰文字",
+    "使用抽象图形而非具体图片"
+  ],
+
+  "color_schemes": {
+    "科技蓝": "blue to purple gradient, cyan accents",
+    "暖橙": "orange to pink gradient, warm tones",
+    "专业灰": "gray to white gradient, clean minimal",
+    "自然绿": "green to teal gradient, fresh feel"
+  }
+}

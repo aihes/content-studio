@@ -1,0 +1,57 @@
+{
+  "name": "3d-product",
+  "display_name": "3D 产品渲染",
+  "description": "专业产品摄影风格的 3D 渲染，适合产品展示和商业广告",
+
+  "style": {
+    "keywords": [
+      "professional product photography",
+      "3D render",
+      "studio lighting",
+      "clean background",
+      "photorealistic",
+      "commercial advertising",
+      "premium quality"
+    ],
+    "visual_approach": "clean, professional product showcase with studio lighting, soft shadows, and premium commercial aesthetic"
+  },
+
+  "prompt_template": {
+    "prefix": "Professional product photography, 3D render:",
+    "suffix": "Studio lighting, clean white background, soft shadows, premium quality, commercial advertising style, photorealistic, highly detailed",
+    "examples": [
+      "Professional product photography, 3D render: A sleek silver smartphone floating on clean white background. Studio lighting, soft shadows, premium quality.",
+      "Professional product photography, 3D render: Cosmetic serum bottle with golden accents. Soft lighting, reflective surface, luxury aesthetic."
+    ]
+  },
+
+  "recommended_params": {
+    "aspect_ratio": "1:1",
+    "model": "gemini",
+    "note": "1:1 适合电商主图；Gemini 4K 用于高质量产品图"
+  },
+
+  "use_cases": [
+    "产品展示图",
+    "电商主图",
+    "广告素材",
+    "包装设计预览",
+    "产品目录",
+    "营销物料"
+  ],
+
+  "tips": [
+    "指定材质：metallic（金属）、glass（玻璃）、matte（哑光）、glossy（光泽）",
+    "指定光照方向：lighting from left/right/top",
+    "添加环境反射增加真实感",
+    "使用 floating 或 on clean surface 指定产品位置"
+  ],
+
+  "material_keywords": {
+    "金属": "metallic finish, chrome, brushed metal, reflective",
+    "玻璃": "glass, transparent, translucent, frosted glass",
+    "塑料": "matte plastic, glossy plastic, ABS finish",
+    "皮革": "genuine leather, textured leather, premium leather",
+    "陶瓷": "ceramic, porcelain, glossy ceramic finish"
+  }
+}

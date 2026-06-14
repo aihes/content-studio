@@ -1,0 +1,56 @@
+{
+  "name": "notion-style",
+  "display_name": "Notion 风格",
+  "description": "黑白灰 + 一个强调色的极简风格，专业、干净、技术感，永不过时",
+
+  "style": {
+    "keywords": [
+      "notion style",
+      "minimal",
+      "black and white",
+      "monochrome",
+      "clean",
+      "professional",
+      "technical"
+    ],
+    "visual_approach": "black, white, gray color palette with one accent color, clean lines, simple geometric icons, boxes and connectors, professional minimalist aesthetic"
+  },
+
+  "prompt_template": {
+    "prefix": "Notion-style minimal design:",
+    "suffix": "Black white and gray color scheme with one accent color (orange or blue), clean lines, simple geometric icons, boxes and connectors, professional minimalist aesthetic, technical feel",
+    "examples": [
+      "Notion-style minimal design: Knowledge management system visualization. Gray boxes with orange accents, clean connecting lines, professional layout.",
+      "Notion-style minimal design: Project workflow diagram. Monochrome with blue highlights, simple icons, structured composition."
+    ]
+  },
+
+  "recommended_params": {
+    "aspect_ratio": "16:9",
+    "model": "gemini",
+    "note": "适合技术/方法论内容，永不过时"
+  },
+
+  "use_cases": [
+    "技术文章配图",
+    "方法论可视化",
+    "系统架构图",
+    "流程说明图",
+    "知识框架图"
+  ],
+
+  "tips": [
+    "黑白灰为主，强调色点缀（不超过 10%）",
+    "使用简单线条图标",
+    "方框 + 连接线展示结构",
+    "保持充足留白",
+    "字体风格统一"
+  ],
+
+  "accent_colors": {
+    "橙色": "#FF6B35 - 活力、创意",
+    "蓝色": "#2563EB - 专业、技术",
+    "绿色": "#059669 - 成长、健康",
+    "紫色": "#7C3AED - 创新、高级"
+  }
+}

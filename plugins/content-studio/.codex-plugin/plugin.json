@@ -1,0 +1,37 @@
+{
+  "name": "content-studio",
+  "version": "0.1.0",
+  "description": "Team-safe content creation and post-production skills for Codex.",
+  "author": {
+    "name": "Content Studio Contributors"
+  },
+  "homepage": "https://github.com/your-org/content-studio",
+  "repository": "https://github.com/your-org/content-studio",
+  "license": "MIT",
+  "keywords": [
+    "content",
+    "xiaohongshu",
+    "video",
+    "image-generation",
+    "tts",
+    "seedance"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Content Studio",
+    "shortDescription": "Create images, audio, social cards, and video packages safely.",
+    "longDescription": "Content Studio bundles team-shareable Codex skills for image generation, Doubao TTS/music, Seedance video generation, Xiaohongshu card rendering, short-video packaging, and English learning content workflows. It intentionally excludes real credentials and account publishing automation.",
+    "developerName": "Content Studio Contributors",
+    "category": "Productivity",
+    "capabilities": [
+      "Write",
+      "Interactive"
+    ],
+    "defaultPrompt": [
+      "Create a Xiaohongshu carousel package.",
+      "Generate Mandarin voiceover and BGM.",
+      "Make a short English learning video."
+    ],
+    "brandColor": "#111827"
+  }
+}

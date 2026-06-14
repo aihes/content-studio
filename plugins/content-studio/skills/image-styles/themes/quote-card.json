@@ -1,0 +1,54 @@
+{
+  "name": "quote-card",
+  "display_name": "金句卡片",
+  "description": "文章精华提炼的分享卡片，纯色背景 + 大字金句 + 来源标注，高传播性",
+
+  "style": {
+    "keywords": [
+      "quote card",
+      "typography",
+      "minimal",
+      "social media",
+      "shareable",
+      "clean background"
+    ],
+    "visual_approach": "solid or subtle gradient background, large prominent text area, minimal decorative elements, designed for social sharing"
+  },
+
+  "prompt_template": {
+    "prefix": "Quote card design with minimal aesthetic:",
+    "suffix": "Clean solid background, space for large typography, minimal decorative elements, social media ready, professional design, no text (background only)",
+    "examples": [
+      "Quote card design: Soft cream background with subtle texture. Minimal line decoration, plenty of white space for text.",
+      "Quote card design: Dark gradient background with subtle glow. Modern aesthetic, space for quote in center."
+    ]
+  },
+
+  "recommended_params": {
+    "aspect_ratio": "1:1",
+    "model": "poe",
+    "note": "1:1 用于通用社交媒体；4:5 用于小红书"
+  },
+
+  "use_cases": [
+    "文章金句分享",
+    "朋友圈传播",
+    "Twitter/X 配图",
+    "小红书图文",
+    "Instagram Post"
+  ],
+
+  "tips": [
+    "背景要足够简单，不干扰文字阅读",
+    "留出充足的文字空间（至少 60%）",
+    "可以添加细微纹理增加质感",
+    "配色与个人/品牌色保持一致"
+  ],
+
+  "background_styles": {
+    "纯色": "solid color background, clean minimal",
+    "微渐变": "subtle gradient, soft transition",
+    "纹理": "paper texture, grain effect",
+    "模糊图片": "blurred image background, overlay"
+  }
+}

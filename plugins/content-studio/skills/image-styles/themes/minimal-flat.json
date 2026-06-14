@@ -1,0 +1,57 @@
+{
+  "name": "minimal-flat",
+  "display_name": "极简扁平设计",
+  "description": "简洁的扁平化设计风格，适合 UI 设计、图标、信息图表",
+
+  "style": {
+    "keywords": [
+      "flat design",
+      "minimal",
+      "geometric",
+      "clean",
+      "vector",
+      "modern UI",
+      "simple"
+    ],
+    "visual_approach": "clean geometric shapes, limited color palette, no gradients, simple icons, modern UI aesthetic, vector art style"
+  },
+
+  "prompt_template": {
+    "prefix": "Minimal flat design illustration:",
+    "suffix": "Clean geometric shapes, limited color palette, no gradients, simple and modern, vector art style, flat colors, UI design aesthetic",
+    "examples": [
+      "Minimal flat design illustration: Team collaboration concept. Simple geometric figures, limited colors, clean composition.",
+      "Minimal flat design illustration: Data analytics dashboard icons. Flat colors, geometric shapes, modern UI style."
+    ]
+  },
+
+  "recommended_params": {
+    "aspect_ratio": "1:1",
+    "model": "poe",
+    "note": "1:1 适合图标和社交媒体；保持配色简单（3-5色）"
+  },
+
+  "use_cases": [
+    "UI/UX 设计素材",
+    "信息图表",
+    "图标设计",
+    "网页插图",
+    "App 界面元素",
+    "品牌视觉"
+  ],
+
+  "tips": [
+    "限制颜色数量（3-5种主色）",
+    "使用几何形状（圆形、方形、三角形）",
+    "避免渐变和阴影",
+    "保持负空间（留白）",
+    "用简单的图标表达概念"
+  ],
+
+  "color_palettes": {
+    "科技蓝": "#2563EB, #3B82F6, #60A5FA, #FFFFFF",
+    "清新绿": "#059669, #10B981, #34D399, #FFFFFF",
+    "活力橙": "#EA580C, #F97316, #FB923C, #FFFFFF",
+    "优雅紫": "#7C3AED, #8B5CF6, #A78BFA, #FFFFFF"
+  }
+}

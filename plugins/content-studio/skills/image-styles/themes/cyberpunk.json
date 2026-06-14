@@ -1,0 +1,60 @@
+{
+  "name": "cyberpunk",
+  "display_name": "赛博朋克",
+  "description": "霓虹灯光与未来城市结合的赛博朋克风格，适合游戏、科幻内容",
+
+  "style": {
+    "keywords": [
+      "cyberpunk",
+      "neon",
+      "futuristic city",
+      "rain",
+      "night",
+      "high tech low life",
+      "cinematic"
+    ],
+    "visual_approach": "neon lights, rain-slicked streets, futuristic cityscape, high tech low life aesthetic, purple and pink color scheme, dramatic lighting"
+  },
+
+  "prompt_template": {
+    "prefix": "Cyberpunk style artwork:",
+    "suffix": "Neon lights, rain-slicked streets, futuristic cityscape, high tech low life aesthetic, purple and pink color scheme, dramatic lighting, cinematic atmosphere, night scene",
+    "examples": [
+      "Cyberpunk style artwork: Street vendor stall in neon-lit alley. Rain reflections, holographic signs, steam rising.",
+      "Cyberpunk style artwork: Corporate headquarters tower. Glowing windows, flying vehicles, dark sky with neon accents."
+    ]
+  },
+
+  "recommended_params": {
+    "aspect_ratio": "16:9",
+    "model": "gemini",
+    "note": "16:9 适合电影感画面；深色背景突出霓虹效果"
+  },
+
+  "use_cases": [
+    "游戏概念图",
+    "科幻内容配图",
+    "夜景城市主题",
+    "未来主义设计",
+    "音乐专辑封面",
+    "电影风格海报"
+  ],
+
+  "tips": [
+    "使用 night scene（夜景）增强霓虹效果",
+    "添加 rain（雨）增加氛围",
+    "pink 和 purple 是经典赛博朋克配色",
+    "加入 holographic（全息广告）元素",
+    "描述 street level 视角更有代入感"
+  ],
+
+  "elements": [
+    "霓虹灯牌（Neon signs）",
+    "全息广告（Holographic ads）",
+    "飞行器（Flying vehicles）",
+    "雨夜街道（Rain-slicked streets）",
+    "高楼大厦（Mega buildings）",
+    "街头摊贩（Street vendors）",
+    "机械改造（Cybernetic enhancements）"
+  ]
+}

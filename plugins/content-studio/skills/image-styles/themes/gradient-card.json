@@ -1,0 +1,56 @@
+{
+  "name": "gradient-card",
+  "display_name": "渐变卡片风格",
+  "description": "紫蓝/橙粉渐变的现代风格，圆角卡片 + 投影 + emoji，视觉吸引力强",
+
+  "style": {
+    "keywords": [
+      "gradient card",
+      "modern",
+      "vibrant",
+      "rounded corners",
+      "shadow",
+      "playful",
+      "social media"
+    ],
+    "visual_approach": "purple-blue or orange-pink gradient backgrounds, rounded corner cards, soft shadows, emoji-style icons, modern vibrant aesthetic"
+  },
+
+  "prompt_template": {
+    "prefix": "Modern gradient card design:",
+    "suffix": "Purple-blue or orange-pink gradient background, rounded corner cards, soft drop shadows, emoji-style icons, modern vibrant aesthetic, playful yet professional, social media ready",
+    "examples": [
+      "Modern gradient card design: Product feature showcase. Purple-blue gradient, floating cards with shadows, playful icons.",
+      "Modern gradient card design: Tips collection layout. Orange-pink gradient, rounded cards, modern aesthetic."
+    ]
+  },
+
+  "recommended_params": {
+    "aspect_ratio": "1:1",
+    "model": "poe",
+    "note": "视觉吸引力强，适合小红书"
+  },
+
+  "use_cases": [
+    "小红书封面",
+    "Instagram 内容",
+    "产品介绍卡片",
+    "技巧分享图",
+    "社交媒体传播"
+  ],
+
+  "tips": [
+    "渐变方向保持一致（通常左上到右下）",
+    "卡片圆角统一（16-24px）",
+    "投影柔和不过重",
+    "图标风格保持一致",
+    "配色鲜艳但和谐"
+  ],
+
+  "gradient_combos": {
+    "紫蓝": "purple to blue, tech and dreamy",
+    "橙粉": "orange to pink, warm and energetic",
+    "蓝绿": "blue to teal, fresh and modern",
+    "粉紫": "pink to purple, soft and elegant"
+  }
+}
