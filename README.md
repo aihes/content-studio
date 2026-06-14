@@ -12,8 +12,9 @@ Clone this repository, then add the repository as a local Codex plugin marketpla
 
 ```bash
 codex plugin marketplace add /path/to/content-studio
-codex plugin add content-studio@content-studio-local
 ```
+
+Then install **Content Studio** from the Codex app plugin UI. Some future CLI builds may support a direct `codex plugin add content-studio@content-studio-local` style command, but the current verified CLI path is marketplace registration plus app installation.
 
 Start a new Codex thread after installation so the new skills are discovered.
 
