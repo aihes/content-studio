@@ -2,6 +2,8 @@
   "name": "xhs-warm-doodle-note",
   "display_name": "小红书手绘笔记风",
   "description": "暖色手绘笔记风，适合 AI 学习、求职经验、方法论和避坑帖，看起来像认真整理过的个人经验。",
+  "default_subject_archetype": "original cute kitten mascot",
+  "default_subject_note": "Use a fictional cute kitten mascot by default for Xiaohongshu posts unless another subject fits the topic better.",
   "style": {
     "keywords": [
       "warm hand-drawn note",
@@ -18,11 +20,12 @@
     "prefix": "Text-free Xiaohongshu warm hand-drawn note illustration:",
     "suffix": "Warm paper texture, hand-drawn pencil lines, soft watercolor accents, sticky notes, washi tape, cozy desk props, trustworthy personal learning-note feeling, blank area for later title overlay, no text, no letters, no numbers, no logo, no watermark",
     "examples": [
-      "Text-free Xiaohongshu warm hand-drawn note illustration: an owl mascot explains a simple AI workflow on a desk full of blank sticky notes and arrows.",
-      "Text-free Xiaohongshu warm hand-drawn note illustration: a cat beside a laptop checks a blank resume checklist with warm morning light."
+      "Text-free Xiaohongshu warm hand-drawn note illustration: a clever kitten mascot explains a simple AI workflow on a desk full of blank sticky notes and arrows.",
+      "Text-free Xiaohongshu warm hand-drawn note illustration: a cute kitten beside a laptop checks a blank resume checklist with warm morning light."
     ]
   },
   "subject_archetypes": [
+    "original cute kitten mascot",
     "creator at desk",
     "owl teacher mascot",
     "cat checklist helper",

@@ -2,6 +2,8 @@
   "name": "xhs-soft-3d-mascot",
   "display_name": "小红书 3D软萌吉祥物",
   "description": "柔软 3D 吉祥物与产品道具风格，适合产品功能、工具演示、品牌记忆点和封面视觉锚点。",
+  "default_subject_archetype": "original cute kitten mascot",
+  "default_subject_note": "Use a fictional cute kitten mascot by default for Xiaohongshu posts unless another subject fits the topic better.",
   "style": {
     "keywords": [
       "soft 3D mascot",
@@ -18,11 +20,12 @@
     "prefix": "Text-free Xiaohongshu soft 3D mascot illustration:",
     "suffix": "Soft clay-render texture, rounded plush mascot, pastel props, gentle studio lighting, polished commercial look, simple product metaphor, blank space for local Chinese title overlay, no text, no letters, no numbers, no logo, no watermark",
     "examples": [
-      "Text-free Xiaohongshu soft 3D mascot illustration: a round bear mascot holds a glowing link card while a messy PDF stack becomes a clean webpage.",
-      "Text-free Xiaohongshu soft 3D mascot illustration: a tiny robot helper organizes blank cards on a phone screen, warm studio light, premium but cute."
+      "Text-free Xiaohongshu soft 3D mascot illustration: a soft 3D kitten mascot holds a glowing link card while a messy PDF stack becomes a clean webpage.",
+      "Text-free Xiaohongshu soft 3D mascot illustration: a cute kitten mascot and a tiny robot helper organize blank cards on a phone screen, warm studio light, premium but cute."
     ]
   },
   "subject_archetypes": [
+    "original cute kitten mascot",
     "round bear mascot",
     "tiny robot helper",
     "cloud assistant",

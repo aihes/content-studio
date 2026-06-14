@@ -2,6 +2,8 @@
   "name": "xhs-whiteboard-explainer",
   "display_name": "小红书白板解释风",
   "description": "白板草图/手绘流程图风格，适合讲框架、流程、方法论、岗位判断和英语表达结构。",
+  "default_subject_archetype": "original cute kitten mascot",
+  "default_subject_note": "Use a fictional cute kitten mascot by default for Xiaohongshu posts unless another subject fits the topic better.",
   "style": {
     "keywords": [
       "whiteboard sketch",
@@ -18,11 +20,12 @@
     "prefix": "Text-free Xiaohongshu whiteboard explainer illustration:",
     "suffix": "Whiteboard sketch style, hand-drawn arrows and blank sticky-note shapes, simple icons, clear framework composition, enough open space for later Chinese labels, no text, no letters, no numbers, no logo, no watermark",
     "examples": [
-      "Text-free Xiaohongshu whiteboard explainer illustration: a bear mascot draws three blank decision gates from a messy resume to a clean online profile.",
-      "Text-free Xiaohongshu whiteboard explainer illustration: an AI assistant organizes a workflow with blank boxes, arrows, and simple desk icons."
+      "Text-free Xiaohongshu whiteboard explainer illustration: a smart kitten mascot draws three blank decision gates from a messy resume to a clean online profile.",
+      "Text-free Xiaohongshu whiteboard explainer illustration: a kitten mascot organizes a workflow with blank boxes, arrows, and simple desk icons."
     ]
   },
   "subject_archetypes": [
+    "original cute kitten mascot",
     "bear drawing a framework",
     "owl explaining a concept",
     "robot arranging blank boxes",

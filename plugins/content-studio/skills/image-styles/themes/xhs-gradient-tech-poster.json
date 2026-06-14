@@ -2,6 +2,8 @@
   "name": "xhs-gradient-tech-poster",
   "display_name": "小红书渐变科技海报",
   "description": "抽象渐变科技海报风，适合 AI 趋势、工具合集、产品发布和强 hook 封面。",
+  "default_subject_archetype": "original cute kitten mascot",
+  "default_subject_note": "Use a fictional cute kitten mascot by default for Xiaohongshu posts unless another subject fits the topic better.",
   "style": {
     "keywords": [
       "gradient tech poster",
@@ -18,11 +20,12 @@
     "prefix": "Text-free Xiaohongshu gradient tech poster illustration:",
     "suffix": "Abstract geometric gradient background, one clear large subject, high contrast, modern AI/product poster feeling, strong empty space for local Chinese headline, no text, no letters, no numbers, no logo, no watermark",
     "examples": [
-      "Text-free Xiaohongshu gradient tech poster illustration: a phone screen opens into glowing workflow shapes while a small bear mascot holds a link card.",
-      "Text-free Xiaohongshu gradient tech poster illustration: a creator silhouette beside a laptop with abstract AI task paths flowing upward."
+      "Text-free Xiaohongshu gradient tech poster illustration: a phone screen opens into glowing workflow shapes while a small kitten mascot holds a link card.",
+      "Text-free Xiaohongshu gradient tech poster illustration: a cute kitten mascot beside a laptop with abstract AI task paths flowing upward."
     ]
   },
   "subject_archetypes": [
+    "original cute kitten mascot",
     "creator silhouette",
     "phone portal",
     "bear holding glowing link",

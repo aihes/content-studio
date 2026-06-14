@@ -2,6 +2,8 @@
   "name": "xhs-flat-editorial",
   "display_name": "小红书扁平职业插画",
   "description": "现代扁平 editorial 插画风，适合职场、留学生求职、AI 工具、SaaS 产品和专业经验帖。",
+  "default_subject_archetype": "original cute kitten mascot",
+  "default_subject_note": "Use a fictional cute kitten mascot by default for Xiaohongshu posts unless another subject fits the topic better.",
   "style": {
     "keywords": [
       "modern flat editorial illustration",
@@ -18,11 +20,12 @@
     "prefix": "Text-free Xiaohongshu modern flat editorial illustration:",
     "suffix": "Clean geometric shapes, soft shadows, restrained warm palette, professional but friendly social-media style, clear foreground subject, blank area for local Chinese title overlay, no text, no letters, no numbers, no logo, no watermark",
     "examples": [
-      "Text-free Xiaohongshu modern flat editorial illustration: a recruiter compares a messy PDF stack and a clean online profile card on a desk.",
-      "Text-free Xiaohongshu modern flat editorial illustration: a returnee student plans job applications with a friendly AI assistant as a small sidekick."
+      "Text-free Xiaohongshu modern flat editorial illustration: a cute kitten mascot compares a messy PDF stack and a clean online profile card on a desk.",
+      "Text-free Xiaohongshu modern flat editorial illustration: a returnee student plans job applications with a cute kitten mascot as a small sidekick."
     ]
   },
   "subject_archetypes": [
+    "original cute kitten mascot",
     "returnee student",
     "recruiter",
     "product manager",

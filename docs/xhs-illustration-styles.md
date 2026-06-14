@@ -30,10 +30,14 @@ The moodboard uses one scene across six styles:
 
 ## Subject Archetypes
 
-Do not lock every post to a young woman at a desk. Rotate subjects based on the content:
+Default mascot subject: use an original cute kitten mascot for Xiaohongshu illustration posts unless the content clearly calls for another subject.
+
+The kitten works well because it is cute, flexible, low-risk, and easy to reuse across learning, productivity, job-search, and product scenes. Keep it fictional and original: round but not copied from any known cat IP, warm, expressive, and slightly clever.
+
+Do not lock every post to a young woman at a desk. Rotate subjects based on the content when needed:
 
 - human creator: student, returnee, product manager, founder, recruiter, AI learner;
-- cute mascot: round bear, rabbit, cat, capybara-like plush mascot, tiny robot, cloud character;
+- cute mascot: original kitten by default, round bear, rabbit, capybara-like plush mascot, tiny robot, cloud character;
 - animal metaphor: bear sorting sticky notes, cat checking a resume, rabbit running a task list, owl explaining a concept;
 - object character: PDF document with a tired face, resume page turning into a website, phone carrying a link, inbox full of offer letters;
 - duo scene: creator plus mascot, HR plus resume page, student plus AI assistant, two animals acting out a workplace phrase.
@@ -46,12 +50,23 @@ Use this base pattern:
 
 ```text
 Create a text-free Xiaohongshu carousel illustration.
-Subject archetype: <human / bear mascot / animal metaphor / object character / duo scene>.
+Subject archetype: original cute kitten mascot by default; use <human / other animal mascot / object character / duo scene> only when the topic fits better.
 Scene: <specific moment that explains the post's hook>.
 Style preset: <one of the xhs-* presets>.
 Composition: vertical social image, clear foreground subject, generous blank space for title overlay, no text, no letters, no numbers, no logos, no watermark.
 Quality: polished, clean, warm, mobile-first, high readability at phone size.
 ```
+
+## Kitten Default Previews
+
+Use these as local references for the default kitten mascot direction:
+
+| Style | Preview |
+| --- | --- |
+| Q-version comic | ![Kitten Q-version comic](assets/xhs-kitten-style-previews/kitten-comic-q-cute.png) |
+| Warm doodle note | ![Kitten warm doodle note](assets/xhs-kitten-style-previews/kitten-warm-doodle-note.png) |
+| Soft 3D mascot | ![Kitten soft 3D mascot](assets/xhs-kitten-style-previews/kitten-soft-3d-mascot.png) |
+| Whiteboard explainer | ![Kitten whiteboard explainer](assets/xhs-kitten-style-previews/kitten-whiteboard-explainer.png) |
 
 ## Style Notes
 
@@ -61,6 +76,7 @@ Use for posts that need emotional memory. The scene should feel like a tiny comi
 
 Good subjects:
 
+- original kitten mascot panicking in front of too many tabs;
 - round bear panicking in front of many browser tabs;
 - small rabbit dragging a heavy PDF;
 - student and tiny robot sorting sticky notes;
@@ -72,6 +88,7 @@ Use when the post should feel like a personal learning note. Add paper texture, 
 
 Good subjects:
 
+- kitten with a checklist beside a laptop;
 - creator at a desk planning an AI workflow;
 - owl mascot explaining a method;
 - cat with a checklist beside a laptop.
@@ -82,6 +99,7 @@ Use when the post needs higher perceived product quality. Keep the subject simpl
 
 Good subjects:
 
+- soft 3D kitten holding a link card;
 - plush bear holding a link card;
 - soft 3D robot turning a PDF into a web page;
 - tiny mascot standing next to an app dashboard.
@@ -92,6 +110,7 @@ Use for frameworks and checklists. It can include arrows, boxes, sticky-note sha
 
 Good subjects:
 
+- kitten drawing a simple three-step workflow;
 - bear drawing a simple path from PDF to webpage;
 - AI assistant organizing tasks on a whiteboard;
 - resume page moving through three decision gates.
@@ -121,6 +140,6 @@ Good subjects:
 - The image has no generated Chinese text.
 - There is enough blank space for local overlay.
 - The main subject is understandable in 1 second.
-- The subject is not always a girl; rotate mascots, animals, object characters, and duo scenes.
+- The default subject is an original kitten mascot; switch to another subject only when the topic benefits from it.
 - The style matches the post's emotional job: cute for memory, doodle for trust, 3D for product, whiteboard for clarity.
 - No brand/IP imitation, no watermark, no logo unless the user provides authorized brand assets.
