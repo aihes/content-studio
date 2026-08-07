@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>圆形机器人讲解头像审片页</title>
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;min-width:100%;min-height:100%;background:#10171e;color:#edf4f1;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}body{display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 72% 35%,#293c45 0,#17242c 32%,#10171e 72%)}
+    .stage{width:min(1280px,calc(100vw - 48px));aspect-ratio:16/9;position:relative;overflow:hidden;border:1px solid #2b3b43;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.035),transparent 55%);box-shadow:0 28px 80px rgba(0,0,0,.35)}
+    .copy{position:absolute;left:5.8%;top:12.8%;width:47%}.eyebrow{font:600 clamp(11px,1.4vw,18px)/1 monospace;color:#72c6bd;letter-spacing:.12em}.copy h1{font-size:clamp(28px,4.2vw,54px);line-height:1.12;margin:22px 0 20px}.copy p{font-size:clamp(14px,1.9vw,24px);line-height:1.65;color:#b8c7c7;margin:0}.tags{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.tag{padding:9px 15px;border:1px solid #40545c;border-radius:999px;color:#bed0ce;background:#18252d}
+    .avatar{position:absolute;right:3.28%;bottom:5.83%;width:23.75%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 38% 29%,rgba(180,199,198,.28) 0,rgba(82,104,114,.44) 27%,transparent 54%),linear-gradient(150deg,#40545d 0%,#27373e 42%,#151f24 75%,#0b1115 100%);border:max(2px,.39vw) solid #d9e0dc;box-shadow:inset 0 0 0 2px rgba(94,196,190,.24),inset 0 -36px 48px rgba(0,0,0,.30),0 24px 48px rgba(0,0,0,.48),0 0 0 2px rgba(77,166,163,.34)}
+    .light{position:absolute;z-index:0;inset:-8%;background:linear-gradient(116deg,transparent 18%,rgba(236,244,240,.09) 36%,transparent 55%);transform:rotate(-5deg)}.contact{position:absolute;z-index:0;left:16%;right:16%;bottom:7%;height:14%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.38),rgba(0,0,0,.10) 48%,transparent 72%);filter:blur(4px)}
+    .avatar-content{position:absolute;z-index:1;width:104.6%;height:104.6%;left:-5.6%;top:-10.2%}.robot-base{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,.30))}.mouth-overlay{position:absolute;left:53.35%;top:60.5%;width:27.63%;height:14.8%;transform:translate(-50%,-50%);overflow:visible}.mouth-overlay path{fill:none;stroke:#63ecf5;stroke-width:6;stroke-linecap:square;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(80,230,242,.8))}
+    .badge{position:absolute;right:4.1%;top:5.3%;padding:10px 15px;border-radius:8px;background:#162a2b;border:1px solid #3e6865;color:#87d8ce;font:700 clamp(11px,1.25vw,16px) monospace}.controls{position:absolute;left:5.85%;bottom:7.2%;width:46%}.track{height:9px;background:#314148;border-radius:8px;overflow:hidden}.progress{height:100%;width:0;background:#72c6bd}.stats{display:flex;justify-content:space-between;margin-top:12px;color:#91a5a6;font:clamp(10px,1.18vw,15px) monospace}.cue{color:#87d8ce;font-weight:700}.play{margin-top:16px;border:1px solid #557b79;border-radius:10px;padding:10px 18px;background:#20383a;color:#dff8f3;font-weight:700;cursor:pointer}.play:focus-visible{outline:3px solid #72c6bd;outline-offset:3px}
+    @media(max-width:720px){.copy{width:56%}.copy p{line-height:1.45}.tags{display:none}.avatar{width:28%}.controls{width:52%}}
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <section class="copy">
+      <div class="eyebrow">GENERIC VOICE · FIXED BASE</div>
+      <h1>知识讲解画面<br>也可以有“出镜感”</h1>
+      <p>机器人固定在右下角圆形棚拍气泡中。整张底图不动，只按音频时间轴更新独立 SVG 嘴型。</p>
+      <div class="tags"><span class="tag">右下角</span><span class="tag">圆形裁切</span><span class="tag">零抖动嘴型</span></div>
+    </section>
+    <div class="avatar"><div class="light"></div><div class="contact"></div><div class="avatar-content"><img class="robot-base" src="__ROBOT_URL__" alt="固定机器人头像"><svg class="mouth-overlay" viewBox="0 0 120 60" aria-hidden="true"><path id="mouthPath" d="M30 30 H90"></path></svg></div></div>
+    <div class="badge">Rhubarb · phonetic</div>
+    <div class="controls"><div class="track"><div id="progress" class="progress"></div></div><div class="stats"><span id="time">0.00 / 0.00 s</span><span>嘴型 <b id="cue" class="cue">X</b></span></div><button id="play" class="play" type="button">播放 / 暂停</button></div>
+    <audio id="audio" src="__AUDIO_URL__" preload="auto"></audio>
+  </main>
+  <script>
+    const cues=__CUES_JSON__;
+    const shapes={X:'M30 30 H90',A:'M32 27 H88 M32 33 H88',B:'M28 23 H92 V37 H28 Z',C:'M25 29 Q60 48 95 29 Q60 18 25 29 Z',D:'M29 30 C29 11 91 11 91 30 C91 49 29 49 29 30 Z',E:'M44 14 H76 V46 H44 Z',F:'M48 30 C48 18 72 18 72 30 C72 42 48 42 48 30 Z',G:'M27 22 H93 V38 H27 Z M43 22 V38 M60 22 V38 M77 22 V38',H:'M32 24 H88 V36 H32 Z'};
+    const audio=document.querySelector('#audio');const mouthPath=document.querySelector('#mouthPath');const progress=document.querySelector('#progress');const cue=document.querySelector('#cue');const time=document.querySelector('#time');const play=document.querySelector('#play');
+    function update(){const t=audio.currentTime;const item=cues.find((x)=>t>=x.start&&t<x.end);const value=item?.value||'X';mouthPath.setAttribute('d',shapes[value]||shapes.X);cue.textContent=value;const duration=Number.isFinite(audio.duration)?audio.duration:0;progress.style.width=`${duration?Math.min(100,t/duration*100):0}%`;time.textContent=`${t.toFixed(2)} / ${duration.toFixed(2)} s`;requestAnimationFrame(update)}
+    play.addEventListener('click',async()=>{if(audio.paused){await audio.play()}else{audio.pause()}});audio.addEventListener('ended',()=>{audio.currentTime=0});requestAnimationFrame(update);
+  </script>
+</body>
+</html>

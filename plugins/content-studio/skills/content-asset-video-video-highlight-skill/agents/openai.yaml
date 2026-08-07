@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Asset Video Video Highlight Skill"
+  short_description: "Help with Content Asset Video Video Highlight Skill tasks"
+  default_prompt: "Use $content-asset-video-video-highlight-skill to complete this content workflow with explicit outputs and verification."

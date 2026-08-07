@@ -1,17 +1,18 @@
-# Deployment
+# Release and Installation
 
-The first deployable surface is documentation, not an API service.
+The release surface is a Codex marketplace plugin, not a hosted API.
 
-## GitHub Pages
+## Local Canary
 
-Publish this repository's Markdown docs with GitHub Pages or a static site generator.
+1. Run `python3 scripts/audit_public_plugin.py` and `python3 scripts/smoke_test.py`.
+2. Register this repository as a local marketplace.
+3. Install `content-studio@content-studio-local`.
+4. Start a new Codex task and confirm exactly 21 `content-*` Skills appear once.
+5. Run representative image, asset, TTS dry-run, video initializer, and blog workflows.
+6. Archive only the 21 migrated legacy source folders after canary success.
 
-## Vercel
+## Public Release
 
-Vercel can host a documentation site for install steps, environment configuration, and workflow examples.
+Tag only after manifest, Skill, syntax, security, provenance, smoke, and compressed-size checks pass. CI never calls paid APIs, logs into accounts, or publishes content.
 
-## Future Gateway
-
-If the team needs shared paid-provider credentials, create a separate private service such as `content-studio-gateway`.
-
-The gateway can own provider keys, quotas, auth, and audit logs. This plugin repository should remain key-free.
+Shared provider credentials and account actions are outside the public plugin boundary. If needed, implement them in a separately controlled private extension or gateway.

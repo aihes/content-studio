@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Prod Music Doubao Music Generation"
+  short_description: "Help with Content Prod Music Doubao Music Generation tasks"
+  default_prompt: "Use $content-prod-music-doubao-music-generation to complete this content workflow with explicit outputs and verification."

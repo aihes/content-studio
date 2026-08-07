@@ -1,34 +1,17 @@
-# Security
+# Security and Public Boundary
 
-Content Studio is intended to be safe to share with a team and upload to GitHub.
+Never commit credentials, cookies, authorization headers, custom voice identifiers, private chat IDs, personal absolute paths, provider response logs, downloaded media, generated outputs, virtual environments, browser profiles, or dependency directories.
 
-## Never Commit
-
-- `.env` or `*.env` files with real values
-- API keys
-- access tokens
-- cookies
-- bearer tokens
-- generated media
-- downloaded source clips
-- provider logs
-- personal absolute paths
-
-## Required Checks
-
-Run these checks before committing:
+Run the repository audit before every commit:
 
 ```bash
-rg -n -i "api[_-]?key|secret|token|cookie|authorization|bearer|password|<personal-absolute-path>|sso[_-]access[_-]token" .
-find . -type f -size +20M -print
+python3 scripts/audit_public_plugin.py
 ```
 
-The sensitive scan should only show `.env.example`, docs, or placeholder text.
+The audit checks the exact 21-Skill allowlist, metadata, sensitive assignments, personal and internal paths, forbidden build/output directories, relative links, asset provenance, and compressed package size.
 
-## Publishing Boundary
+Provider scripts support dry-run validation. CI and default smoke tests never call a paid API, log into an account, or publish content. Complete provider responses are not printed; runner stderr is redacted and truncated.
 
-This repository does not ship Xiaohongshu, YouTube, HeyGen, or other account publishing automation. Publishing requires account credentials and should live in a separate private plugin or team gateway.
+Publishing Skills, private KnowFlow operations, personal brand and voice presets, and private connectors belong in a future `content-studio-private` extension. See [private-extension-boundary.md](private-extension-boundary.md).
 
-## Seedance Boundary
-
-Seedance is a paid generation workflow. Use it selectively for premium B-roll or validated topics. Do not regenerate paid video just to fix audio, subtitles, ambience, or encoding; repair those locally.
+If a credential is ever committed, revoke it first, remove it from every reachable Git ref, force-push the coordinated rewrite, and verify both the current tree and remote reachable history.

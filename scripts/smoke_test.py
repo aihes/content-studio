@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Offline and dry-run smoke tests for the public plugin."""
+
+from __future__ import annotations
+
+import json
+import os
+import py_compile
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PLUGIN = ROOT / "plugins" / "content-studio"
+SKILLS = PLUGIN / "skills"
+CLI = PLUGIN / "bin" / "content-studio"
+
+
+def run(command: list[str], *, env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
+    process = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, env=env, check=False)
+    if process.returncode != 0:
+        raise RuntimeError(
+            f"command failed ({process.returncode}): {' '.join(command)}\n"
+            f"stdout={process.stdout[-2000:]}\nstderr={process.stderr[-2000:]}"
+        )
+    return process
+
+
+def syntax_checks() -> int:
+    count = 0
+    for path in ROOT.rglob("*.json"):
+        if ".git" not in path.parts:
+            text = path.read_text(encoding="utf-8")
+            if "{{" in text and "}}" in text:
+                continue
+            json.loads(text)
+            count += 1
+    for path in PLUGIN.rglob("*.py"):
+        py_compile.compile(str(path), doraise=True)
+        count += 1
+    for path in PLUGIN.rglob("*.sh"):
+        run(["bash", "-n", str(path)])
+        count += 1
+    if os.environ.get("CONTENT_STUDIO_SKIP_NODE") != "1":
+        for path in PLUGIN.rglob("*.mjs"):
+            run(["node", "--check", str(path)])
+            count += 1
+        for path in PLUGIN.rglob("*.js"):
+            run(["node", "--check", str(path)])
+            count += 1
+    return count
+
+
+def help_checks() -> int:
+    count = 0
+    for path in sorted(PLUGIN.rglob("*.py")):
+        text = path.read_text(encoding="utf-8")
+        if "ArgumentParser" not in text or "import bpy" in text:
+            continue
+        run([sys.executable, str(path), "--help"])
+        count += 1
+    run([str(CLI), "--help"])
+    return count + 1
+
+
+def dry_runs(temp: Path) -> int:
+    tts = SKILLS / "content-prod-voice-doubao-tts-generation" / "scripts"
+    music = SKILLS / "content-prod-music-doubao-music-generation" / "scripts" / "volcengine-ai-music.py"
+    seedance = SKILLS / "content-prod-video-seedance-video-generation" / "scripts" / "seedance-task.py"
+    seed3d = SKILLS / "content-prod-model3d-seed3d-model-generation" / "scripts" / "seed3d_generate.py"
+    prompt = temp / "prompt.md"
+    prompt.write_text("## Prompt\nA paper boat crosses a calm blue surface. No text.\n", encoding="utf-8")
+
+    commands = [
+        [sys.executable, str(tts / "synthesize-volcengine-tts.py"), "--text", "测试", "--output", str(temp / "tts.wav"), "--dry-run"],
+        [sys.executable, str(tts / "synthesize-volcengine-tts-ws.py"), "--text", "测试", "--output", str(temp / "tts-ws.mp3"), "--dry-run"],
+        [sys.executable, str(music), "--dry-run", "create-bgm", "--text", "calm instrumental"],
+        [sys.executable, str(seedance), "--prompt-file", str(prompt), "--output-dir", str(temp / "seedance"), "--dry-run"],
+        [sys.executable, str(seed3d), "https://example.com/input.png", "--output-dir", str(temp / "seed3d"), "--dry-run"],
+        [str(CLI), "doctor", "--json"],
+        [str(CLI), "doctor", "--json", "--skill", "content-prod-img-social-card-maker"],
+        [str(CLI), "setup", "--profile", "minimal", "--dry-run"],
+        [str(CLI), "setup", "--profile", "media", "--dry-run"],
+    ]
+    for command in commands:
+        result = run(command)
+        payload = json.loads(result.stdout)
+        if not isinstance(payload, dict) or payload.get("ok") is not True:
+            raise RuntimeError(f"dry-run did not return ok JSON: {' '.join(command)}")
+    return len(commands)
+
+
+def artifact_checks(temp: Path) -> int:
+    blog = SKILLS / "content-prod-blog-content-creator"
+    article = temp / "blog" / "article.md"
+    run(
+        [
+            sys.executable,
+            str(blog / "scripts" / "init_article.py"),
+            "--title",
+            "A verifiable content workflow",
+            "--kind",
+            "analysis",
+            "--output",
+            str(article),
+        ]
+    )
+    if not article.is_file() or "## 来源" not in article.read_text(encoding="utf-8"):
+        raise RuntimeError("blog initializer did not create a source-aware article scaffold")
+
+    highlight = SKILLS / "content-asset-video-video-highlight-skill"
+    plan = highlight / "assets" / "sample_clip_plan.json"
+    clips = temp / "clips"
+    clips.mkdir()
+    page = temp / "highlight" / "index.html"
+    page.parent.mkdir()
+    run([sys.executable, str(highlight / "scripts" / "video_highlight.py"), "validate-plan", str(plan)])
+    run([sys.executable, str(highlight / "scripts" / "video_highlight.py"), "page", "--plan", str(plan), "--clips-dir", str(clips), "--output", str(page)])
+    if not page.is_file():
+        raise RuntimeError("highlight page was not created")
+
+    remotion = SKILLS / "content-prod-video-remotion-lottie-video"
+    remotion_output = temp / "remotion"
+    run(["bash", str(remotion / "scripts" / "init_project.sh"), str(remotion_output)])
+    if not (remotion_output / "package-lock.json").is_file():
+        raise RuntimeError("Remotion initializer did not copy the lockfile")
+
+    short_video = SKILLS / "content-prod-video-high-quality-ai-short-video"
+    short_output = temp / "short-video"
+    run([sys.executable, str(short_video / "scripts" / "init_ai_short_video.py"), str(short_output)])
+    if not (short_output / "production.json").is_file():
+        raise RuntimeError("short-video initializer did not create production.json")
+    return 4
+
+
+def main() -> int:
+    checks = syntax_checks() + help_checks()
+    with tempfile.TemporaryDirectory(prefix="content-studio-smoke-") as temp_dir:
+        temp = Path(temp_dir)
+        checks += dry_runs(temp)
+        checks += artifact_checks(temp)
+    print(json.dumps({"ok": True, "checks": checks}, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

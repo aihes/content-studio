@@ -1,0 +1,52 @@
+name: public-plugin-ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install locked Python test dependencies
+        run: |
+          python -m pip install --requirement plugins/content-studio/runtime/requirements-minimal.lock
+          python -m pip install --requirement plugins/content-studio/runtime/requirements-media.lock
+
+      - name: Validate plugin manifest and all Skills
+        run: |
+          python scripts/audit_public_plugin.py
+          for skill in plugins/content-studio/skills/content-*; do
+            python .ci-tools/quick_validate.py "$skill"
+          done
+
+      - name: Offline and dry-run smoke tests
+        run: python scripts/smoke_test.py
+
+      - name: Install locked Playwright runtime
+        run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: plugins/content-studio/runtime
+
+      - name: Install Chromium without system package mutation
+        run: npx playwright install chromium
+        working-directory: plugins/content-studio/runtime
+
+      - name: Render and validate Social Card example
+        env:
+          NODE_PATH: ${{ github.workspace }}/plugins/content-studio/runtime/node_modules
+          CONTENT_STUDIO_NODE_MODULES: ${{ github.workspace }}/plugins/content-studio/runtime/node_modules
+          PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/plugins/content-studio/runtime/browsers
+        run: |
+          node plugins/content-studio/skills/content-prod-img-social-card-maker/scripts/render-social-deck.mjs plugins/content-studio/skills/content-prod-img-social-card-maker/assets/template-swiss-card.html --output-dir "$RUNNER_TEMP/social-card"
+          node plugins/content-studio/skills/content-prod-img-social-card-maker/scripts/validate-social-deck.mjs plugins/content-studio/skills/content-prod-img-social-card-maker/assets/template-swiss-card.html

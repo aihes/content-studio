@@ -1,67 +1,67 @@
 # Content Studio
 
-Content Studio is a team-shareable Codex plugin for content creation and post-production workflows.
+Content Studio is a public Codex plugin containing 21 source-backed content research and production Skills. The repository is the canonical source; installed Skill folders are build or installation outputs, not editing locations.
 
-It bundles skills for image generation, illustration prompts, Doubao TTS, Doubao AI Music, Seedance video generation, Xiaohongshu card rendering, short-video packaging, and English learning content planning.
+Version `0.2.0` targets macOS and intentionally excludes account publishing, internal operations, personal voice clones, personal characters, credentials, private data sources, logs, and generated media.
 
-It does not include real API keys, cookies, account publishing automation, or generated media outputs.
-
-## Install Locally
-
-Clone this repository, then add the repository as a local Codex plugin marketplace:
+## Install
 
 ```bash
-codex plugin marketplace add /path/to/content-studio
+codex plugin marketplace add /absolute/path/to/content-studio
+codex plugin install content-studio@content-studio-local
 ```
 
-Then install **Content Studio** from the Codex app plugin UI. Some future CLI builds may support a direct `codex plugin add content-studio@content-studio-local` style command, but the current verified CLI path is marketplace registration plus app installation.
+Start a new Codex task after installation so Skill discovery refreshes.
 
-Start a new Codex thread after installation so the new skills are discovered.
+## Runtime
 
-## Included Capabilities
+No Skill installs dependencies implicitly. Inspect the machine first:
 
-- Doubao / Volcengine Mandarin TTS
-- Doubao / Volcengine AI Music and BGM
-- Seedance / Ark premium video generation workflow
-- OpenAI built-in image generation workflow notes
-- Poe and Gemini image generation wrappers
-- Ian Xiaohei-style illustration prompts
-- Xiaohongshu card rendering only
-- TikTok-style short-video packaging
-- Long-video highlight planning
-- English learning video workflows with external English TTS hooks
-
-## Excluded From V1
-
-- `elevenlabs-tts`
-- Xiaohongshu account publishing
-- YouTube publishing
-- HeyGen account workflows
-- Any real `.env`, API key, cookie, token, log, generated output, or local media file
-
-## Configuration
-
-Copy `.env.example` to a private location and fill in provider credentials locally. Prefer provider-specific files under `~/.config/content-studio/` or your own secret manager.
-
-See `docs/configuration.md` and `docs/security.md`.
-
-## Repository Layout
-
-```text
-.agents/plugins/marketplace.json
-plugins/content-studio/.codex-plugin/plugin.json
-plugins/content-studio/skills/
-docs/
+```bash
+plugins/content-studio/bin/content-studio doctor --json
+plugins/content-studio/bin/content-studio doctor --json --skill content-prod-img-social-card-maker
 ```
+
+Install a versioned runtime only through an explicit command:
+
+```bash
+plugins/content-studio/bin/content-studio setup --profile minimal
+plugins/content-studio/bin/content-studio setup --profile media
+```
+
+The runtime is stored under `~/.local/share/content-studio/0.2.0`. Setup never invokes Homebrew or `sudo`.
+
+Run bundled scripts through the stable JSON wrapper:
+
+```bash
+plugins/content-studio/bin/content-studio run \
+  content-prod-voice-doubao-tts-generation \
+  synthesize-volcengine-tts.py -- \
+  --text "你好" --output outputs/content-studio/voice.wav --dry-run
+```
+
+## Included Skills
+
+- Assets: image styles, media search, video highlights, X toolkit, YouTube toolkit.
+- Ideas: Living Minds Council, topic discovery.
+- Production: blog, Ian illustrations, social cards, Seed3D, Doubao Music, robot presenter, gamified tutorial, high-quality AI short video, Remotion/Lottie, retro pixel, Seedance, shape morph, whiteboard, Doubao TTS.
+
+The exact names and old-to-new mapping are in [docs/migration-0.2.0.md](docs/migration-0.2.0.md).
+
+## Configuration and Outputs
+
+Provider configuration lives under `~/.config/content-studio/`. Precedence is command-line argument, process environment, provider config, then public default. No public default contains a personal identity, private source, or custom voice identifier.
+
+Scripts accept explicit output arguments. The shared runner exposes `CONTENT_STUDIO_OUTPUT_DIR` and defaults to `outputs/content-studio/<skill>` in the current workspace. Nothing writes into the installed plugin directory.
+
+See [docs/configuration.md](docs/configuration.md), [docs/security.md](docs/security.md), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Development
 
-Run validation before sharing:
-
 ```bash
-python3 <codex-skill-root>/plugin-creator/scripts/validate_plugin.py plugins/content-studio
-rg -n -i "api[_-]?key|secret|token|cookie|authorization|bearer|password|<personal-absolute-path>|sso[_-]access[_-]token" .
-find . -type f -size +20M -print
+python3 scripts/audit_public_plugin.py
+python3 scripts/smoke_test.py
+python3 /path/to/plugin-creator/scripts/validate_plugin.py plugins/content-studio
 ```
 
-The sensitive scan should only show placeholder configuration or security documentation.
+CI performs manifest and Skill validation, syntax checks, sensitive-data and path scans, license/provenance checks, dry-run smoke tests, and a compressed-size gate below 25 MB. It does not call paid APIs, log into accounts, or publish content.

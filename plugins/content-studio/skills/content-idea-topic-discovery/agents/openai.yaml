@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Idea Topic Discovery"
+  short_description: "Help with Content Idea Topic Discovery tasks"
+  default_prompt: "Use $content-idea-topic-discovery to complete this content workflow with explicit outputs and verification."

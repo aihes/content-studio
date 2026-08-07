@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Asset X Toolkit"
+  short_description: "Help with Content Asset X Toolkit tasks"
+  default_prompt: "Use $content-asset-x-toolkit to complete this content workflow with explicit outputs and verification."

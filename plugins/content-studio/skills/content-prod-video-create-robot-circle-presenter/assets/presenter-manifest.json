@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "generic-robot-circle-presenter-v1",
+  "status": "production",
+  "description": "Stable low-saturation circular robot presenter with a fixed character base and independent SVG mouth layer.",
+  "base_asset": {
+    "path": "robot-base-clean.png",
+    "width": 418,
+    "height": 418,
+    "color_mode": "RGBA",
+    "sha256": "3cfd5b8795daaf45653c7689fbdec993b387322a6329d96136b03fe09ab101d6"
+  },
+  "mouth_shapes": {
+    "path": "mouth-shapes.json",
+    "values": ["A", "B", "C", "D", "E", "F", "G", "H", "X"],
+    "recognizer": "rhubarb-phonetic"
+  },
+  "default_layout": {
+    "reference_canvas": {"width": 1280, "height": 720},
+    "size": 304,
+    "right": 42,
+    "bottom": 42,
+    "border_width": 5,
+    "content": {"width": 318, "height": 318, "left": -17, "top": -31},
+    "mouth_anchor": {"left_percent": 53.35, "top_percent": 60.5, "width": 84, "height": 45}
+  },
+  "palette": {
+    "border": "#D9E0DC",
+    "mouth": "#63ECF5",
+    "studio_highlight": "#40545D",
+    "studio_mid": "#27373E",
+    "studio_shadow": "#0B1115"
+  },
+  "provenance": {
+    "source": "Project-generated robot artwork refined into one cleaned fixed-base production asset.",
+    "stability_method": "Only the independent SVG mouth path changes between cues.",
+    "production_baseline": "realtime-avatar-comparison circular studio version"
+  },
+  "usage": {
+    "scope": "User-owned tutorial and explainer productions",
+    "external_license_required": false
+  },
+  "prohibited": {
+    "pattern": "whole-character speech sprite switching",
+    "observed_max_drift_px": {"horizontal": 27, "vertical": 45}
+  }
+}

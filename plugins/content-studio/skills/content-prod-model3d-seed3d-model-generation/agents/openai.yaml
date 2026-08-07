@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Prod Model3d Seed3d Model Generation"
+  short_description: "Help with Content Prod Model3d Seed3d Model Generation tasks"
+  default_prompt: "Use $content-prod-model3d-seed3d-model-generation to complete this content workflow with explicit outputs and verification."

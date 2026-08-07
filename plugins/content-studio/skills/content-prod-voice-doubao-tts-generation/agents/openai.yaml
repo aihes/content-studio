@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Prod Voice Doubao Tts Generation"
+  short_description: "Help with Content Prod Voice Doubao Tts Generation tasks"
+  default_prompt: "Use $content-prod-voice-doubao-tts-generation to complete this content workflow with explicit outputs and verification."

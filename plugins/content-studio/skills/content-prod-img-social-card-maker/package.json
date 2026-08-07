@@ -1,0 +1,16 @@
+{
+  "name": "content-prod-img-social-card-maker",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "render": "node scripts/render-social-deck.mjs",
+    "validate": "node scripts/validate-social-deck.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "playwright": "1.60.0"
+  }
+}

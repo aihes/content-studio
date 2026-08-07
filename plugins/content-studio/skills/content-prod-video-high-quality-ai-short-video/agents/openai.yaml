@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Prod Video High Quality Ai Short Video"
+  short_description: "Help with Content Prod Video High Quality Ai Short Video tasks"
+  default_prompt: "Use $content-prod-video-high-quality-ai-short-video to complete this content workflow with explicit outputs and verification."

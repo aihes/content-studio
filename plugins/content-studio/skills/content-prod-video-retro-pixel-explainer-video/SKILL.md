@@ -1,0 +1,63 @@
+---
+name: content-prod-video-retro-pixel-explainer-video
+description: Turn knowledge, AI, programming, system architecture, product history, safety, or other educational topics into low-saturation retro-pixel game-like explainer videos using the local Agent Workshop robot and prop library. Use when Codex is asked to make, storyboard, improve, or validate a 复古像素风、像素机器人、游戏化知识讲解、Agent Workshop、sprite-based Remotion or Godot video, or when a robot sprite walks, crouches, flips, jumps, drifts, flashes, or renders blurry.
+---
+
+# Retro Pixel Explainer Video
+
+Use the local Agent Workshop Pixel Style as a teaching system, not as decoration. Make the world rules and character actions demonstrate the lesson.
+
+## Workflow
+
+1. Confirm topic, audience, learning goal, aspect ratio, narration language, and target production directory. Default to `16:9`, Chinese, and Remotion when the user has already specified the topic.
+2. Read [references/scene-grammar.md](references/scene-grammar.md) and map each knowledge action to a visible rule, state change, consequence, or reward. If the request needs three unrelated concept directions and an approval gate, use `gamified-tutorial-video` first, then return here for the selected pixel direction.
+3. Read [references/asset-catalog.md](references/asset-catalog.md), then select only assets marked `production` in the canonical manifest unless the user explicitly approves a legacy asset.
+4. Initialize missing production files without overwriting existing work:
+
+   ```bash
+   python scripts/init_pixel_video.py /absolute/path/to/production \
+     --topic "RAG 工作流" --audience "AI 初学者" \
+     --learning-goal "理解检索、注入上下文和生成的闭环" --aspect 16:9
+   ```
+
+5. Fill `preproduction/pixel-style-plan.json` with one knowledge action per scene and `preproduction/asset-selection.json` with selected asset IDs. Stage selected frame PNGs under the production's `public/pixel-assets/`; do not reference the shared library directly from `staticFile()`.
+6. Read [references/style-system.md](references/style-system.md) and [references/sprite-production.md](references/sprite-production.md). Use the generated `src/components/PixelSprite.tsx` for deterministic Remotion playback.
+7. Validate every selected character animation before rendering:
+
+   ```bash
+   python scripts/validate_sprite.py --asset-id agent-robot-walk-upright-v4
+   python scripts/validate_sprite.py --asset-id agent-robot-terminal-stable-v4
+   ```
+
+8. Generate a local review page when selecting or changing assets:
+
+   ```bash
+   python scripts/build_asset_preview.py --output reports/retro-pixel-assets/index.html
+   ```
+
+9. Render representative frames before the full video. Check direction, feet, body height, pixel sharpness, text contrast, safe areas, and whether the action still explains the idea without narration.
+
+## Engine Routing
+
+- Use Remotion for sprite frame playback, root movement, camera emphasis, subtitles, labels, HUD, audio, and final assembly.
+- Use Godot only when a persistent world, collision, spatial exploration, parallax, or continuous character interaction carries the explanation. Render the world as a clip and add the information layer in Remotion.
+- Use Aseprite for frame correction, tags, pivots, palettes, and sprite-sheet exports. Do not use Aseprite timing as the final video clock.
+
+## Hard Rules
+
+- Drive all animation from `useCurrentFrame()`; never use CSS animation, transitions, timers, or a separate ticker.
+- Move the sprite's root container. Keep every animation frame fixed to one pivot and baseline.
+- Change facing direction only for an intentional turn. Never alternate `scaleX()` by frame.
+- Use integer positions and integer scale with `imageRendering: "pixelated"`.
+- Default to walk `4 FPS`, terminal/idle `2 FPS`, and awakened `3 FPS`.
+- Keep information text in Remotion, outside raster sprites, with strong contrast and generous safe areas.
+- Use charcoal, warm gray, slate blue, and small cyan indicators. Reserve muted red for risks. Do not use large neon fields or decorative flashing.
+- Preserve the production asset manifest and license metadata. Do not publish legacy or preview-only assets without an explicit review.
+
+## Delivery Check
+
+- Sprite validation passes for every selected animation.
+- At least three representative frames have been inspected at full output size.
+- The main message is readable in under one second and is visually brighter than decoration.
+- No crouching walk, vertical terminal jump, per-frame direction flip, anchor drift, fractional pixel scaling, or unexplained motion remains.
+- `ffprobe` confirms the final dimensions, FPS, video codec, and audio stream when audio is expected.

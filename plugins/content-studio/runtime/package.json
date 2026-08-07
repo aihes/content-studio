@@ -1,0 +1,10 @@
+{
+  "name": "content-studio-runtime",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Locked Node runtime for the Content Studio plugin",
+  "license": "MIT",
+  "dependencies": {
+    "playwright": "1.60.0"
+  }
+}

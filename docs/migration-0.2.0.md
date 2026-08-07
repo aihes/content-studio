@@ -1,0 +1,27 @@
+# Migration to 0.2.0
+
+The repository is now the only editing source. Existing `~/.agents/skills/content-*` copies are legacy installation sources and can be archived after plugin canary validation.
+
+## Direct Successors
+
+| Legacy Skill | 0.2.0 Skill |
+| --- | --- |
+| `image-styles` | `content-asset-img-image-styles` |
+| `video-highlight-skill` | `content-asset-video-video-highlight-skill` |
+| `ian-xiaohei-illustrations` | `content-prod-img-ian-xiaohei-illustrations` |
+| `doubao-music-generation` | `content-prod-music-doubao-music-generation` |
+| `doubao-tts-generation` | `content-prod-voice-doubao-tts-generation` |
+| `seedance-video-generation` | `content-prod-video-seedance-video-generation` |
+| `xhs-note-creator` renderer capability | `content-prod-img-social-card-maker` |
+| `tiktok-video-generator` | `content-prod-video-high-quality-ai-short-video` and `content-prod-video-remotion-lottie-video` |
+| plugin `imagegen` copy | Codex built-in image generation |
+
+No legacy aliases are shipped.
+
+## Removed Without a Stable Successor
+
+The old Gemini and Poe wrappers, English Word Theater, and Real World English workflows are not part of `0.2.0`. Reintroduce a capability only as a new public `content-*` Skill with a safe, testable runtime contract.
+
+## Rollback
+
+Disable the plugin, restore the dated Skill archive outside the plugin cache, and start a new Codex task. The canary archive should include each source name, hash, and migration destination.

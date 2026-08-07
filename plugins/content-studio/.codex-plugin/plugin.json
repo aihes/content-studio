@@ -1,7 +1,7 @@
 {
   "name": "content-studio",
-  "version": "0.1.0",
-  "description": "Team-safe content creation and post-production skills for Codex.",
+  "version": "0.2.0",
+  "description": "Public, source-backed content research and production skills for Codex.",
   "author": {
     "name": "Content Studio Contributors"
   },
@@ -10,17 +10,17 @@
   "license": "MIT",
   "keywords": [
     "content",
-    "xiaohongshu",
+    "research",
+    "assets",
     "video",
-    "image-generation",
-    "tts",
-    "seedance"
+    "audio",
+    "remotion"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Content Studio",
-    "shortDescription": "Create images, audio, social cards, and video packages safely.",
-    "longDescription": "Content Studio bundles team-shareable Codex skills for image generation, Doubao TTS/music, Seedance video generation, Xiaohongshu card rendering, short-video packaging, and English learning content workflows. It intentionally excludes real credentials and account publishing automation.",
+    "shortDescription": "Research, design, and produce content with verifiable workflows.",
+    "longDescription": "Content Studio provides 21 public Codex skills for topic discovery, licensed asset sourcing, illustrations, social cards, Mandarin voice and music, deterministic video production, and delivery verification. Publishing, private operations, personal voices, credentials, and brand presets are intentionally excluded.",
     "developerName": "Content Studio Contributors",
     "category": "Productivity",
     "capabilities": [
@@ -28,9 +28,9 @@
       "Interactive"
     ],
     "defaultPrompt": [
-      "Create a Xiaohongshu carousel package.",
-      "Generate Mandarin voiceover and BGM.",
-      "Make a short English learning video."
+      "Discover a source-backed content topic and recommend an angle.",
+      "Create a verified social-card package from this article.",
+      "Plan and produce a deterministic explainer video."
     ],
     "brandColor": "#111827"
   }

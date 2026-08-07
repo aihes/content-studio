@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Prod Video Retro Pixel Explainer Video"
+  short_description: "Help with Content Prod Video Retro Pixel Explainer Video tasks"
+  default_prompt: "Use $content-prod-video-retro-pixel-explainer-video to complete this content workflow with explicit outputs and verification."

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "prefix": "skills/content-asset-img-image-styles/assets/",
+      "source": "Original project-generated style reference atlas",
+      "license": "MIT"
+    },
+    {
+      "prefix": "skills/content-prod-img-ian-xiaohei-illustrations/assets/examples/",
+      "source": "Original project-generated illustration examples",
+      "license": "MIT"
+    },
+    {
+      "prefix": "skills/content-prod-video-create-robot-circle-presenter/assets/",
+      "source": "Original project-generated generic robot presenter",
+      "license": "MIT"
+    },
+    {
+      "prefix": "skills/content-prod-video-whiteboard-explainer-video/assets/",
+      "source": "Original project-generated whiteboard reference assets",
+      "license": "MIT"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Prod Video Seedance Video Generation"
+  short_description: "Help with Content Prod Video Seedance Video Generation tasks"
+  default_prompt: "Use $content-prod-video-seedance-video-generation to complete this content workflow with explicit outputs and verification."

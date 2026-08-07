@@ -1,0 +1,20 @@
+// 全局视觉令牌：深色主题 + 高对比。竖屏字号要放大。
+export const theme = {
+  bg: '#0B0F1A',
+  bg2: '#141B2D',
+  panel: '#1B2438',
+  panelLine: '#2A3653',
+  accent: '#3F8CFF',
+  accent2: '#22D3EE',
+  accent3: '#A78BFA',
+  text: '#F8FAFC',
+  muted: '#94A3B8',
+  codeBg: '#0F172A',
+  codeText: '#E2E8F0',
+  codeDim: '#64748B',
+  green: '#34D399',
+  yellow: '#FBBF24',
+  red: '#F87171',
+  font: '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif',
+  mono: 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace',
+} as const;

@@ -1,0 +1,14 @@
+{
+  "model": "gemini-2.5-pro-priority",
+  "verdict": "待审",
+  "scores": {
+    "hook": null,
+    "credibility": null,
+    "informationDensity": null,
+    "mobileReadability": null,
+    "visualFinish": null
+  },
+  "blockingIssues": [],
+  "reviewedAt": null,
+  "sourceReview": null
+}

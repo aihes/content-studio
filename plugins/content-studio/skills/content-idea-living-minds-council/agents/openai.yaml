@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Idea Living Minds Council"
+  short_description: "Help with Content Idea Living Minds Council tasks"
+  default_prompt: "Use $content-idea-living-minds-council to complete this content workflow with explicit outputs and verification."

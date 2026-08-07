@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Prod Blog Content Creator"
+  short_description: "Help with Content Prod Blog Content Creator tasks"
+  default_prompt: "Use $content-prod-blog-content-creator to complete this content workflow with explicit outputs and verification."

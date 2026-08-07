@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Asset Youtube Toolkit"
+  short_description: "Help with Content Asset Youtube Toolkit tasks"
+  default_prompt: "Use $content-asset-youtube-toolkit to complete this content workflow with explicit outputs and verification."
