@@ -8,7 +8,7 @@ Version `0.2.0` targets macOS and intentionally excludes account publishing, int
 
 ```bash
 codex plugin marketplace add /absolute/path/to/content-studio
-codex plugin install content-studio@content-studio-local
+codex plugin add content-studio@content-studio-local
 ```
 
 Start a new Codex task after installation so Skill discovery refreshes.
