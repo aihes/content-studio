@@ -47,7 +47,7 @@ npx remotion still src/index.ts MyVideo out/thumb.png --frame=18
    - For current AI models, products, APIs, companies, pricing, or community claims, verify current primary sources and save a concise `source_note.md`.
 2. Scaffold or reuse a Remotion project with `scripts/init_project.sh`.
 3. Put all assets under `public/`: `audio/`, `images/`, `clips/`, `lottie/`, `bgm/`.
-4. Generate narration first. For scene-based Mandarin videos, write one narration line per scene and run `scripts/tts_scenes.py --script scenes.txt --outdir public/audio --fps 30`. For English videos, use a user-configured TTS provider, then derive subtitle timing from the final audio.
+4. Generate narration first. For scene-based Mandarin videos, write one narration line per scene and run `<plugin-root>/bin/content-studio run content-prod-video-remotion-lottie-video tts_scenes.py -- --script scenes.txt --outdir public/audio --fps 30`. The shared runner supplies only the Skill's TTS variables from the user `.env`. For English videos, use a user-configured TTS provider, then derive subtitle timing from the final audio.
 5. Use the emitted `scenes.json` as the source of truth for `<Sequence from durationInFrames>` and `<Audio>` timing. Do not hand-estimate narration durations.
 6. Source visuals using `references/media-sourcing.md`: Lottie JSON, local or licensed stock images, built-in image generation, `$content-prod-video-seedance-video-generation`, or existing B-roll.
 7. Compose each scene in React. Use `useCurrentFrame()`, `interpolate()`, `spring()`, `<Sequence>`, `<Img>`, `<Video>`, `<Audio>`, `<LoadedLottie>`, and optional PixiJS effect components.

@@ -9,8 +9,8 @@ Generate narration only with a voice the user is authorized to use. This public 
 
 ## Runtime Contract
 
-- Credentials: `~/.config/content-studio/volcengine-tts.env`.
-- Precedence: command-line arguments, process environment, config file, public defaults.
+- Credentials: shared `~/.config/content-studio/.env` or narrower `volcengine-tts.env`.
+- Precedence: command-line arguments, process environment, explicit env file, repository `.env`, provider file, shared user `.env`, public defaults.
 - Output: always pass `--output`; the plugin runner supplies `outputs/content-studio/content-prod-voice-doubao-tts-generation/` when omitted at the runner layer.
 - Success: exit `0` and print JSON with `ok: true`.
 - Failure: exit non-zero and print a redacted JSON error to stderr.
@@ -28,7 +28,8 @@ VOLC_TTS_MODEL=seed-tts-2.0-standard
 ## Generate Narration
 
 ```bash
-python3 scripts/synthesize-volcengine-tts.py \
+<plugin-root>/bin/content-studio run \
+  content-prod-voice-doubao-tts-generation synthesize-volcengine-tts.py -- \
   --text "先说结论，再给证据。" \
   --output outputs/content-studio/content-prod-voice-doubao-tts-generation/voiceover.wav \
   --format wav \

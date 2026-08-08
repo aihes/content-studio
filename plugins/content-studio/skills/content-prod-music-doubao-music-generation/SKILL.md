@@ -11,7 +11,7 @@ Use this skill for local Volcengine / Doubao AI Music generation and video BGM f
 
 - For narrated XHS/TikTok-style videos, use **pure instrumental BGM** via `create-bgm`.
 - Use vocal song generation via `create-song` only when the user explicitly wants lyrics or singing.
-- Keep secrets in `~/.config/content-studio/volcengine-ai-music.env`; never print or commit keys.
+- Keep secrets in the shared `~/.config/content-studio/.env` or the narrower `volcengine-ai-music.env`; never print or commit keys.
 - Prefer postpaid for short tests. Prior local estimate was about `0.002 RMB/s`, but treat pricing as drift-prone.
 - Always save request, create response, final query response, and downloaded audio under the content output directory.
 
@@ -20,13 +20,15 @@ Use this skill for local Volcengine / Doubao AI Music generation and video BGM f
 Bundled script:
 
 ```bash
-python3 scripts/volcengine-ai-music.py --help
+<plugin-root>/bin/content-studio run \
+  content-prod-music-doubao-music-generation volcengine-ai-music.py -- --help
 ```
 
 Validate credentials and quota:
 
 ```bash
-python3 scripts/volcengine-ai-music.py \
+<plugin-root>/bin/content-studio run \
+  content-prod-music-doubao-music-generation volcengine-ai-music.py -- \
   --out-dir outputs/content-engine/music-tests/$(date +%F)-doubao-music \
   usage
 ```
@@ -34,7 +36,8 @@ python3 scripts/volcengine-ai-music.py \
 Generate pure BGM for voiceover:
 
 ```bash
-python3 scripts/volcengine-ai-music.py \
+<plugin-root>/bin/content-studio run \
+  content-prod-music-doubao-music-generation volcengine-ai-music.py -- \
   --out-dir outputs/content-engine/music-tests/$(date +%F)-doubao-bgm \
   create-bgm \
   --billing postpaid \
@@ -48,7 +51,8 @@ python3 scripts/volcengine-ai-music.py \
 Generate a vocal song only when requested:
 
 ```bash
-python3 scripts/volcengine-ai-music.py \
+<plugin-root>/bin/content-studio run \
+  content-prod-music-doubao-music-generation volcengine-ai-music.py -- \
   --out-dir outputs/content-engine/music-tests/$(date +%F)-doubao-song \
   create-song \
   --billing postpaid \

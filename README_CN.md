@@ -170,6 +170,27 @@ codex plugin add content-studio@content-studio-local
 ~/.config/content-studio/
 ```
 
+### 一份 `.env` 给所有已使用的 Skill
+
+推荐把完整示例复制成用户级统一配置。它位于 Git 仓库之外，安装、升级或重装插件都不会删除：
+
+```bash
+mkdir -p ~/.config/content-studio
+cp .env.example ~/.config/content-studio/.env
+chmod 600 ~/.config/content-studio/.env
+```
+
+然后只填写标记为“已使用”且你确实需要的 Key。统一 runner 会按目标 Skill 的白名单注入变量，例如素材 Skill 只获得素材 Provider Key，不会获得 TTS、音乐、Seedance 或 Seed3D 凭据。
+
+在本仓库开发时，也可以创建已被 Git 忽略的本地配置：
+
+```bash
+cp .env.example .env
+chmod 600 .env
+```
+
+仓库 `.env` 只服务源码开发；全局安装必须使用 `~/.config/content-studio/.env`。不要同时维护两份真实 Key，除非你明确需要本地覆盖。配置优先级为：命令行参数、当前进程环境变量、`CONTENT_STUDIO_ENV_FILE` 指向的文件、仓库 `.env`、Provider 专用文件、用户级统一 `.env`、公共默认值。
+
 | 能力 | 默认配置文件 |
 | --- | --- |
 | 公共素材搜索 | `media-assets.env` |
@@ -212,8 +233,11 @@ chmod 600 ~/.config/content-studio/*.env
 
 1. 命令行参数；
 2. 当前进程环境变量；
-3. Provider 配置文件；
-4. 不含个人信息的公共默认值。
+3. `CONTENT_STUDIO_ENV_FILE` 显式指定的文件；
+4. 仓库根目录 `.env`；
+5. Provider 专用配置文件；
+6. 用户级统一 `~/.config/content-studio/.env`；
+7. 不含个人信息的公共默认值。
 
 真实 Provider 调用可能产生费用。先使用 `--dry-run` 检查参数和输出计划，再决定是否执行。
 
@@ -240,6 +264,25 @@ outputs/content-studio/<skill-name>/
 runner 成功时退出码为 `0` 并输出稳定 JSON；失败时返回非 `0`，错误输出会经过脱敏和长度限制。产物不会写入已安装插件目录。
 
 ## 更新、卸载与回滚
+
+### 全局安装到当前 Codex 用户
+
+`codex plugin marketplace add` 和 `codex plugin add` 写入的是当前用户的 Codex 配置，因此安装后可在所有项目的新任务中使用，不需要逐个仓库安装：
+
+```bash
+cd /absolute/path/to/content-studio
+codex plugin marketplace add "$PWD"
+codex plugin add content-studio@content-studio-local
+```
+
+本机当前仓库的绝对路径示例：
+
+```bash
+codex plugin marketplace add /Users/bytedance/personal-projects/content-studio
+codex plugin add content-studio@content-studio-local
+```
+
+安装或更新后新建 Codex 任务，让 Skill 列表重新加载。凭据始终保存在 `~/.config/content-studio/.env`，不要写进插件缓存或 `~/.agents/skills`。
 
 更新仓库后重新安装：
 

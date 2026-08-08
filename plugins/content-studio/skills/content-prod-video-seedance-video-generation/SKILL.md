@@ -14,7 +14,7 @@ Use this skill for paid premium video generation with Volcengine Ark / Doubao Se
 - Generate picture only by default: `generate_audio=false`.
 - Add voiceover, BGM, ambience, subtitles, overlays, and codecs locally after generation.
 - Never regenerate paid Seedance output just to fix audio, pacing, subtitles, or container compatibility.
-- Keep secrets in `~/.config/content-studio/seedance.env`; never print or commit the Ark key.
+- Keep secrets in the shared `~/.config/content-studio/.env` or the narrower `seedance.env`; never print or commit the Ark key.
 - Public reference images must be uploaded to OSS or another public URL first. TOS/internal URLs are not a reliable public input.
 
 ## Local Config
@@ -47,7 +47,8 @@ doubao-seedance-2-0-260128
 Bundled script:
 
 ```bash
-python3 scripts/seedance-task.py --help
+<plugin-root>/bin/content-studio run \
+  content-prod-video-seedance-video-generation seedance-task.py -- --help
 ```
 
 Typical output package:
@@ -66,7 +67,8 @@ outputs/content-studio/content-prod-video-seedance-video-generation/YYYY-MM-DD-s
 ## Create A Picture-Only Video
 
 ```bash
-python3 scripts/seedance-task.py \
+<plugin-root>/bin/content-studio run \
+  content-prod-video-seedance-video-generation seedance-task.py -- \
   --prompt-file outputs/content-studio/content-prod-video-seedance-video-generation/YYYY-MM-DD-slug/prompt.md \
   --output-dir outputs/content-studio/content-prod-video-seedance-video-generation/YYYY-MM-DD-slug \
   --ratio 9:16 \
@@ -90,7 +92,8 @@ For a controlled commercial transformation:
 Example:
 
 ```bash
-python3 scripts/seedance-task.py \
+<plugin-root>/bin/content-studio run \
+  content-prod-video-seedance-video-generation seedance-task.py -- \
   --prompt-file outputs/content-studio/content-prod-video-seedance-video-generation/YYYY-MM-DD-slug/prompt.md \
   --output-dir outputs/content-studio/content-prod-video-seedance-video-generation/YYYY-MM-DD-slug \
   --first-frame-url "https://public.example.com/first.png" \

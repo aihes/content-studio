@@ -84,7 +84,7 @@ def public_relative_outdir(outdir: str) -> str:
 def synth(args, text: str, out: str) -> None:
     child_env = os.environ.copy()
     for key, value in parse_env_file(args.env_file).items():
-        if key not in IGNORED_TTS_DEFAULTS:
+        if key not in IGNORED_TTS_DEFAULTS and key not in child_env:
             child_env[key] = value
 
     cmd = [

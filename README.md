@@ -52,7 +52,9 @@ The exact names and old-to-new mapping are in [docs/migration-0.2.0.md](docs/mig
 
 ## Configuration and Outputs
 
-Provider configuration lives under `~/.config/content-studio/`. Precedence is command-line argument, process environment, provider config, then public default. No public default contains a personal identity, private source, or custom voice identifier.
+Provider configuration lives under `~/.config/content-studio/`. Precedence is command-line argument, process environment, explicitly selected env file, repository `.env`, provider config, shared user `.env`, then public default. No public default contains a personal identity, private source, or custom voice identifier.
+
+For one persistent user-level file shared by globally installed copies, copy `.env.example` to `~/.config/content-studio/.env` and set mode `600`. A repository-root `.env` is also supported for local source development and is Git-ignored. The runner filters managed variables by Skill, so an asset script is not given TTS, music, Seedance, or Seed3D credentials.
 
 Licensed-media keys belong in `media-assets.env`. Read-only social-research keys belong in `social-research.env`, including `TWITTERAPI_IO_API_KEY` for bounded X capture/search, `TIKHUB_API_KEY` for public Chinese-social URL capture, and `SCRAPECREATORS_API_KEY` for compatible cross-platform recent-content research. Optional headless web search can use one of `BRAVE_API_KEY`, `EXA_API_KEY`, `SERPER_API_KEY`, or `PARALLEL_API_KEY`. These variables never grant account-publishing permission, and the plugin does not silently call a paid provider merely because a key exists.
 

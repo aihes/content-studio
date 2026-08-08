@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import os
 import py_compile
@@ -132,6 +133,64 @@ def configuration_contract() -> int:
     return 1
 
 
+def shared_env_contract(temp: Path) -> int:
+    runner_path = PLUGIN / "scripts" / "content_studio.py"
+    spec = importlib.util.spec_from_file_location("content_studio_runner_test", runner_path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError("could not load the Content Studio runner")
+    runner = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(runner)
+
+    example_keys = {
+        line.split("=", 1)[0].strip()
+        for line in (ROOT / ".env.example").read_text(encoding="utf-8").splitlines()
+        if line and not line.startswith("#") and "=" in line
+    }
+    unreserved = sorted(example_keys - runner.RESERVED_ENV_KEYS)
+    if unreserved:
+        raise RuntimeError(f"shared runner does not classify .env.example keys: {unreserved}")
+
+    config_home = temp / "config"
+    config_home.mkdir()
+    repository_env = temp / "repository.env"
+    explicit_env = temp / "explicit.env"
+    (config_home / ".env").write_text(
+        "PEXELS_API_KEY=global-media\nVOLC_TTS_API_KEY=global-tts\n",
+        encoding="utf-8",
+    )
+    (config_home / "media-assets.env").write_text("PEXELS_API_KEY=provider-media\n", encoding="utf-8")
+    repository_env.write_text("PEXELS_API_KEY=repository-media\nARK_API_KEY=repository-ark\n", encoding="utf-8")
+    explicit_env.write_text("PEXELS_API_KEY=explicit-media\nVOLC_TTS_API_KEY=explicit-tts\n", encoding="utf-8")
+
+    media_env = runner.build_skill_env(
+        "content-asset-search-media-assets",
+        base_env={"PATH": "/usr/bin", "PEXELS_API_KEY": "process-media", "CONTENT_STUDIO_ENV_FILE": str(explicit_env)},
+        config_home=config_home,
+        repository_env=repository_env,
+    )
+    if media_env.get("PEXELS_API_KEY") != "process-media" or "VOLC_TTS_API_KEY" in media_env:
+        raise RuntimeError("shared env precedence or media Skill isolation failed")
+
+    tts_env = runner.build_skill_env(
+        "content-prod-voice-doubao-tts-generation",
+        base_env={
+            "PATH": "/usr/bin",
+            "PEXELS_API_KEY": "must-not-leak",
+            "TWITTERAPI_IO_API_KEY": "compatibility-key-must-not-leak",
+            "CONTENT_STUDIO_ENV_FILE": str(explicit_env),
+        },
+        config_home=config_home,
+        repository_env=repository_env,
+    )
+    if (
+        tts_env.get("VOLC_TTS_API_KEY") != "explicit-tts"
+        or "PEXELS_API_KEY" in tts_env
+        or "TWITTERAPI_IO_API_KEY" in tts_env
+    ):
+        raise RuntimeError("shared env explicit-file precedence or TTS Skill isolation failed")
+    return 1
+
+
 def dry_runs(temp: Path) -> int:
     tts = SKILLS / "content-prod-voice-doubao-tts-generation" / "scripts"
     music = SKILLS / "content-prod-music-doubao-music-generation" / "scripts" / "volcengine-ai-music.py"
@@ -208,6 +267,7 @@ def main() -> int:
     checks = syntax_checks() + help_checks() + configuration_contract()
     with tempfile.TemporaryDirectory(prefix="content-studio-smoke-") as temp_dir:
         temp = Path(temp_dir)
+        checks += shared_env_contract(temp)
         checks += dry_runs(temp)
         checks += artifact_checks(temp)
     print(json.dumps({"ok": True, "checks": checks}, indent=2))

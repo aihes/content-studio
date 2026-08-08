@@ -21,9 +21,15 @@ SKILLS_ROOT = PLUGIN_ROOT / "skills"
 RUNTIME_SOURCE = PLUGIN_ROOT / "runtime"
 RUNTIME_HOME = Path.home() / ".local" / "share" / "content-studio" / VERSION
 CONFIG_HOME = Path.home() / ".config" / "content-studio"
+REPOSITORY_ENV_FILE = (
+    PLUGIN_ROOT.parents[1] / ".env"
+    if PLUGIN_ROOT.parent.name == "plugins"
+    else PLUGIN_ROOT / ".repository-env-disabled"
+)
 DEFAULT_OUTPUT_ROOT = Path.cwd() / "outputs" / "content-studio"
 
 CONFIG_FILES = {
+    "shared": ".env",
     "media-assets": "media-assets.env",
     "social-research": "social-research.env",
     "volcengine-tts": "volcengine-tts.env",
@@ -32,6 +38,114 @@ CONFIG_FILES = {
     "shengsuanyun": "shengsuanyun.env",
     "lark-groups": "lark-groups.json",
 }
+
+SKILL_CONFIG_FILES = {
+    "content-asset-search-media-assets": "media-assets.env",
+    "content-prod-model3d-seed3d-model-generation": "shengsuanyun.env",
+    "content-prod-music-doubao-music-generation": "volcengine-ai-music.env",
+    "content-prod-video-remotion-lottie-video": "volcengine-tts.env",
+    "content-prod-video-seedance-video-generation": "seedance.env",
+    "content-prod-voice-doubao-tts-generation": "volcengine-tts.env",
+}
+
+SKILL_ENV_KEYS = {
+    "content-asset-search-media-assets": {
+        "PEXELS_API_KEY",
+        "PIXABAY_API_KEY",
+        "COVERR_API_KEY",
+        "UNSPLASH_ACCESS_KEY",
+        "FREESOUND_API_KEY",
+        "FREESOUND_OAUTH_TOKEN",
+        "GIPHY_API_KEY",
+        "MEDIA_ASSET_ENV",
+    },
+    "content-idea-topic-discovery": {
+        "LARK_CLI_PROFILE",
+    },
+    "content-prod-model3d-seed3d-model-generation": {
+        "BLENDER_BIN",
+        "CONTENT_STUDIO_IMAGE_UPLOADER",
+        "SSY_API_KEY",
+        "SHENGSUANYUN_API_KEY",
+    },
+    "content-prod-music-doubao-music-generation": {
+        "VOLCENGINE_AI_MUSIC_ACCESS_KEY_ID",
+        "VOLCENGINE_AI_MUSIC_CREATE_ACTION_POSTPAID",
+        "VOLCENGINE_AI_MUSIC_CREATE_ACTION_PREPAID",
+        "VOLCENGINE_AI_MUSIC_CREATE_BGM_ACTION_POSTPAID",
+        "VOLCENGINE_AI_MUSIC_CREATE_BGM_ACTION_PREPAID",
+        "VOLCENGINE_AI_MUSIC_HOST",
+        "VOLCENGINE_AI_MUSIC_QUERY_ACTION",
+        "VOLCENGINE_AI_MUSIC_SECRET_ACCESS_KEY",
+        "VOLCENGINE_AI_MUSIC_REGION",
+        "VOLCENGINE_AI_MUSIC_SERVICE",
+        "VOLCENGINE_AI_MUSIC_USAGE_ACTION",
+        "VOLCENGINE_AI_MUSIC_VERSION",
+    },
+    "content-prod-video-create-robot-circle-presenter": {
+        "RHUBARB_BIN",
+    },
+    "content-prod-video-gamified-tutorial-video": {
+        "CONTENT_STUDIO_ASSET_LIBRARY",
+        "CONTENT_STUDIO_RENDER_HOST",
+    },
+    "content-prod-video-remotion-lottie-video": {
+        "VOLC_TTS_API_VERSION",
+        "VOLC_TTS_API_KEY",
+        "VOLC_TTS_ACCESS_TOKEN",
+        "VOLC_TTS_APPID",
+        "VOLC_TTS_CLUSTER",
+        "VOLC_TTS_RESOURCE_ID",
+        "VOLC_TTS_MODEL",
+        "VOLC_TTS_VOICE",
+        "VOLC_TTS_SPEAKER",
+        "VOLC_TTS_EMOTION",
+    },
+    "content-prod-video-seedance-video-generation": {
+        "ARK_API_KEY",
+        "ARK_CONTENT_GENERATION_ENDPOINT",
+        "SEEDANCE_DEFAULT_DURATION",
+        "SEEDANCE_DEFAULT_RATIO",
+        "SEEDANCE_DEFAULT_WATERMARK",
+        "SEEDANCE_MODEL",
+    },
+    "content-prod-voice-doubao-tts-generation": {
+        "VOLC_TTS_API_VERSION",
+        "VOLC_TTS_API_KEY",
+        "VOLC_TTS_ACCESS_TOKEN",
+        "VOLC_TTS_APPID",
+        "VOLC_TTS_CLUSTER",
+        "VOLC_TTS_RESOURCE_ID",
+        "VOLC_TTS_MODEL",
+        "VOLC_TTS_VOICE",
+        "VOLC_TTS_SPEAKER",
+        "VOLC_TTS_EMOTION",
+    },
+}
+
+RESERVED_ENV_KEYS = set().union(*SKILL_ENV_KEYS.values()) | {
+    "COVERR_APP_ID",
+    "OPENVERSE_CLIENT_ID",
+    "OPENVERSE_CLIENT_SECRET",
+    "ADOBE_STOCK_API_KEY",
+    "ADOBE_STOCK_PRODUCT",
+    "SHUTTERSTOCK_CLIENT_ID",
+    "SHUTTERSTOCK_CLIENT_SECRET",
+    "TWITTERAPI_IO_API_KEY",
+    "TWITTERAPI_IO_BASE_URL",
+    "TIKHUB_API_KEY",
+    "TIKHUB_BASE_URL",
+    "SCRAPECREATORS_API_KEY",
+    "BRAVE_API_KEY",
+    "EXA_API_KEY",
+    "SERPER_API_KEY",
+    "PARALLEL_API_KEY",
+    "APIFY_API_TOKEN",
+    "INCLUDE_SOURCES",
+    "EXCLUDE_SOURCES",
+}
+ENV_KEY = re.compile(r"^[A-Z][A-Z0-9_]*$")
+MAX_ENV_FILE_BYTES = 256 * 1024
 
 SKILL_TOOLS = {
     "content-asset-video-video-highlight-skill": ("ffmpeg", "ffprobe"),
@@ -70,6 +184,66 @@ def redact(value: str, limit: int = 8000) -> str:
 def emit(payload: dict[str, Any], *, error: bool = False) -> int:
     print(json.dumps(payload, ensure_ascii=False, indent=2), file=sys.stderr if error else sys.stdout)
     return 1 if error else 0
+
+
+def parse_env_file(path: Path, *, required: bool = False) -> dict[str, str]:
+    if not path.is_file():
+        if required:
+            raise ValueError(f"Configured env file does not exist: {path}")
+        return {}
+    if path.stat().st_size > MAX_ENV_FILE_BYTES:
+        raise ValueError(f"Env file exceeds {MAX_ENV_FILE_BYTES} bytes: {path}")
+    values: dict[str, str] = {}
+    for line_number, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("export "):
+            line = line[len("export ") :].strip()
+        if "=" not in line:
+            raise ValueError(f"Invalid env line {line_number} in {path}")
+        key, value = line.split("=", 1)
+        key = key.strip()
+        if not ENV_KEY.fullmatch(key):
+            raise ValueError(f"Invalid env key on line {line_number} in {path}")
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in {"'", '"'}:
+            value = value[1:-1]
+        values[key] = value
+    return values
+
+
+def build_skill_env(
+    skill: str,
+    *,
+    base_env: dict[str, str] | None = None,
+    config_home: Path = CONFIG_HOME,
+    repository_env: Path = REPOSITORY_ENV_FILE,
+) -> dict[str, str]:
+    base = dict(os.environ if base_env is None else base_env)
+    allowed = SKILL_ENV_KEYS.get(skill, set())
+    env = dict(base)
+    for key in RESERVED_ENV_KEYS - allowed:
+        env.pop(key, None)
+    if not allowed:
+        return env
+
+    candidates: list[tuple[Path, bool]] = [(config_home / ".env", False)]
+    provider_file = SKILL_CONFIG_FILES.get(skill)
+    if provider_file:
+        candidates.append((config_home / provider_file, False))
+    candidates.append((repository_env, False))
+    explicit = base.get("CONTENT_STUDIO_ENV_FILE", "").strip()
+    if explicit:
+        candidates.append((Path(explicit).expanduser(), True))
+
+    configured: dict[str, str] = {}
+    for path, required in candidates:
+        configured.update({key: value for key, value in parse_env_file(path, required=required).items() if key in allowed})
+    for key, value in configured.items():
+        if key not in base:
+            env[key] = value
+    return env
 
 
 def command_version(name: str) -> dict[str, Any]:
@@ -265,7 +439,10 @@ def run_script(args: argparse.Namespace) -> int:
         script_args = script_args[1:]
     output_dir = Path(args.output_dir).expanduser().resolve() if args.output_dir else (DEFAULT_OUTPUT_ROOT / args.skill).resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
-    env = os.environ.copy()
+    try:
+        env = build_skill_env(args.skill)
+    except (OSError, UnicodeError, ValueError) as exc:
+        return emit({"ok": False, "error": redact(str(exc))}, error=True)
     env["CONTENT_STUDIO_OUTPUT_DIR"] = str(output_dir)
     env["CONTENT_STUDIO_CONFIG_HOME"] = str(CONFIG_HOME)
     env["PLAYWRIGHT_BROWSERS_PATH"] = str(RUNTIME_HOME / "browsers")

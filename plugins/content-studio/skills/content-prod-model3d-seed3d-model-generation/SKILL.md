@@ -19,7 +19,10 @@ Turn a reference image into a validated PBR GLB and, by default, a Blender-ready
 ## Generate And Prepare
 
 ```bash
-python3 scripts/seed3d_generate.py INPUT_IMAGE_OR_URL \
+<plugin-root>/bin/content-studio run \
+  --output-dir PATH \
+  content-prod-model3d-seed3d-model-generation seed3d_generate.py -- \
+  INPUT_IMAGE_OR_URL \
   --output-dir PATH \
   --name luna \
   --subdivision medium \
@@ -27,6 +30,8 @@ python3 scripts/seed3d_generate.py INPUT_IMAGE_OR_URL \
   --prepare-blender \
   --preview
 ```
+
+Use the shared runner so the Skill receives only its Seed3D variables from the user-level `.env` or `shengsuanyun.env`.
 
 Defaults are model `bytedance/doubao-seed3d`, medium subdivision, GLB output, and a target height of 1.8 meters. Do not use old date-suffixed model IDs.
 

@@ -1,9 +1,10 @@
 # Configuration
 
-Content Studio ships no credentials. Provider files live under `~/.config/content-studio/` and should be mode `600`.
+Content Studio ships no credentials. The recommended global file is `~/.config/content-studio/.env` with mode `600`. Provider-specific files remain supported for finer separation.
 
 | Provider or source | Default file |
 | --- | --- |
+| Shared user configuration | `.env` |
 | Licensed media search | `media-assets.env` |
 | Public social research | `social-research.env` |
 | Volcengine TTS | `volcengine-tts.env` |
@@ -34,8 +35,13 @@ The fixed precedence is:
 
 1. Explicit command-line argument.
 2. Process environment variable.
-3. Provider-specific config file.
-4. Public default.
+3. File named by `CONTENT_STUDIO_ENV_FILE`.
+4. Repository-root `.env` for local source development.
+5. Provider-specific config file.
+6. Shared user file `~/.config/content-studio/.env`.
+7. Public default.
+
+The shared runner injects only the allowlisted variables for the selected Skill. Unused compatibility variables such as TwitterAPI.io, TikHub, and ScrapeCreators are not passed to current public scripts. Direct execution of a Skill script bypasses this shared loader; use `plugins/content-studio/bin/content-studio run` when relying on the unified `.env`.
 
 Public defaults contain no personal identity, cloned voice, private source, or machine-specific path. Custom voices and private groups stay in local ignored configuration.
 

@@ -20,6 +20,17 @@ class SeedanceError(RuntimeError):
     pass
 
 
+def env_bool(value: str | None, default: bool = False) -> bool:
+    if value is None or not value.strip():
+        return default
+    normalized = value.strip().lower()
+    if normalized in {"1", "true", "yes", "on"}:
+        return True
+    if normalized in {"0", "false", "no", "off"}:
+        return False
+    raise SeedanceError("SEEDANCE_DEFAULT_WATERMARK must be true or false")
+
+
 def parse_env(path: Path) -> dict[str, str]:
     values: dict[str, str] = {}
     if not path.exists():
@@ -211,7 +222,7 @@ def main() -> int:
         "generate_audio": bool(args.generate_audio),
         "ratio": args.ratio or config.get("SEEDANCE_DEFAULT_RATIO", "9:16"),
         "duration": args.duration or int(config.get("SEEDANCE_DEFAULT_DURATION", "8")),
-        "watermark": bool(args.watermark),
+        "watermark": bool(args.watermark) or env_bool(config.get("SEEDANCE_DEFAULT_WATERMARK")),
     }
     if args.resolution:
         payload["resolution"] = args.resolution
