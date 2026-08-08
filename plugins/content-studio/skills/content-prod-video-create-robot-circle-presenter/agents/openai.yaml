@@ -1,4 +1,0 @@
-interface:
-  display_name: "Content Prod Video Create Robot Circle Presenter"
-  short_description: "Help with Content Prod Video Create Robot Circle Presenter tasks"
-  default_prompt: "Use $content-prod-video-create-robot-circle-presenter to complete this content workflow with explicit outputs and verification."

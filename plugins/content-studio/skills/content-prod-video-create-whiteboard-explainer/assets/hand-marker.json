@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "asset_id": "content-studio-hand-marker-v1",
+  "file": "hand-marker.png",
+  "mime_type": "image/png",
+  "width": 941,
+  "height": 1672,
+  "sha256": "be7cdca6510676328f47c0ead488e5b8f8647fe1fed8d5112e102d667e51ff1f",
+  "tip": {
+    "x": 114,
+    "y": 1098
+  },
+  "mirror": {
+    "supported": true,
+    "mirrored_tip_x_formula": "width - tip.x"
+  },
+  "source": "Original project-generated whiteboard reference asset",
+  "license": "MIT",
+  "redistribution_allowed": true
+}

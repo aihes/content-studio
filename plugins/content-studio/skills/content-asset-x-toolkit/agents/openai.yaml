@@ -1,4 +1,4 @@
 interface:
-  display_name: "Content Asset X Toolkit"
-  short_description: "Help with Content Asset X Toolkit tasks"
-  default_prompt: "Use $content-asset-x-toolkit to complete this content workflow with explicit outputs and verification."
+  display_name: "X Public Content Toolkit"
+  short_description: "Read public X posts and inspect authorized media"
+  default_prompt: "Use $content-asset-x-toolkit to read this public X URL through the bounded provider fallback chain and return verified, normalized results."

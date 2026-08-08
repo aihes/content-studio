@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "tools": {
+    "yt-dlp": {
+      "version": "2026.07.04",
+      "minimum_version": "2026.07.04",
+      "license": "Unlicense with bundled third-party notices",
+      "source": "https://github.com/yt-dlp/yt-dlp/releases/tag/2026.07.04",
+      "darwin": {
+        "asset": "yt-dlp_macos",
+        "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.07.04/yt-dlp_macos",
+        "sha256": "498bd0dae17855c599d371d68ec5bafc439a9d8640e838be25c765a9792f261b",
+        "size": 38256544
+      }
+    }
+  }
+}

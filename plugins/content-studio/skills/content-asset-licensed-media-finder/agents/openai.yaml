@@ -1,0 +1,4 @@
+interface:
+  display_name: "Licensed Media Finder"
+  short_description: "Find licensed video, image, audio, and GIF assets"
+  default_prompt: "Use $content-asset-licensed-media-finder to find, review, and select licensed media assets for this production."

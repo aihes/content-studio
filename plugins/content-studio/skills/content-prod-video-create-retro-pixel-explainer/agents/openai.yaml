@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Retro Pixel Explainer"
+  short_description: "Create sprite-based retro pixel explainers from bundled assets."
+  default_prompt: "Use $content-prod-video-create-retro-pixel-explainer to create a verified pixel-art explainer with bundled sprites."

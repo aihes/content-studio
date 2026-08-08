@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compose Remotion Video"
+  short_description: "Compose deterministic Remotion videos with audio and captions."
+  default_prompt: "Use $content-prod-video-compose-remotion-video to compose this material into a verified final video."

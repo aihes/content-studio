@@ -1,4 +1,0 @@
-interface:
-  display_name: "Content Prod Video Shape Morph Animation"
-  short_description: "Help with Content Prod Video Shape Morph Animation tasks"
-  default_prompt: "Use $content-prod-video-shape-morph-animation to complete this content workflow with explicit outputs and verification."

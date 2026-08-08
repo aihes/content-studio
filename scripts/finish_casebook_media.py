@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 
 REPO = Path(__file__).resolve().parents[1]
-ROBOT_BASE = REPO / "plugins/content-studio/skills/content-prod-video-create-robot-circle-presenter/assets/robot-base-clean.png"
+ROBOT_BASE = REPO / "plugins/content-studio/skills/content-prod-video-add-robot-presenter-overlay/assets/robot-base-clean.png"
 FONT_PATHS = (Path("/System/Library/Fonts/PingFang.ttc"), Path("/System/Library/Fonts/Supplemental/Arial Unicode.ttf"))
 
 
@@ -100,7 +100,7 @@ def mouth(draw: ImageDraw.ImageDraw, center: tuple[int, int], cue: str) -> None:
 
 
 def build_robot(root: Path, voice: Path) -> Path:
-    case = root / "cases/content-prod-video-create-robot-circle-presenter"
+    case = root / "cases/content-prod-video-add-robot-presenter-overlay"
     cues_data = json.loads((case / "output/mouth-cues.json").read_text(encoding="utf-8"))
     cues = cues_data.get("mouthCues", cues_data.get("mouth_cues", []))
     base = Image.open(ROBOT_BASE).convert("RGBA")
@@ -162,7 +162,7 @@ def mux(video: Path, voice: Path, music: Path, duration: float, output: Path) ->
 def make_contact_sheet(root: Path) -> Path:
     candidates = []
     for case in sorted((root / "cases").iterdir()):
-        if case.name == "content-asset-search-media-assets":
+        if case.name == "content-asset-licensed-media-finder":
             selected_video = case / "output/selected-pexels/pexels-6177796.mp4"
             if selected_video.is_file():
                 contact_frame = root / "report/contact-frames/pexels-6177796.jpg"
@@ -229,10 +229,10 @@ def main() -> int:
 
     robot = build_robot(root, voice)
     durations = {
-        "content-prod-video-remotion-lottie-video": 12,
-        "content-prod-video-gamified-tutorial-video": 12,
-        "content-prod-video-retro-pixel-explainer-video": 10,
-        "content-prod-video-whiteboard-explainer-video": 15,
+        "content-prod-video-compose-remotion-video": 12,
+        "content-prod-video-create-gamified-tutorial": 12,
+        "content-prod-video-create-retro-pixel-explainer": 10,
+        "content-prod-video-create-whiteboard-explainer": 15,
     }
     outputs = {"robot": str(robot.relative_to(root))}
     for skill, duration in durations.items():
@@ -242,14 +242,14 @@ def main() -> int:
         mux(source, voice, music, duration, target)
         write_json(case / "qa/media-probe.json", probe(target))
         outputs[skill] = str(target.relative_to(root))
-    write_json(cases / "content-prod-video-create-robot-circle-presenter/qa/media-probe.json", probe(robot))
+    write_json(cases / "content-prod-video-add-robot-presenter-overlay/qa/media-probe.json", probe(robot))
 
-    seedance_case = cases / "content-prod-video-seedance-video-generation"
+    seedance_case = cases / "content-prod-video-generate-seedance-shot"
     seedance = seedance_case / "output/raw/seedance-raw.mp4"
     if seedance.exists():
         write_json(seedance_case / "qa/media-probe.json", probe(seedance))
         write_json(seedance_case / "provider.json", {"mode": "provider", "called": True, "billable": True, "attempts": 1, "estimated_cost_cny": 20.0, "status": "succeeded"})
-    write_json(cases / "content-prod-video-shape-morph-animation/qa/media-probe.json", probe(cases / "content-prod-video-shape-morph-animation/output/final.mp4"))
+    write_json(cases / "content-prod-video-create-shape-morph-effect/qa/media-probe.json", probe(cases / "content-prod-video-create-shape-morph-effect/output/final.mp4"))
     contact = make_contact_sheet(root)
     write_json(root / "report/media-finish.json", {"ok": True, "outputs": outputs, "contact_sheet": str(contact.relative_to(root))})
     print(json.dumps({"ok": True, "contact_sheet": str(contact), "outputs": outputs}, ensure_ascii=False, indent=2))

@@ -18,7 +18,7 @@ Always run `-F` when the requested combination fails. Availability varies by vid
 ## Playlists and Batches
 
 ```bash
-yt-dlp --no-update --playlist-start 1 --playlist-end 5 \
+<plugin-root>/bin/content-studio tool yt-dlp -- --no-update --playlist-start 1 --playlist-end 5 \
   --download-archive downloaded.txt \
   -o "outputs/content-studio/content-asset-youtube-toolkit/%(playlist_index)03d-%(id)s.%(ext)s" \
   "PLAYLIST_URL"
@@ -29,8 +29,8 @@ Use `--no-playlist` for a single video URL that also belongs to a playlist.
 ## Thumbnail and Chapter Metadata
 
 ```bash
-yt-dlp --no-update --skip-download --write-thumbnail "URL"
-yt-dlp --no-update --dump-single-json "URL"
+<plugin-root>/bin/content-studio tool yt-dlp -- --no-update --skip-download --write-thumbnail "URL"
+<plugin-root>/bin/content-studio tool yt-dlp -- --no-update --dump-single-json "URL"
 ```
 
 Chapter arrays are part of JSON metadata when the uploader or YouTube provides them. Validate chapter times before using them as clip boundaries.

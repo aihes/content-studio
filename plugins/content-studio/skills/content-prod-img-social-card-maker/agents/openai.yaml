@@ -1,4 +1,0 @@
-interface:
-  display_name: "Content Prod Img Social Card Maker"
-  short_description: "Help with Content Prod Img Social Card Maker tasks"
-  default_prompt: "Use $content-prod-img-social-card-maker to complete this content workflow with explicit outputs and verification."

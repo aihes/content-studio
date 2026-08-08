@@ -1,4 +1,0 @@
-interface:
-  display_name: "Content Asset Img Image Styles"
-  short_description: "Help with Content Asset Img Image Styles tasks"
-  default_prompt: "Use $content-asset-img-image-styles to complete this content workflow with explicit outputs and verification."

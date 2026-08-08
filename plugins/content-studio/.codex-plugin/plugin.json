@@ -1,6 +1,6 @@
 {
   "name": "content-studio",
-  "version": "0.2.0",
+  "version": "0.3.0+codex.20260808113001",
   "description": "Public, source-backed content research and production skills for Codex.",
   "author": {
     "name": "Content Studio Contributors"
@@ -20,7 +20,7 @@
   "interface": {
     "displayName": "Content Studio",
     "shortDescription": "Research, design, and produce content with verifiable workflows.",
-    "longDescription": "Content Studio provides 20 public Codex skills for topic discovery, licensed asset sourcing, illustrations, social cards, Mandarin voice and music, deterministic video production, and delivery verification. Publishing, private operations, personal voices, credentials, and brand presets are intentionally excluded.",
+    "longDescription": "Content Studio provides 21 public Codex skills for AI news discovery, bounded Chinese social research, licensed asset sourcing, illustrations, social cards, Mandarin voice and music, deterministic video production, and delivery verification. Publishing, private operations, personal voices, credentials, and brand presets are intentionally excluded.",
     "developerName": "Content Studio Contributors",
     "category": "Productivity",
     "capabilities": [
@@ -28,7 +28,8 @@
       "Interactive"
     ],
     "defaultPrompt": [
-      "Discover a source-backed content topic and recommend an angle.",
+      "Discover source-backed AI news and recommend an angle.",
+      "Search current public Chinese social-media signals with bounded provider use.",
       "Create a verified social-card package from this article.",
       "Plan and produce a deterministic explainer video."
     ],

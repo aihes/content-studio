@@ -1,0 +1,4 @@
+interface:
+  display_name: "China Social Radar"
+  short_description: "Search Chinese social signals and assess video retrieval"
+  default_prompt: "Use $content-idea-china-social-radar to find current Chinese social-media signals and report whether selected public videos are retrievable for authorized analysis."

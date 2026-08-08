@@ -1,4 +1,0 @@
-interface:
-  display_name: "Content Prod Video Gamified Tutorial Video"
-  short_description: "Help with Content Prod Video Gamified Tutorial Video tasks"
-  default_prompt: "Use $content-prod-video-gamified-tutorial-video to complete this content workflow with explicit outputs and verification."

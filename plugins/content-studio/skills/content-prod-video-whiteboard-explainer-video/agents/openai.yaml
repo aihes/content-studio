@@ -1,4 +1,0 @@
-interface:
-  display_name: "Content Prod Video Whiteboard Explainer Video"
-  short_description: "Help with Content Prod Video Whiteboard Explainer Video tasks"
-  default_prompt: "Use $content-prod-video-whiteboard-explainer-video to complete this content workflow with explicit outputs and verification."

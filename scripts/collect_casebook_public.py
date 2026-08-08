@@ -50,7 +50,7 @@ def fetch_json(url: str, headers: dict[str, str] | None = None) -> dict:
 
 
 def collect_pexels(root: Path, env: dict[str, str]) -> dict:
-    case = root / "cases" / "content-asset-search-media-assets"
+    case = root / "cases" / "content-asset-licensed-media-finder"
     output = case / "output" / "selected-pexels"
     output.mkdir(parents=True, exist_ok=True)
     key = env.get("PEXELS_API_KEY")

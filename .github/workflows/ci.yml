@@ -26,6 +26,7 @@ jobs:
 
       - name: Validate plugin manifest and all Skills
         run: |
+          python scripts/build_asset_manifests.py --check
           python scripts/audit_public_plugin.py
           for skill in plugins/content-studio/skills/content-*; do
             python .ci-tools/quick_validate.py "$skill"
@@ -33,7 +34,7 @@ jobs:
 
       - name: Offline and dry-run smoke tests
         run: |
-          python -m py_compile scripts/casebook.py scripts/generate_casebook_local.py scripts/collect_casebook_public.py scripts/finish_casebook_media.py
+          python -m py_compile scripts/build_asset_manifests.py scripts/casebook.py scripts/generate_casebook_local.py scripts/collect_casebook_public.py scripts/finish_casebook_media.py
           python scripts/smoke_test.py
           python scripts/casebook.py validate docs/cases/content-studio-self-demo --summary-only
 
@@ -53,6 +54,6 @@ jobs:
           CONTENT_STUDIO_NODE_MODULES: ${{ github.workspace }}/plugins/content-studio/runtime/node_modules
           PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/plugins/content-studio/runtime/browsers
         run: |
-          node plugins/content-studio/skills/content-prod-img-social-card-maker/scripts/render-social-deck.mjs plugins/content-studio/skills/content-prod-img-social-card-maker/assets/template-swiss-card.html --output-dir "$RUNNER_TEMP/social-card"
-          node plugins/content-studio/skills/content-prod-img-social-card-maker/scripts/render-social-deck.mjs plugins/content-studio/examples/social-card-anonymous.html --output-dir "$RUNNER_TEMP/social-card-anonymous"
-          node plugins/content-studio/skills/content-prod-img-social-card-maker/scripts/validate-social-deck.mjs plugins/content-studio/skills/content-prod-img-social-card-maker/assets/template-swiss-card.html
+          node plugins/content-studio/skills/content-prod-img-html-css-social-card-renderer/scripts/render-social-deck.mjs plugins/content-studio/skills/content-prod-img-html-css-social-card-renderer/assets/template-swiss-card.html --output-dir "$RUNNER_TEMP/social-card"
+          node plugins/content-studio/skills/content-prod-img-html-css-social-card-renderer/scripts/render-social-deck.mjs plugins/content-studio/examples/social-card-anonymous.html --output-dir "$RUNNER_TEMP/social-card-anonymous"
+          node plugins/content-studio/skills/content-prod-img-html-css-social-card-renderer/scripts/validate-social-deck.mjs plugins/content-studio/skills/content-prod-img-html-css-social-card-renderer/assets/template-swiss-card.html

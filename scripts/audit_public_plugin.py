@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import re
 import sys
 import tempfile
@@ -17,29 +18,30 @@ SKILLS = PLUGIN / "skills"
 MAX_COMPRESSED_BYTES = 25 * 1024 * 1024
 
 EXPECTED_SKILLS = {
-    "content-asset-img-image-styles",
-    "content-asset-search-media-assets",
+    "content-asset-img-imagegen-style-library",
+    "content-asset-licensed-media-finder",
     "content-asset-video-video-highlight-skill",
     "content-asset-x-toolkit",
     "content-asset-youtube-toolkit",
     "content-idea-living-minds-council",
-    "content-idea-topic-discovery",
+    "content-idea-ai-news-radar",
+    "content-idea-china-social-radar",
     "content-prod-blog-content-creator",
-    "content-prod-img-ian-xiaohei-illustrations",
-    "content-prod-img-social-card-maker",
+    "content-prod-img-imagegen-ian-xiaohei-illustrations",
+    "content-prod-img-html-css-social-card-renderer",
     "content-prod-model3d-seed3d-model-generation",
     "content-prod-music-doubao-music-generation",
-    "content-prod-video-create-robot-circle-presenter",
-    "content-prod-video-gamified-tutorial-video",
-    "content-prod-video-remotion-lottie-video",
-    "content-prod-video-retro-pixel-explainer-video",
-    "content-prod-video-seedance-video-generation",
-    "content-prod-video-shape-morph-animation",
-    "content-prod-video-whiteboard-explainer-video",
+    "content-prod-video-add-robot-presenter-overlay",
+    "content-prod-video-create-gamified-tutorial",
+    "content-prod-video-compose-remotion-video",
+    "content-prod-video-create-retro-pixel-explainer",
+    "content-prod-video-generate-seedance-shot",
+    "content-prod-video-create-shape-morph-effect",
+    "content-prod-video-create-whiteboard-explainer",
     "content-prod-voice-doubao-tts-generation",
 }
 
-MEDIA_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".mp4", ".mov", ".svg", ".ttf", ".otf"}
+MEDIA_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".mp4", ".mov", ".svg", ".ttf", ".otf", ".glb", ".ogg"}
 TEXT_SUFFIXES = {".md", ".txt", ".json", ".yaml", ".yml", ".py", ".js", ".mjs", ".ts", ".tsx", ".sh", ".html", ".css", ".env", ""}
 FORBIDDEN_PARTS = {"node_modules", ".venv", "venv", "__pycache__", "outputs", "output", "logs", "log", ".cache"}
 FORBIDDEN_TEXT = {
@@ -74,10 +76,30 @@ def check_manifest(errors: list[str]) -> None:
         return
     if manifest.get("name") != "content-studio":
         errors.append("manifest name must be content-studio")
-    if manifest.get("version") != "0.2.0":
-        errors.append("manifest version must be 0.2.0")
+    version = str(manifest.get("version", ""))
+    if not re.fullmatch(r"0\.3\.0(?:\+codex\.[0-9A-Za-z.-]+)?", version):
+        errors.append("manifest version must be 0.3.0 with only an optional +codex.<cachebuster> suffix")
     if manifest.get("skills") != "./skills/":
         errors.append("manifest skills path must be ./skills/")
+
+
+def check_runtime_tools(errors: list[str]) -> None:
+    lock_path = PLUGIN / "runtime" / "tools.lock.json"
+    try:
+        lock = json.loads(lock_path.read_text(encoding="utf-8"))
+        yt_dlp = lock["tools"]["yt-dlp"]
+        darwin = yt_dlp["darwin"]
+    except (OSError, json.JSONDecodeError, KeyError, TypeError) as exc:
+        errors.append(f"invalid runtime tool lock: {exc}")
+        return
+    if yt_dlp.get("version") != yt_dlp.get("minimum_version"):
+        errors.append("yt-dlp locked and minimum versions must match for 0.3.0")
+    if not str(darwin.get("url", "")).startswith("https://github.com/yt-dlp/yt-dlp/releases/download/"):
+        errors.append("yt-dlp lock must use an official GitHub release asset")
+    if not re.fullmatch(r"[0-9a-f]{64}", str(darwin.get("sha256", ""))):
+        errors.append("yt-dlp lock must contain a SHA-256 digest")
+    if not isinstance(darwin.get("size"), int) or darwin["size"] <= 0:
+        errors.append("yt-dlp lock must contain a positive asset size")
 
 
 def check_skills(errors: list[str]) -> None:
@@ -177,6 +199,54 @@ def check_assets(errors: list[str]) -> None:
             errors.append(f"asset has no provenance entry: {relative}")
 
 
+def check_asset_pack_manifests(errors: list[str]) -> None:
+    manifests = [
+        SKILLS / "content-prod-video-create-gamified-tutorial" / "assets" / "starter-pack" / "manifest.json",
+        SKILLS / "content-prod-video-create-retro-pixel-explainer" / "assets" / "agent-workshop" / "manifest.json",
+    ]
+    for manifest_path in manifests:
+        try:
+            payload = json.loads(manifest_path.read_text(encoding="utf-8"))
+            files = payload["files"]
+        except (OSError, json.JSONDecodeError, KeyError, TypeError) as exc:
+            errors.append(f"invalid asset pack manifest {manifest_path.relative_to(PLUGIN)}: {exc}")
+            continue
+        if payload.get("schema_version") != 1 or payload.get("redistribution_allowed") is not True:
+            errors.append(f"asset pack is not publicly redistributable: {manifest_path.relative_to(PLUGIN)}")
+        root = manifest_path.parent
+        expected: set[str] = set()
+        total_bytes = 0
+        for entry in files:
+            relative = entry.get("path")
+            if not isinstance(relative, str) or not relative or Path(relative).is_absolute() or ".." in Path(relative).parts:
+                errors.append(f"invalid asset path in {manifest_path.relative_to(PLUGIN)}: {relative!r}")
+                continue
+            expected.add(relative)
+            path = root / relative
+            if not path.is_file():
+                errors.append(f"missing bundled asset: {path.relative_to(PLUGIN)}")
+                continue
+            actual_bytes = path.stat().st_size
+            actual_sha = hashlib.sha256(path.read_bytes()).hexdigest()
+            total_bytes += actual_bytes
+            if actual_bytes != entry.get("bytes") or actual_sha != entry.get("sha256"):
+                errors.append(f"bundled asset hash mismatch: {path.relative_to(PLUGIN)}")
+            if not entry.get("license") or entry.get("redistribution_allowed") is not True:
+                errors.append(f"bundled asset license metadata missing: {path.relative_to(PLUGIN)}")
+        actual = {
+            path.relative_to(root).as_posix()
+            for path in root.rglob("*")
+            if path.is_file() and path.name != "manifest.json"
+        }
+        if actual != expected:
+            errors.append(
+                f"asset pack file list mismatch in {manifest_path.relative_to(PLUGIN)}; "
+                f"missing={sorted(expected - actual)} extra={sorted(actual - expected)}"
+            )
+        if payload.get("file_count") != len(expected) or payload.get("total_bytes") != total_bytes:
+            errors.append(f"asset pack totals mismatch: {manifest_path.relative_to(PLUGIN)}")
+
+
 def compressed_size() -> int:
     with tempfile.TemporaryDirectory(prefix="content-studio-audit-") as temp:
         archive = Path(temp) / "content-studio.zip"
@@ -190,10 +260,12 @@ def compressed_size() -> int:
 def main() -> int:
     errors: list[str] = []
     check_manifest(errors)
+    check_runtime_tools(errors)
     check_skills(errors)
     check_tree(errors)
     check_links(errors)
     check_assets(errors)
+    check_asset_pack_manifests(errors)
     size = compressed_size()
     if size >= MAX_COMPRESSED_BYTES:
         errors.append(f"compressed plugin is {size} bytes; limit is {MAX_COMPRESSED_BYTES}")

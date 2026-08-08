@@ -1,0 +1,4 @@
+interface:
+  display_name: "ImageGen Style Library"
+  short_description: "为 Codex ImageGen 选择风格并组合中文生图提示词"
+  default_prompt: "Use $content-asset-img-imagegen-style-library to choose a suitable visual style and compose a production-ready ImageGen prompt."

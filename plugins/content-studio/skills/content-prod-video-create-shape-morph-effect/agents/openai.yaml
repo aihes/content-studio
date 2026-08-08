@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Shape Morph Effect"
+  short_description: "Create reusable closed-shape morph effects with clean geometry."
+  default_prompt: "Use $content-prod-video-create-shape-morph-effect to create a clean reusable morph between these shapes."

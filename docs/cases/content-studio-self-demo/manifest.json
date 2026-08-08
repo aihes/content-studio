@@ -8,17 +8,17 @@
   "cases": [
     {
       "category": "assets",
-      "skill": "content-asset-img-image-styles",
+      "skill": "content-asset-img-imagegen-style-library",
       "title": "教育插画风格选择与封面验证",
       "status": "pass",
-      "result": "cases/content-asset-img-image-styles/result.json"
+      "result": "cases/content-asset-img-imagegen-style-library/result.json"
     },
     {
       "category": "assets",
-      "skill": "content-asset-search-media-assets",
+      "skill": "content-asset-licensed-media-finder",
       "title": "有许可证的工作台素材搜索与选择",
       "status": "pass",
-      "result": "cases/content-asset-search-media-assets/result.json"
+      "result": "cases/content-asset-licensed-media-finder/result.json"
     },
     {
       "category": "assets",
@@ -50,10 +50,10 @@
     },
     {
       "category": "ideas",
-      "skill": "content-idea-topic-discovery",
-      "title": "Content Studio 自说明选题发现与评分",
+      "skill": "content-idea-ai-news-radar",
+      "title": "Content Studio 自说明 AI 新闻发现与评分",
       "status": "pass",
-      "result": "cases/content-idea-topic-discovery/result.json"
+      "result": "cases/content-idea-ai-news-radar/result.json"
     },
     {
       "category": "production",
@@ -64,17 +64,17 @@
     },
     {
       "category": "production",
-      "skill": "content-prod-img-ian-xiaohei-illustrations",
+      "skill": "content-prod-img-imagegen-ian-xiaohei-illustrations",
       "title": "20 个 Skill 串联的小黑正文插图",
       "status": "pass",
-      "result": "cases/content-prod-img-ian-xiaohei-illustrations/result.json"
+      "result": "cases/content-prod-img-imagegen-ian-xiaohei-illustrations/result.json"
     },
     {
       "category": "production",
-      "skill": "content-prod-img-social-card-maker",
+      "skill": "content-prod-img-html-css-social-card-renderer",
       "title": "三张竖卡与微信双封面",
       "status": "pass",
-      "result": "cases/content-prod-img-social-card-maker/result.json"
+      "result": "cases/content-prod-img-html-css-social-card-renderer/result.json"
     },
     {
       "category": "production",
@@ -92,52 +92,52 @@
     },
     {
       "category": "production",
-      "skill": "content-prod-video-create-robot-circle-presenter",
+      "skill": "content-prod-video-add-robot-presenter-overlay",
       "title": "Rhubarb 嘴型驱动的机器人讲解员",
       "status": "pass",
-      "result": "cases/content-prod-video-create-robot-circle-presenter/result.json"
+      "result": "cases/content-prod-video-add-robot-presenter-overlay/result.json"
     },
     {
       "category": "production",
-      "skill": "content-prod-video-gamified-tutorial-video",
+      "skill": "content-prod-video-create-gamified-tutorial",
       "title": "收集证据晶体的关卡式教学片段",
       "status": "pass",
-      "result": "cases/content-prod-video-gamified-tutorial-video/result.json"
+      "result": "cases/content-prod-video-create-gamified-tutorial/result.json"
     },
     {
       "category": "production",
-      "skill": "content-prod-video-remotion-lottie-video",
+      "skill": "content-prod-video-compose-remotion-video",
       "title": "研究到交付的代码驱动动效",
       "status": "pass",
-      "result": "cases/content-prod-video-remotion-lottie-video/result.json"
+      "result": "cases/content-prod-video-compose-remotion-video/result.json"
     },
     {
       "category": "production",
-      "skill": "content-prod-video-retro-pixel-explainer-video",
+      "skill": "content-prod-video-create-retro-pixel-explainer",
       "title": "像素机器人穿越三个内容节点",
       "status": "pass",
-      "result": "cases/content-prod-video-retro-pixel-explainer-video/result.json"
+      "result": "cases/content-prod-video-create-retro-pixel-explainer/result.json"
     },
     {
       "category": "production",
-      "skill": "content-prod-video-seedance-video-generation",
+      "skill": "content-prod-video-generate-seedance-shot",
       "title": "Seedance 生成的内容工作台镜头",
       "status": "pass",
-      "result": "cases/content-prod-video-seedance-video-generation/result.json"
+      "result": "cases/content-prod-video-generate-seedance-shot/result.json"
     },
     {
       "category": "production",
-      "skill": "content-prod-video-shape-morph-animation",
+      "skill": "content-prod-video-create-shape-morph-effect",
       "title": "Skill 圆角图标变为播放按钮",
       "status": "pass",
-      "result": "cases/content-prod-video-shape-morph-animation/result.json"
+      "result": "cases/content-prod-video-create-shape-morph-effect/result.json"
     },
     {
       "category": "production",
-      "skill": "content-prod-video-whiteboard-explainer-video",
+      "skill": "content-prod-video-create-whiteboard-explainer",
       "title": "Brief 到 QA 的白板解释",
       "status": "pass",
-      "result": "cases/content-prod-video-whiteboard-explainer-video/result.json"
+      "result": "cases/content-prod-video-create-whiteboard-explainer/result.json"
     },
     {
       "category": "production",

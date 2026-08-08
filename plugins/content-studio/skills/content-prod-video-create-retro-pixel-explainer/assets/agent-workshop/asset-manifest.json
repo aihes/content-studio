@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "library_id": "agent-workshop-pixel",
+  "style": "low-saturation retro-futurist pixel art",
+  "license": "MIT",
+  "redistribution_allowed": true,
+  "assets": [
+    {
+      "id": "agent-robot-walk-upright-v4",
+      "type": "character-animation",
+      "action": "walk",
+      "status": "production",
+      "preview": "agent-robot-walk-v4-upright.png",
+      "animation": {
+        "frames_glob": "robot-frames-v4-upright/walk-*.png",
+        "frame_count": 8,
+        "fps": 4,
+        "canvas": [418, 340],
+        "pivot": [209, 320],
+        "baseline_y": 320,
+        "tag": "walk-upright",
+        "aseprite_json": "aseprite/agent-robot-walk-upright-v4-sheet.json",
+        "thresholds": {
+          "max_center_drift": 2.0,
+          "max_height_range": 2,
+          "max_baseline_drift": 1,
+          "max_baseline_offset": 1
+        }
+      },
+      "usage": ["路径推进", "流程顺序", "模块间移动", "任务路由"]
+    },
+    {
+      "id": "agent-robot-terminal-stable-v4",
+      "type": "character-animation",
+      "action": "operate-terminal",
+      "status": "production",
+      "preview": "agent-robot-terminal-v4-stable.png",
+      "animation": {
+        "frames_glob": "terminal-frames-v4-stable/terminal-*.png",
+        "frame_count": 4,
+        "fps": 2,
+        "canvas": [543, 440],
+        "pivot": [271, 402],
+        "baseline_y": 402,
+        "tag": "terminal-stable",
+        "aseprite_json": "aseprite/agent-robot-terminal-stable-v4-sheet.json",
+        "thresholds": {
+          "max_center_drift": 1.0,
+          "max_height_range": 1,
+          "max_baseline_drift": 1,
+          "max_baseline_offset": 1
+        }
+      },
+      "usage": ["Shell 操作", "搜索", "工具调用", "执行与测试", "反馈闭环"]
+    },
+    {
+      "id": "containment-pod-states",
+      "type": "runtime-prop",
+      "status": "production",
+      "preview": "runtime-rows/containment-pod-states.png",
+      "states": 3,
+      "usage": ["隔离", "权限边界", "安全执行"]
+    },
+    {
+      "id": "container-module-states",
+      "type": "runtime-prop",
+      "status": "production",
+      "preview": "runtime-rows/container-module-states.png",
+      "states": 3,
+      "usage": ["容器", "运行环境", "依赖封装"]
+    },
+    {
+      "id": "persistent-shell-states",
+      "type": "runtime-prop",
+      "status": "production",
+      "preview": "runtime-rows/persistent-shell-states.png",
+      "states": 3,
+      "usage": ["持久 Shell", "上下文累积", "命令执行"]
+    },
+    {
+      "id": "timeout-states",
+      "type": "runtime-prop",
+      "status": "production",
+      "preview": "runtime-rows/timeout-states.png",
+      "states": 3,
+      "usage": ["超时", "取消", "有界自主"]
+    },
+    {
+      "id": "safe-execution-states",
+      "type": "runtime-prop",
+      "status": "production",
+      "preview": "runtime-rows/safe-execution-states.png",
+      "states": 3,
+      "usage": ["校验", "护栏", "安全完成"]
+    },
+    {
+      "id": "harness-rack-states",
+      "type": "runtime-prop",
+      "status": "production",
+      "preview": "runtime-rows/harness-rack-states.png",
+      "states": 3,
+      "usage": ["工具架", "Skill", "MCP", "搜索与编辑"]
+    },
+    {
+      "id": "dogfood-conveyor-states",
+      "type": "story-prop",
+      "status": "production",
+      "preview": "story-rows/dogfood-conveyor-states.png",
+      "states": 3,
+      "usage": ["Dogfooding", "用户反馈", "迭代循环"]
+    },
+    {
+      "id": "speed-radar-states",
+      "type": "story-prop",
+      "status": "production",
+      "preview": "story-rows/speed-radar-states.png",
+      "states": 3,
+      "usage": ["速度提升", "能力升级", "效率 Buff"]
+    },
+    {
+      "id": "unfinished-bridge-states",
+      "type": "story-prop",
+      "status": "production",
+      "preview": "story-rows/unfinished-bridge-states.png",
+      "states": 3,
+      "usage": ["未完成产品", "能力缺口", "等待模型升级"]
+    },
+    {
+      "id": "dual-keys-states",
+      "type": "story-prop",
+      "status": "production",
+      "preview": "story-rows/dual-keys-states.png",
+      "states": 3,
+      "usage": ["双重条件", "能力与商业模式", "权限与复核"]
+    },
+    {
+      "id": "control-tower-states",
+      "type": "story-prop",
+      "status": "production",
+      "preview": "story-rows/control-tower-states.png",
+      "states": 3,
+      "usage": ["并行 Agent", "任务调度", "编排"]
+    },
+    {
+      "id": "auto-accept-shields-states",
+      "type": "story-prop",
+      "status": "production",
+      "preview": "story-rows/auto-accept-shields-states.png",
+      "states": 3,
+      "usage": ["自动授权", "审计", "回滚", "安全盾"]
+    },
+    {
+      "id": "judgement-tower-states",
+      "type": "story-prop",
+      "status": "production",
+      "preview": "story-rows/judgement-tower-states.png",
+      "states": 3,
+      "usage": ["人类判断", "目标与约束", "最终责任"]
+    }
+  ]
+}

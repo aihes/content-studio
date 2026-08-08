@@ -1,0 +1,4 @@
+interface:
+  display_name: "HTML/CSS Social Card Renderer"
+  short_description: "用 HTML/CSS 和 Playwright 渲染社交卡片与公众号封面"
+  default_prompt: "Use $content-prod-img-html-css-social-card-renderer to render this content as deterministic HTML/CSS social cards and verify the exported images."

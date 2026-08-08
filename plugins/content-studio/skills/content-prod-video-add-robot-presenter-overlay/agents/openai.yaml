@@ -1,0 +1,4 @@
+interface:
+  display_name: "Add Robot Presenter Overlay"
+  short_description: "Add a lip-synced robot presenter overlay to tutorial videos."
+  default_prompt: "Use $content-prod-video-add-robot-presenter-overlay to add a stable lip-synced robot presenter to this video."

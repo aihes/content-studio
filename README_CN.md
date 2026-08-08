@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README_CN.md)
 
-Content Studio 是一个面向 Codex 的公共内容生产插件，包含 20 个可组合的 Skill，覆盖选题研究、素材搜集、博客写作、社交卡片、中文配音、音乐、3D 与视频制作。
+Content Studio 是一个面向 Codex 的公共内容生产插件，包含 21 个可组合的 Skill，覆盖 AI 新闻、国内社媒研究、素材搜集、博客写作、社交卡片、中文配音、音乐、3D 与视频制作。
 
 它强调三件事：
 
@@ -10,7 +10,7 @@ Content Studio 是一个面向 Codex 的公共内容生产插件，包含 20 个
 - 生产过程可重复，脚本、配置和输出位置有统一约定；
 - 发布与私人配置保持隔离，公共插件不登录账号、不自动发布，也不内置个人音色、私有数据源或凭据。
 
-当前版本为 `0.2.0`，优先支持 macOS。
+当前版本为 `0.3.0`，优先支持 macOS。
 
 ## 快速开始
 
@@ -39,10 +39,10 @@ codex plugin add content-studio@content-studio-local
 ```bash
 ./plugins/content-studio/bin/content-studio doctor \
   --json \
-  --skill content-prod-img-social-card-maker
+  --skill content-prod-img-html-css-social-card-renderer
 ```
 
-`doctor` 是只读检查，不会安装软件，也不会读取或打印凭据内容。它会检查 Python、Node、Playwright、Chromium、ffmpeg、ffprobe、yt-dlp、Rhubarb、字体、配置文件是否存在，以及输出目录是否可写。
+`doctor` 是只读检查，不会安装软件，也不会读取或打印凭据内容。它会检查 Python、Node、Playwright、Chromium、ffmpeg、ffprobe、yt-dlp、Rhubarb、Godot、可选 Blender、字体、配置文件和输出权限。对于 X/YouTube Skill，它还会确认 `yt-dlp` 来自隔离运行时且版本达到锁文件要求；对于 Gamified、Retro Pixel 和 Whiteboard，它会校验内置素材清单、许可证与 SHA-256。
 
 ### 3. 显式安装隔离运行时
 
@@ -62,17 +62,17 @@ codex plugin add content-studio@content-studio-local
 运行时安装到：
 
 ```text
-~/.local/share/content-studio/0.2.0/
+~/.local/share/content-studio/0.3.0/
 ```
 
-`setup` 不会调用 Homebrew 或 `sudo`。ffmpeg、ffprobe、yt-dlp、Rhubarb 等系统程序仍需由用户自行安装，并通过 `PATH` 被发现。
+`setup` 不会调用 Homebrew 或 `sudo`。`media` 和 `all` profile 会按 `plugins/content-studio/runtime/tools.lock.json` 下载并校验锁定的 macOS `yt-dlp`；ffmpeg、ffprobe、Rhubarb 等系统程序仍需由用户自行安装并通过 `PATH` 被发现。
 
 ## 在 Codex 中怎么用
 
 通常直接描述目标即可，Codex 会根据 Skill 描述自动选择工作流。例如：
 
 ```text
-帮我扫描最近一周值得写的 AI Agent 选题，给出来源、评分和推荐角度。
+帮我扫描最近一周值得写的 AI Agent 新闻，给出来源、证据边界和推荐角度。
 ```
 
 ```text
@@ -86,23 +86,27 @@ codex plugin add content-studio@content-studio-local
 需要强制指定 Skill 时，可以使用完整插件名称：
 
 ```text
-请使用 $content-studio:content-idea-topic-discovery 分析这个选题。
+请使用 $content-studio:content-idea-ai-news-radar 分析这个选题。
 ```
 
 ```text
-请使用 $content-studio:content-prod-video-remotion-lottie-video 初始化一个可重复渲染的视频项目。
+请使用 $content-studio:content-idea-china-social-radar 搜索一天内小红书关于 AI Agent 的公开内容；允许单次 TikHub 付费查询。
 ```
 
-## 20 个公共 Skill
+```text
+请使用 $content-studio:content-prod-video-compose-remotion-video 初始化一个可重复渲染的视频项目。
+```
+
+## 21 个公共 Skill
 
 ### 素材与输入
 
 | Skill | 用途 |
 | --- | --- |
-| `content-asset-img-image-styles` | 查询图片风格、视觉方向和提示词模板。 |
-| `content-asset-search-media-assets` | 搜索并筛选有来源和许可证信息的图片、视频、音频与 GIF。 |
+| `content-asset-img-imagegen-style-library` | 为 Codex ImageGen 查询图片风格、视觉方向和提示词模板；它不是独立生图引擎。 |
+| `content-asset-licensed-media-finder` | 搜索并筛选有来源和许可证信息的图片、视频、音频与 GIF。 |
 | `content-asset-video-video-highlight-skill` | 分析长视频、生成高光计划、裁剪片段并制作回顾页面。 |
-| `content-asset-x-toolkit` | 只读研究公开 X 内容，检查或下载有权使用的媒体。 |
+| `content-asset-x-toolkit` | 按 yt-dlp → TwitterAPI.io → Kitesurf 的受控顺序读取公开 X 内容，并检查或下载有权使用的媒体。 |
 | `content-asset-youtube-toolkit` | 搜索 YouTube、读取元数据、下载获授权素材和提取音频。 |
 
 ### 选题与观点
@@ -110,29 +114,32 @@ codex plugin add content-studio@content-studio-local
 | Skill | 用途 |
 | --- | --- |
 | `content-idea-living-minds-council` | 基于来源组织多视角分析，帮助判断选题和叙事角度。 |
-| `content-idea-topic-discovery` | 从公开来源和用户授权来源中发现、验证并排序内容选题。 |
+| `content-idea-ai-news-radar` | 独立扫描国内、国外、指定社媒和 AI 前沿四线，交叉验证并生成 AI 新闻推荐与日报信息图。 |
+| `content-idea-china-social-radar` | 按需搜索小红书、B站、抖音、微信、微博、快手和知乎；TikHub 付费调用必须显式授权。 |
 
 ### 内容生产
 
 | Skill | 用途 |
 | --- | --- |
 | `content-prod-blog-content-creator` | 从证据研究、提纲到 Markdown 文章交付。 |
-| `content-prod-img-ian-xiaohei-illustrations` | 为中文文章制作统一风格的正文插图。 |
-| `content-prod-img-social-card-maker` | 将文章或脚本重组为社交卡片，完成 HTML 渲染和视觉 QA。 |
+| `content-prod-img-imagegen-ian-xiaohei-illustrations` | 使用 Codex ImageGen 为中文文章生成 Ian 小黑正文插图。 |
+| `content-prod-img-html-css-social-card-renderer` | 将文章或脚本重组为社交卡片，通过 HTML/CSS + Playwright 确定性渲染并完成视觉 QA。 |
 | `content-prod-model3d-seed3d-model-generation` | 从图片生成和整理静态 PBR 3D 资产。 |
 | `content-prod-music-doubao-music-generation` | 通过用户配置的豆包音乐服务生成歌曲或视频 BGM。 |
-| `content-prod-video-create-robot-circle-presenter` | 创建通用的圆形机器人讲解角色并生成口型时间线。 |
-| `content-prod-video-gamified-tutorial-video` | 把知识映射成关卡、角色、敌人和反馈机制，制作游戏化教程。 |
-| `content-prod-video-remotion-lottie-video` | 用 Remotion、Lottie 和确定性时间线制作代码驱动视频。 |
-| `content-prod-video-retro-pixel-explainer-video` | 制作复古像素风知识解释视频。 |
-| `content-prod-video-seedance-video-generation` | 通过用户配置的 Seedance 服务生成短视频镜头。 |
-| `content-prod-video-shape-morph-animation` | 制作封闭图形、文字轮廓之间的形变动画。 |
-| `content-prod-video-whiteboard-explainer-video` | 制作白板式知识、产品和流程解释视频。 |
+| `content-prod-video-add-robot-presenter-overlay` | 创建通用的圆形机器人讲解角色并生成口型时间线。 |
+| `content-prod-video-create-gamified-tutorial` | 把知识映射成关卡、角色、敌人和反馈机制，制作游戏化教程。 |
+| `content-prod-video-compose-remotion-video` | 用 Remotion、Lottie 和确定性时间线制作代码驱动视频。 |
+| `content-prod-video-create-retro-pixel-explainer` | 制作复古像素风知识解释视频。 |
+| `content-prod-video-generate-seedance-shot` | 通过用户配置的 Seedance 服务生成短视频镜头。 |
+| `content-prod-video-create-shape-morph-effect` | 制作封闭图形、文字轮廓之间的形变动画。 |
+| `content-prod-video-create-whiteboard-explainer` | 制作白板式知识、产品和流程解释视频。 |
 | `content-prod-voice-doubao-tts-generation` | 使用官方或用户有权使用的豆包音色生成中文旁白并做母带处理。 |
+
+视频 Skill 分为三层：`content-prod-video-compose-remotion-video` 和 `content-prod-video-generate-seedance-shot` 是合成引擎与镜头 Provider；Gamified、Retro Pixel、Whiteboard 是完整视觉类型；Robot Presenter 和 Shape Morph 是加入更大成片的可复用组件。Gamified 和 Retro Pixel 已内置经许可证校验的精简素材包，全局安装后不再依赖旧仓库路径。
 
 ## 20-Skill 自说明案例库
 
-仓库内置一套围绕同一主题的 20-Skill 案例库：“一个插件如何完成从选题到成片”。它不是只列示例提示词，而是给每个 Skill 留下真实终态：输入、脱敏命令、输出、哈希、Provider 调用次数、媒体探测和 QA。
+仓库保留一套围绕同一主题的 20-Skill 历史参考案例库：“一个插件如何完成从选题到成片”。这是 2026-08-08 当时 20 个公共 Skill 的完整运行；后来新增的 `content-idea-china-social-radar` 有独立 dry-run 与受限真实查询验收，不会被倒填成当时已经运行过。案例库记录输入、脱敏命令、输出、哈希、Provider 调用次数、媒体探测和 QA。
 
 - [查看 Git 中的脱敏摘要与 WebP 预览](docs/cases/content-studio-self-demo/README.md)
 - 完整本地 HTML 报告：`outputs/content-studio/casebook/content-studio-self-demo-20260808/report/index.html`
@@ -144,7 +151,7 @@ codex plugin add content-studio@content-studio-local
 
 ### 选题到博客
 
-1. 用 `content-idea-topic-discovery` 找到有证据的选题。
+1. 用 `content-idea-ai-news-radar` 找到有证据的 AI 新闻；国内社媒受限且用户允许付费时，它可调用 `content-idea-china-social-radar`。
 2. 需要多视角时，用 `content-idea-living-minds-council` 比较不同观点。
 3. 用 `content-prod-blog-content-creator` 完成研究、提纲、初稿和校验。
 4. 用户明确要求配图时，再使用 Ian 插图 Skill 或 Codex 内置图片生成能力。
@@ -152,7 +159,7 @@ codex plugin add content-studio@content-studio-local
 ### 文章到社交卡片
 
 1. 提供文章、笔记或脚本。
-2. 用 `content-prod-img-social-card-maker` 重组信息层级。
+2. 用 `content-prod-img-html-css-social-card-renderer` 重组信息层级。
 3. 渲染 HTML 卡片并检查溢出、字号、底栏冲突和信息密度。
 4. 最终 PNG 写入工作区；公共插件不会自动发布到平台。
 
@@ -225,8 +232,9 @@ chmod 600 .env
 
 | Provider | 主要变量 | 用途 |
 | --- | --- | --- |
-| TwitterAPI.io | `TWITTERAPI_IO_API_KEY` | 抓取单条公开 X 内容和执行有上限的 X 搜索。 |
-| TikHub | `TIKHUB_API_KEY` | 解析公开的小红书、B站、知乎、微信公众号和 YouTube 链接。 |
+| TwitterAPI.io | `TWITTERAPI_IO_API_KEY` | 在 yt-dlp 首轮检查后补全单条公开 X 帖子的正文、作者、时间和互动指标。 |
+| Cloudflare Kitesurf | `CLOUDFLARE_ACCOUNT_ID`、`CLOUDFLARE_API_TOKEN` | 当前两层没有正文时，通过外部 `browser-kitesurf` Skill 渲染公开 X 帖子或 X Article。 |
+| TikHub | `TIKHUB_API_KEY` | 由 `content-idea-china-social-radar` 显式执行单平台、单页的国内公开社媒搜索。 |
 | ScrapeCreators | `SCRAPECREATORS_API_KEY` | 搜索 X、TikTok、Instagram、Threads、Pinterest、LinkedIn 等近期公开内容。 |
 | Web 搜索 | `BRAVE_API_KEY`、`EXA_API_KEY`、`SERPER_API_KEY` 或 `PARALLEL_API_KEY` 任选一个 | 没有内置 Web Search 时的选题研究补充。 |
 | Apify | `APIFY_API_TOKEN` | 旧社媒爬虫的兼容备用，优先使用 ScrapeCreators。 |
@@ -239,7 +247,7 @@ chmod 600 .env
 ~/.config/content-studio/social-research.env
 ```
 
-这些 Key 只用于公开内容的只读研究，不代表发布授权。公共插件不会因为检测到 Key 就自动调用付费接口，也不会发布、点赞、关注、读取私密内容或绕过验证码。当前 X 媒体下载脚本仍使用 `yt-dlp`；TwitterAPI.io、TikHub 和 ScrapeCreators 同时作为宿主连接器及后续公共只读适配器的稳定配置名。
+这些 Key 只用于公开内容的只读研究，不代表发布授权。`content-asset-x-toolkit` 检测到 TwitterAPI.io Key 后，会在每个单帖 URL 上执行最多一次只读补全；可用 `--no-twitterapi` 显式跳过。TikHub 只有在 `content-idea-china-social-radar` 收到 `--allow-paid` 后才调用，默认单平台、单页、零自动重试。公共插件不会发布、点赞、关注、读取私密内容或绕过验证码；ScrapeCreators 仍是宿主连接器及后续适配器的稳定配置名。
 
 完整变量清单见 [环境变量示例](.env.example)。每个变量前都标明了用途、对应 Skill，以及“已使用／兼容预留／暂未接入”状态；Provider 的整体边界见 [配置说明](docs/configuration.md)。
 
@@ -320,7 +328,7 @@ codex plugin add content-studio@content-studio-local
 codex plugin remove content-studio@content-studio-local
 ```
 
-卸载插件不会删除仓库、`~/.config/content-studio/` 配置或工作区产物。旧版迁移和回滚说明见 [docs/migration-0.2.0.md](docs/migration-0.2.0.md)。
+卸载插件不会删除仓库、`~/.config/content-studio/` 配置或工作区产物。当前视频 Skill 改名见 [docs/migration-0.3.0.md](docs/migration-0.3.0.md)，早期迁移和回滚说明见 [docs/migration-0.2.0.md](docs/migration-0.2.0.md)。
 
 ## 开发与验证
 

@@ -22,25 +22,25 @@ SKILLS_ROOT = PLUGIN / "skills"
 SCHEMA_VERSION = "1"
 
 SKILLS: tuple[tuple[str, str, str], ...] = (
-    ("assets", "content-asset-img-image-styles", "教育插画风格选择与封面验证"),
-    ("assets", "content-asset-search-media-assets", "有许可证的工作台素材搜索与选择"),
+    ("assets", "content-asset-img-imagegen-style-library", "教育插画风格选择与封面验证"),
+    ("assets", "content-asset-licensed-media-finder", "有许可证的工作台素材搜索与选择"),
     ("assets", "content-asset-video-video-highlight-skill", "最终短片的双 Highlight 与 recap"),
     ("assets", "content-asset-x-toolkit", "OpenAI Developers X 帖子只读研究"),
     ("assets", "content-asset-youtube-toolkit", "OpenAI Codex 官方视频元数据与字幕检查"),
     ("ideas", "content-idea-living-minds-council", "公开与私有插件边界的多视角决策"),
-    ("ideas", "content-idea-topic-discovery", "Content Studio 自说明选题发现与评分"),
+    ("ideas", "content-idea-ai-news-radar", "Content Studio 自说明 AI 新闻发现与评分"),
     ("production", "content-prod-blog-content-creator", "从选题到成片的中文证据型文章"),
-    ("production", "content-prod-img-ian-xiaohei-illustrations", "20 个 Skill 串联的小黑正文插图"),
-    ("production", "content-prod-img-social-card-maker", "三张竖卡与微信双封面"),
+    ("production", "content-prod-img-imagegen-ian-xiaohei-illustrations", "20 个 Skill 串联的小黑正文插图"),
+    ("production", "content-prod-img-html-css-social-card-renderer", "三张竖卡与微信双封面"),
     ("production", "content-prod-model3d-seed3d-model-generation", "通用机器人图片转 PBR GLB"),
     ("production", "content-prod-music-doubao-music-generation", "30 秒克制科技感纯音乐 BGM"),
-    ("production", "content-prod-video-create-robot-circle-presenter", "Rhubarb 嘴型驱动的机器人讲解员"),
-    ("production", "content-prod-video-gamified-tutorial-video", "收集证据晶体的关卡式教学片段"),
-    ("production", "content-prod-video-remotion-lottie-video", "研究到交付的代码驱动动效"),
-    ("production", "content-prod-video-retro-pixel-explainer-video", "像素机器人穿越三个内容节点"),
-    ("production", "content-prod-video-seedance-video-generation", "Seedance 生成的内容工作台镜头"),
-    ("production", "content-prod-video-shape-morph-animation", "Skill 圆角图标变为播放按钮"),
-    ("production", "content-prod-video-whiteboard-explainer-video", "Brief 到 QA 的白板解释"),
+    ("production", "content-prod-video-add-robot-presenter-overlay", "Rhubarb 嘴型驱动的机器人讲解员"),
+    ("production", "content-prod-video-create-gamified-tutorial", "收集证据晶体的关卡式教学片段"),
+    ("production", "content-prod-video-compose-remotion-video", "研究到交付的代码驱动动效"),
+    ("production", "content-prod-video-create-retro-pixel-explainer", "像素机器人穿越三个内容节点"),
+    ("production", "content-prod-video-generate-seedance-shot", "Seedance 生成的内容工作台镜头"),
+    ("production", "content-prod-video-create-shape-morph-effect", "Skill 圆角图标变为播放按钮"),
+    ("production", "content-prod-video-create-whiteboard-explainer", "Brief 到 QA 的白板解释"),
     ("production", "content-prod-voice-doubao-tts-generation", "统一中文旁白与增强母带"),
 )
 
@@ -341,12 +341,12 @@ def validate(root: Path, summary_only: bool = False) -> dict[str, Any]:
             "content-prod-voice-doubao-tts-generation",
             "content-prod-music-doubao-music-generation",
             "content-prod-model3d-seed3d-model-generation",
-            "content-prod-video-seedance-video-generation",
+            "content-prod-video-generate-seedance-shot",
         ):
             provider_path = root / "cases" / skill / "provider.json"
             if not provider_path.is_file() or json.loads(provider_path.read_text(encoding="utf-8")).get("attempts") != 1:
                 errors.append(f"paid provider attempt count is not exactly one: {skill}")
-        license_path = root / "cases/content-asset-search-media-assets/output/selected-pexels/asset-manifest.json"
+        license_path = root / "cases/content-asset-licensed-media-finder/output/selected-pexels/asset-manifest.json"
         if not license_path.is_file():
             errors.append("selected Pexels license manifest is missing")
         else:
@@ -430,11 +430,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;margi
         docs.mkdir(parents=True, exist_ok=True)
         preview_sources = {
             "contact-sheet": root / "report/contact-sheet.webp",
-            "image-styles": root / "cases/content-asset-img-image-styles/output/cover-educational.png",
-            "ian-illustration": root / "cases/content-prod-img-ian-xiaohei-illustrations/output/20-skill-pipeline-illustration.png",
-            "social-card": root / "cases/content-prod-img-social-card-maker/output/rendered/01-card-1.png",
+            "image-styles": root / "cases/content-asset-img-imagegen-style-library/output/cover-educational.png",
+            "ian-illustration": root / "cases/content-prod-img-imagegen-ian-xiaohei-illustrations/output/20-skill-pipeline-illustration.png",
+            "social-card": root / "cases/content-prod-img-html-css-social-card-renderer/output/rendered/01-card-1.png",
             "seed3d": root / "cases/content-prod-model3d-seed3d-model-generation/output/preview/content-studio-robot-contact-sheet.png",
-            "seedance": root / "cases/content-prod-video-seedance-video-generation/qa/seedance-mid.png",
+            "seedance": root / "cases/content-prod-video-generate-seedance-shot/qa/seedance-mid.png",
         }
         preview_lines = ["## 轻量预览"]
         from PIL import Image

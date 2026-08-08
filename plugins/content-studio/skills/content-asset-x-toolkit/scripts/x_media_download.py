@@ -51,7 +51,18 @@ def base_command(args: argparse.Namespace) -> list[str]:
     executable = shutil.which("yt-dlp")
     if not executable:
         raise ToolkitError("yt-dlp is not available on PATH; run content-studio doctor --json")
-    command = [executable, "--no-progress", "--no-warnings"]
+    command = [
+        executable,
+        "--no-update",
+        "--no-progress",
+        "--no-warnings",
+        "--socket-timeout",
+        str(args.timeout),
+        "--retries",
+        "0",
+        "--extractor-retries",
+        "0",
+    ]
     if args.cookies_from_browser:
         command.extend(["--cookies-from-browser", args.cookies_from_browser])
     if args.proxy:
@@ -87,7 +98,10 @@ def safe_metadata(payload: dict[str, object], *, include_formats: bool) -> dict[
 
 def run_metadata(args: argparse.Namespace) -> dict[str, object]:
     command = [*base_command(args), "--dump-single-json", "--skip-download", args.url]
-    proc = subprocess.run(command, capture_output=True, text=True, check=False)
+    try:
+        proc = subprocess.run(command, capture_output=True, text=True, check=False, timeout=args.timeout + 10)
+    except subprocess.TimeoutExpired as exc:
+        raise ToolkitError("yt-dlp metadata lookup timed out") from exc
     if proc.returncode != 0:
         raise ToolkitError(f"yt-dlp metadata lookup failed with exit code {proc.returncode}")
     try:
@@ -115,7 +129,10 @@ def run_download(args: argparse.Namespace) -> Path:
     if args.format:
         command.extend(["--format", args.format])
     command.append(args.url)
-    proc = subprocess.run(command, capture_output=True, text=True, check=False)
+    try:
+        proc = subprocess.run(command, capture_output=True, text=True, check=False, timeout=args.timeout + 60)
+    except subprocess.TimeoutExpired as exc:
+        raise ToolkitError("yt-dlp download timed out") from exc
     if proc.returncode != 0:
         raise ToolkitError(f"yt-dlp download failed with exit code {proc.returncode}")
     candidates = [Path(line.strip()).expanduser() for line in proc.stdout.splitlines() if line.strip()]
@@ -137,6 +154,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--format")
     parser.add_argument("--cookies-from-browser")
     parser.add_argument("--proxy")
+    parser.add_argument("--timeout", type=int, default=30, choices=range(5, 301), metavar="SECONDS")
     parser.add_argument("--dry-run", action="store_true")
     return parser.parse_args()
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Generate Seedance Shot"
+  short_description: "Generate and verify a paid Seedance shot for final composition."
+  default_prompt: "Use $content-prod-video-generate-seedance-shot to plan, generate once, download, and verify this Seedance shot."

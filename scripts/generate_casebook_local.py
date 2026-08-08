@@ -138,6 +138,30 @@ def encode(frames: list[Image.Image], output: Path, fps: int = 10) -> None:
             raise RuntimeError(process.stderr[-1200:])
 
 
+def extract_video_stills(video: Path, qa: Path, prefix: str, duration: float) -> None:
+    qa.mkdir(parents=True, exist_ok=True)
+    moments = {"start": 0.1, "mid": duration / 2, "end": max(0.1, duration - 0.2)}
+    for label, moment in moments.items():
+        process = run(
+            [
+                "ffmpeg",
+                "-y",
+                "-hide_banner",
+                "-loglevel",
+                "error",
+                "-ss",
+                str(moment),
+                "-i",
+                str(video),
+                "-frames:v",
+                "1",
+                str(qa / f"{prefix}-{label}.png"),
+            ]
+        )
+        if process.returncode:
+            raise RuntimeError(process.stderr[-1200:])
+
+
 def make_pipeline_frames(duration: int, size: tuple[int, int], mode: str) -> list[Image.Image]:
     fps = 10
     count = duration * fps
@@ -282,7 +306,7 @@ def create_text_cases(root: Path) -> None:
     for _, skill, _ in __import__("casebook").SKILLS:
         write(case(root, skill) / "input" / "brief.md", brief)
 
-    skill = "content-asset-img-image-styles"
+    skill = "content-asset-img-imagegen-style-library"
     write_json(case(root, skill) / "output" / "style-selection.json", {
         "theme": "educational-illustration",
         "reason": "需要用一个连续视觉故事解释从研究到交付的知识流程。",
@@ -318,7 +342,7 @@ def create_text_cases(root: Path) -> None:
     write_json(case(root, skill) / "output" / "decision.json", {"recommendation": "one-public-plugin-plus-private-extension", "review_signals": ["package-size", "config-leakage", "duplicate-discovery", "cross-skill-coupling"]})
     provider_record(root, skill)
 
-    skill = "content-idea-topic-discovery"
+    skill = "content-idea-ai-news-radar"
     topics = [
         ("一个插件如何完成从选题到成片", 10, "可用本仓库、公开帖子、官方视频和真实产物验证"),
         ("为什么 Skill 不能只是提示词", 9, "运行合同和 QA 提供清晰差异化"),
@@ -337,7 +361,7 @@ def create_text_cases(root: Path) -> None:
 
 ## 不是 20 个孤立按钮
 
-Content Studio 0.2.0 包含 20 个公开 Skill，但它们共享同一套运行合同。Assets 负责找到并审查输入；Ideas 负责决定什么值得做；Production 负责把判断变成文章、图片、音频、3D 和视频。Skill 名称保留了 `content-asset-*`、`content-idea-*` 和 `content-prod-*` 前缀，因此一个新任务不用猜能力属于哪一层。
+Content Studio 0.3.0 包含 21 个公开 Skill，但它们共享同一套运行合同。Assets 负责找到并审查输入；Ideas 负责决定什么值得做；Production 负责把判断变成文章、图片、音频、3D 和视频。Skill 名称保留了 `content-asset-*`、`content-idea-*` 和 `content-prod-*` 前缀，因此一个新任务不用猜能力属于哪一层。
 
 这棵树的价值不在数量，而在边界。例如 X Toolkit 只读取公开内容，不发布、不点赞，也不会隐式读取浏览器 Cookie；YouTube Toolkit 先检查 metadata、formats 和字幕，再决定是否下载用户有权使用的素材。账号发布和内网运维仍留在私有扩展，避免公开插件获得不必要的权限。
 
@@ -345,7 +369,7 @@ Content Studio 0.2.0 包含 20 个公开 Skill，但它们共享同一套运行�
 
 这次自说明案例选择了三个固定公开入口：OpenAI Developers 关于 Codex 工作流的 X 帖子、OpenAI 官方的 Codex app 视频，以及一段许可清晰的 Pexels 工作台素材。它们先被当作线索，再与本地仓库、运行结果和公开说明交叉检查。热度不是证据，搜索摘要也不是结论。
 
-Topic Discovery 把候选选题按受众价值、证据、差异化和生产可行性评分。最终选择“一个插件如何完成从选题到成片”，不是因为它最像广告，而是因为它能用真实输入、脚本、图片、音频和视频证明自己的判断。
+AI News Radar 把候选事件按受众价值、证据、差异化和生产可行性评分。最终选择“一个插件如何完成从选题到成片”，不是因为它最像广告，而是因为它能用真实输入、脚本、图片、音频和视频证明自己的判断。
 
 ## 生产过程必须留下合同
 
@@ -376,7 +400,7 @@ Content Studio 的目标因此很简单：从灵感到成片，过程可见，�
     write(case(root, skill) / "output" / "sources.md", (root / "shared" / "sources.md").read_text(encoding="utf-8"))
     provider_record(root, skill)
 
-    skill = "content-prod-img-ian-xiaohei-illustrations"
+    skill = "content-prod-img-imagegen-ian-xiaohei-illustrations"
     write(case(root, skill) / "output" / "shot-list.md", """# 配图策略
 
 - 位置：文章“生产过程必须留下合同”之后。
@@ -396,7 +420,7 @@ Content Studio 的目标因此很简单：从灵感到成片，过程可见，�
     write(case(root, skill) / "input" / "music-prompt.md", "纯音乐，无歌词、无人声、无哼唱。适合 30 秒中文知识讲解短片；克制、温暖、科技感，柔和钢琴、木质打击、轻微合成器脉冲，不抢旁白，可循环。")
     provider_record(root, skill, "live-pending")
 
-    skill = "content-prod-video-seedance-video-generation"
+    skill = "content-prod-video-generate-seedance-shot"
     write(case(root, skill) / "input" / "prompt.md", """## Prompt
 
 Vertical cinematic B-roll of a fictional content studio workbench. A clean wooden desk, notebook, generic laptop with an abstract interface that contains no readable text, small robot figurine, paper evidence cards moving through a tidy workflow. Slow controlled camera push, warm daylight, restrained blue and orange accents, realistic materials, no people, no logos, no watermark, no subtitles, no audio.
@@ -409,7 +433,7 @@ Vertical cinematic B-roll of a fictional content studio workbench. A clean woode
 
 
 def create_project_scaffolds(root: Path) -> None:
-    skill = "content-prod-video-gamified-tutorial-video"
+    skill = "content-prod-video-create-gamified-tutorial"
     target = case(root, skill) / "output" / "project"
     process = run([
         "python3", str(SKILLS / skill / "scripts" / "init_project.py"),
@@ -426,36 +450,89 @@ def create_project_scaffolds(root: Path) -> None:
             {"id": "qa-arena", "title": "QA 竞技场", "engine": "Blender+Remotion", "recommended": False},
         ]})
 
-    skill = "content-prod-video-remotion-lottie-video"
+    skill = "content-prod-video-compose-remotion-video"
     target = case(root, skill) / "output" / "source"
     process = run(["bash", str(SKILLS / skill / "scripts" / "init_project.sh"), str(target), "--no-install"])
     command_record(root, skill, "initialize Remotion project", ["bash", "init_project.sh", "source", "--no-install"], process.returncode)
 
-    skill = "content-prod-video-retro-pixel-explainer-video"
+    skill = "content-prod-video-create-retro-pixel-explainer"
     target = case(root, skill) / "output" / "production"
     process = run(["python3", str(SKILLS / skill / "scripts" / "init_pixel_video.py"), str(target), "--topic", "Content Studio 三段内容闭环", "--audience", "中文内容创作者", "--learning-goal", "理解研究、创作、验证的闭环", "--aspect", "9:16", "--language", "zh"])
     command_record(root, skill, "initialize retro pixel production", ["python3", "init_pixel_video.py", "production", "--aspect", "9:16"], process.returncode)
 
-    skill = "content-prod-video-whiteboard-explainer-video"
+    skill = "content-prod-video-create-whiteboard-explainer"
     target = case(root, skill) / "output" / "production"
     process = run(["python3", str(SKILLS / skill / "scripts" / "init_whiteboard_video.py"), str(target), "--topic", "Content Studio 内容闭环", "--audience", "中文内容创作者", "--goal", "理解 Brief、Evidence、Production、QA 四步", "--aspect", "9:16", "--duration", "15", "--language", "zh-CN"])
     command_record(root, skill, "initialize whiteboard production", ["python3", "init_whiteboard_video.py", "production", "--aspect", "9:16", "--duration", "15"], process.returncode)
 
 
 def create_local_videos(root: Path) -> None:
-    create_video_case(root, "content-prod-video-remotion-lottie-video", "remotion", 12, (720, 1280))
-    create_video_case(root, "content-prod-video-gamified-tutorial-video", "gamified", 12, (720, 1280))
-    create_video_case(root, "content-prod-video-retro-pixel-explainer-video", "retro", 10, (720, 1280))
-    create_video_case(root, "content-prod-video-shape-morph-animation", "shape", 4, (1080, 1080))
-    create_video_case(root, "content-prod-video-whiteboard-explainer-video", "whiteboard", 15, (720, 1280))
-    skill = "content-prod-video-shape-morph-animation"
+    create_video_case(root, "content-prod-video-compose-remotion-video", "remotion", 12, (720, 1280))
+
+    gamified = "content-prod-video-create-gamified-tutorial"
+    gamified_case = case(root, gamified)
+    gamified_sample = gamified_case / "qa/godot-sample"
+    gamified_process = run([
+        "python3", str(SKILLS / gamified / "scripts/render_starter_sample.py"),
+        str(gamified_case / "output/project"), "--output-dir", str(gamified_sample), "--frames", "360",
+    ])
+    command_record(
+        root, gamified, "render bundled Godot starter assets",
+        ["python3", "render_starter_sample.py", "project", "--frames", "360"], gamified_process.returncode,
+    )
+    if gamified_process.returncode:
+        raise RuntimeError(gamified_process.stderr or gamified_process.stdout)
+    gamified_result = json.loads(gamified_process.stdout)
+    gamified_video = gamified_case / "output/final.mp4"
+    gamified_video.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(Path(gamified_result["video"]), gamified_video)
+    shutil.copy2(Path(gamified_result["representative_frame"]), gamified_case / "output/cover.png")
+    extract_video_stills(gamified_video, gamified_case / "qa", "gamified", 12.0)
+    write_json(
+        gamified_case / "output/scenes.json",
+        {"scenes": ["bundled room and mannequin", "HUD quest target", "flash VFX and confirmation sound"]},
+    )
+    write(
+        gamified_case / "output/source-note.md",
+        "Godot imported and rendered the bundled Kenney and Quaternius CC0 starter pack. The proof uses the room, mannequin, HUD, flash sequence, and confirmation OGG recorded by the asset manifest.",
+    )
+
+    pixel = "content-prod-video-create-retro-pixel-explainer"
+    pixel_case = case(root, pixel)
+    pixel_sample = pixel_case / "qa/asset-sample"
+    pixel_process = run([
+        "python3", str(SKILLS / pixel / "scripts/render_asset_sample.py"),
+        str(pixel_case / "output/production"), "--output-dir", str(pixel_sample),
+        "--frames", "120", "--fps", "12",
+    ])
+    command_record(
+        root, pixel, "render bundled Agent Workshop assets",
+        ["python3", "render_asset_sample.py", "production", "--frames", "120", "--fps", "12"], pixel_process.returncode,
+    )
+    if pixel_process.returncode:
+        raise RuntimeError(pixel_process.stderr or pixel_process.stdout)
+    pixel_result = json.loads(pixel_process.stdout)
+    pixel_video = pixel_case / "output/final.mp4"
+    pixel_video.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(Path(pixel_result["video"]), pixel_video)
+    shutil.copy2(Path(pixel_result["representative_frame"]), pixel_case / "output/cover.png")
+    extract_video_stills(pixel_video, pixel_case / "qa", "retro", 10.0)
+    write_json(pixel_case / "output/scenes.json", {"scenes": ["Research", "Create", "Verify"]})
+    write(
+        pixel_case / "output/source-note.md",
+        "The proof uses the bundled MIT Agent Workshop pack: all eight upright walk frames, a runtime module prop, and an unfinished-bridge story prop.",
+    )
+
+    create_video_case(root, "content-prod-video-create-shape-morph-effect", "shape", 4, (1080, 1080))
+    create_video_case(root, "content-prod-video-create-whiteboard-explainer", "whiteboard", 15, (720, 1280))
+    skill = "content-prod-video-create-shape-morph-effect"
     source = SKILLS / skill / "scripts" / "morph.ts"
     shutil.copy2(source, case(root, skill) / "output" / "morph.ts")
     write(case(root, skill) / "qa" / "midpoint-review.md", "中点轮廓保持单一闭合边界，无交叉边和明显凹陷；移动与形变使用独立缓动。")
 
 
 def make_social_cards(root: Path) -> None:
-    skill = "content-prod-img-social-card-maker"
+    skill = "content-prod-img-html-css-social-card-renderer"
     target = case(root, skill)
     html_path = target / "output" / "index.html"
     cards = [

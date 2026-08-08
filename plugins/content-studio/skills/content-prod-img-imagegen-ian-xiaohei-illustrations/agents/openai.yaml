@@ -1,0 +1,4 @@
+interface:
+  display_name: "ImageGen Ian Xiaohei Illustrations"
+  short_description: "用 Codex ImageGen 生成 Ian 小黑中文文章插图"
+  default_prompt: "Use $content-prod-img-imagegen-ian-xiaohei-illustrations to turn the key ideas in this Chinese article into Ian Xiaohei illustrations."

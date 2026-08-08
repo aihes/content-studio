@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Whiteboard Explainer"
+  short_description: "Create whiteboard videos with synchronized hand-drawn reveals."
+  default_prompt: "Use $content-prod-video-create-whiteboard-explainer to create a narrated whiteboard video with synchronized reveals."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Gamified Tutorial"
+  short_description: "Create asset-backed game-like teaching videos with progression."
+  default_prompt: "Use $content-prod-video-create-gamified-tutorial to turn this lesson into an asset-backed game-like teaching video."

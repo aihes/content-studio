@@ -2,22 +2,32 @@
   "schema_version": 1,
   "assets": [
     {
-      "prefix": "skills/content-asset-img-image-styles/assets/",
+      "prefix": "skills/content-asset-img-imagegen-style-library/assets/",
       "source": "Original project-generated style reference atlas",
       "license": "MIT"
     },
     {
-      "prefix": "skills/content-prod-img-ian-xiaohei-illustrations/assets/examples/",
+      "prefix": "skills/content-prod-img-imagegen-ian-xiaohei-illustrations/assets/examples/",
       "source": "Original project-generated illustration examples",
       "license": "MIT"
     },
     {
-      "prefix": "skills/content-prod-video-create-robot-circle-presenter/assets/",
+      "prefix": "skills/content-prod-video-add-robot-presenter-overlay/assets/",
       "source": "Original project-generated generic robot presenter",
       "license": "MIT"
     },
     {
-      "prefix": "skills/content-prod-video-whiteboard-explainer-video/assets/",
+      "prefix": "skills/content-prod-video-create-gamified-tutorial/assets/starter-pack/",
+      "source": "Kenney and Quaternius runtime assets with bundled upstream licenses",
+      "license": "CC0-1.0"
+    },
+    {
+      "prefix": "skills/content-prod-video-create-retro-pixel-explainer/assets/agent-workshop/",
+      "source": "Original project-generated Agent Workshop production assets",
+      "license": "MIT"
+    },
+    {
+      "prefix": "skills/content-prod-video-create-whiteboard-explainer/assets/",
       "source": "Original project-generated whiteboard reference assets",
       "license": "MIT"
     }

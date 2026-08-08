@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import platform
@@ -11,15 +12,24 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
+import urllib.error
+import urllib.request
 from pathlib import Path
 from typing import Any
 
+SCRIPT_ROOT = Path(__file__).resolve().parent
+if str(SCRIPT_ROOT) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_ROOT))
 
-VERSION = "0.2.0"
+from asset_pack import AssetPackError, load_manifest, verify
+
+VERSION = "0.3.0"
 PLUGIN_ROOT = Path(__file__).resolve().parents[1]
 SKILLS_ROOT = PLUGIN_ROOT / "skills"
 RUNTIME_SOURCE = PLUGIN_ROOT / "runtime"
 RUNTIME_HOME = Path.home() / ".local" / "share" / "content-studio" / VERSION
+TOOLS_LOCK_PATH = RUNTIME_SOURCE / "tools.lock.json"
 CONFIG_HOME = Path.home() / ".config" / "content-studio"
 REPOSITORY_ENV_FILE = (
     PLUGIN_ROOT.parents[1] / ".env"
@@ -40,16 +50,18 @@ CONFIG_FILES = {
 }
 
 SKILL_CONFIG_FILES = {
-    "content-asset-search-media-assets": "media-assets.env",
+    "content-asset-licensed-media-finder": "media-assets.env",
+    "content-asset-x-toolkit": "social-research.env",
+    "content-idea-china-social-radar": "social-research.env",
     "content-prod-model3d-seed3d-model-generation": "shengsuanyun.env",
     "content-prod-music-doubao-music-generation": "volcengine-ai-music.env",
-    "content-prod-video-remotion-lottie-video": "volcengine-tts.env",
-    "content-prod-video-seedance-video-generation": "seedance.env",
+    "content-prod-video-compose-remotion-video": "volcengine-tts.env",
+    "content-prod-video-generate-seedance-shot": "seedance.env",
     "content-prod-voice-doubao-tts-generation": "volcengine-tts.env",
 }
 
 SKILL_ENV_KEYS = {
-    "content-asset-search-media-assets": {
+    "content-asset-licensed-media-finder": {
         "PEXELS_API_KEY",
         "PIXABAY_API_KEY",
         "COVERR_API_KEY",
@@ -59,8 +71,19 @@ SKILL_ENV_KEYS = {
         "GIPHY_API_KEY",
         "MEDIA_ASSET_ENV",
     },
-    "content-idea-topic-discovery": {
+    "content-asset-x-toolkit": {
+        "TWITTERAPI_IO_API_KEY",
+        "TWITTERAPI_IO_BASE_URL",
+        "CLOUDFLARE_ACCOUNT_ID",
+        "CLOUDFLARE_API_TOKEN",
+        "BROWSER_KITESURF_SKILL_DIR",
+    },
+    "content-idea-ai-news-radar": {
         "LARK_CLI_PROFILE",
+    },
+    "content-idea-china-social-radar": {
+        "TIKHUB_API_KEY",
+        "TIKHUB_BASE_URL",
     },
     "content-prod-model3d-seed3d-model-generation": {
         "BLENDER_BIN",
@@ -84,14 +107,14 @@ SKILL_ENV_KEYS = {
         "VOLCENGINE_AI_MUSIC_VERSION",
         "VOLCENGINE_SECRET_ACCESS_KEY",
     },
-    "content-prod-video-create-robot-circle-presenter": {
+    "content-prod-video-add-robot-presenter-overlay": {
         "RHUBARB_BIN",
     },
-    "content-prod-video-gamified-tutorial-video": {
+    "content-prod-video-create-gamified-tutorial": {
         "CONTENT_STUDIO_ASSET_LIBRARY",
         "CONTENT_STUDIO_RENDER_HOST",
     },
-    "content-prod-video-remotion-lottie-video": {
+    "content-prod-video-compose-remotion-video": {
         "VOLC_TTS_API_VERSION",
         "VOLC_TTS_API_KEY",
         "VOLC_TTS_ACCESS_TOKEN",
@@ -103,7 +126,7 @@ SKILL_ENV_KEYS = {
         "VOLC_TTS_SPEAKER",
         "VOLC_TTS_EMOTION",
     },
-    "content-prod-video-seedance-video-generation": {
+    "content-prod-video-generate-seedance-shot": {
         "ARK_API_KEY",
         "ARK_CONTENT_GENERATION_ENDPOINT",
         "SEEDANCE_DEFAULT_DURATION",
@@ -177,18 +200,33 @@ MAX_ENV_FILE_BYTES = 256 * 1024
 
 SKILL_TOOLS = {
     "content-asset-video-video-highlight-skill": ("ffmpeg", "ffprobe"),
-    "content-asset-x-toolkit": ("node",),
+    "content-asset-x-toolkit": ("yt-dlp", "ffmpeg", "ffprobe"),
     "content-asset-youtube-toolkit": ("yt-dlp", "ffmpeg", "ffprobe"),
-    "content-prod-img-social-card-maker": ("node", "playwright", "chromium"),
+    "content-prod-img-html-css-social-card-renderer": ("node", "playwright", "chromium"),
     "content-prod-music-doubao-music-generation": ("ffmpeg", "ffprobe"),
-    "content-prod-video-create-robot-circle-presenter": ("ffmpeg", "ffprobe", "rhubarb"),
-    "content-prod-video-gamified-tutorial-video": ("ffmpeg", "ffprobe"),
-    "content-prod-video-remotion-lottie-video": ("node", "ffmpeg", "ffprobe"),
-    "content-prod-video-retro-pixel-explainer-video": ("ffmpeg", "ffprobe"),
-    "content-prod-video-seedance-video-generation": ("ffmpeg", "ffprobe"),
-    "content-prod-video-shape-morph-animation": ("ffmpeg", "ffprobe"),
-    "content-prod-video-whiteboard-explainer-video": ("ffmpeg", "ffprobe"),
+    "content-prod-video-add-robot-presenter-overlay": ("ffmpeg", "ffprobe", "rhubarb"),
+    "content-prod-video-create-gamified-tutorial": ("godot", "ffmpeg", "ffprobe"),
+    "content-prod-video-compose-remotion-video": ("node", "ffmpeg", "ffprobe"),
+    "content-prod-video-create-retro-pixel-explainer": ("ffmpeg", "ffprobe"),
+    "content-prod-video-generate-seedance-shot": ("ffmpeg", "ffprobe"),
+    "content-prod-video-create-shape-morph-effect": ("ffmpeg", "ffprobe"),
+    "content-prod-video-create-whiteboard-explainer": ("ffmpeg", "ffprobe"),
     "content-prod-voice-doubao-tts-generation": ("ffmpeg", "ffprobe"),
+}
+
+SKILL_OPTIONAL_TOOLS = {
+    "content-prod-video-create-gamified-tutorial": ("blender",),
+}
+
+SKILL_ASSET_PACKS = {
+    "content-prod-video-create-gamified-tutorial": SKILLS_ROOT
+    / "content-prod-video-create-gamified-tutorial"
+    / "assets"
+    / "starter-pack",
+    "content-prod-video-create-retro-pixel-explainer": SKILLS_ROOT
+    / "content-prod-video-create-retro-pixel-explainer"
+    / "assets"
+    / "agent-workshop",
 }
 
 REDACTIONS = (
@@ -211,6 +249,137 @@ def redact(value: str, limit: int = 8000) -> str:
 def emit(payload: dict[str, Any], *, error: bool = False) -> int:
     print(json.dumps(payload, ensure_ascii=False, indent=2), file=sys.stderr if error else sys.stdout)
     return 1 if error else 0
+
+
+class RuntimeToolError(RuntimeError):
+    """A safe, user-facing failure while managing a locked runtime tool."""
+
+
+def locked_tool(name: str) -> dict[str, Any]:
+    try:
+        payload = json.loads(TOOLS_LOCK_PATH.read_text(encoding="utf-8"))
+        tool = payload["tools"][name]
+        platform_lock = tool["darwin"]
+    except (OSError, json.JSONDecodeError, KeyError, TypeError) as exc:
+        raise RuntimeToolError(f"Invalid runtime tool lock for {name}") from exc
+    required = ("version", "minimum_version", "source")
+    platform_required = ("asset", "url", "sha256", "size")
+    if not all(isinstance(tool.get(key), str) and tool[key] for key in required):
+        raise RuntimeToolError(f"Incomplete runtime tool lock for {name}")
+    if not all(platform_lock.get(key) for key in platform_required):
+        raise RuntimeToolError(f"Incomplete macOS runtime tool lock for {name}")
+    url = str(platform_lock["url"])
+    digest = str(platform_lock["sha256"])
+    if not url.startswith("https://github.com/yt-dlp/yt-dlp/releases/download/"):
+        raise RuntimeToolError(f"Untrusted runtime tool URL for {name}")
+    if not re.fullmatch(r"[0-9a-f]{64}", digest):
+        raise RuntimeToolError(f"Invalid runtime tool digest for {name}")
+    return {**tool, "platform": platform_lock}
+
+
+def runtime_tools_home() -> Path:
+    return RUNTIME_HOME / "tools"
+
+
+def locked_tool_path(name: str) -> Path:
+    return runtime_tools_home() / name
+
+
+def file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def release_version(value: str) -> tuple[int, int, int] | None:
+    match = re.search(r"(?<!\d)(\d{4})\.(\d{1,2})\.(\d{1,2})(?!\d)", value)
+    if not match:
+        return None
+    return tuple(int(part) for part in match.groups())
+
+
+def version_meets_minimum(version: str, minimum: str) -> bool:
+    parsed = release_version(version)
+    required = release_version(minimum)
+    return parsed is not None and required is not None and parsed >= required
+
+
+def executable_version(path: Path, name: str) -> str:
+    version_args = {
+        "python3": ["--version"],
+        "node": ["--version"],
+        "npm": ["--version"],
+        "ffmpeg": ["-version"],
+        "ffprobe": ["-version"],
+        "yt-dlp": ["--version"],
+        "rhubarb": ["--version"],
+        "godot": ["--version"],
+        "blender": ["--version"],
+    }.get(name, ["--version"])
+    try:
+        proc = subprocess.run(
+            [str(path), *version_args],
+            capture_output=True,
+            text=True,
+            timeout=8,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return "unknown"
+    lines = (proc.stdout or proc.stderr).splitlines()
+    return redact(lines[0], 240) if proc.returncode == 0 and lines else "unknown"
+
+
+def install_locked_tool(name: str) -> dict[str, Any]:
+    if platform.system() != "Darwin":
+        raise RuntimeToolError(f"Locked {name} installation supports macOS only")
+    lock = locked_tool(name)
+    platform_lock = lock["platform"]
+    target = locked_tool_path(name)
+    expected_sha = str(platform_lock["sha256"])
+    expected_size = int(platform_lock["size"])
+    if target.is_file() and os.access(target, os.X_OK):
+        if file_sha256(target) == expected_sha:
+            version = executable_version(target, name)
+            if version_meets_minimum(version, str(lock["minimum_version"])):
+                return {"name": name, "path": str(target), "version": version, "installed": False}
+
+    target.parent.mkdir(parents=True, exist_ok=True)
+    request = urllib.request.Request(
+        str(platform_lock["url"]),
+        headers={"User-Agent": f"content-studio/{VERSION}"},
+    )
+    temporary_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(prefix=f".{name}-", dir=target.parent, delete=False) as temporary:
+            temporary_path = Path(temporary.name)
+            digest = hashlib.sha256()
+            size = 0
+            with urllib.request.urlopen(request, timeout=30) as response:
+                while True:
+                    chunk = response.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    temporary.write(chunk)
+                    digest.update(chunk)
+                    size += len(chunk)
+        if size != expected_size or digest.hexdigest() != expected_sha:
+            raise RuntimeToolError(f"Downloaded {name} failed size or SHA-256 verification")
+        temporary_path.chmod(0o755)
+        os.replace(temporary_path, target)
+        temporary_path = None
+    except (OSError, urllib.error.URLError) as exc:
+        raise RuntimeToolError(f"Could not download locked {name}: {redact(str(exc), 400)}") from exc
+    finally:
+        if temporary_path is not None:
+            temporary_path.unlink(missing_ok=True)
+
+    version = executable_version(target, name)
+    if not version_meets_minimum(version, str(lock["minimum_version"])):
+        raise RuntimeToolError(f"Installed {name} did not report the required version")
+    return {"name": name, "path": str(target), "version": version, "installed": True}
 
 
 def parse_env_file(path: Path, *, required: bool = False) -> dict[str, str]:
@@ -274,31 +443,41 @@ def build_skill_env(
 
 
 def command_version(name: str) -> dict[str, Any]:
-    executable = shutil.which(name)
-    result: dict[str, Any] = {"available": bool(executable), "path": executable}
+    isolated = locked_tool_path(name) if name == "yt-dlp" else None
+    if isolated is not None and isolated.is_file():
+        executable = str(isolated)
+        source = "isolated"
+    else:
+        candidates = ("godot", "godot4") if name == "godot" else (name,)
+        executable = next((path for candidate in candidates if (path := shutil.which(candidate))), None)
+        source = "path" if executable else None
+    available = bool(executable and Path(executable).is_file() and os.access(executable, os.X_OK))
+    result: dict[str, Any] = {"available": available, "path": executable, "source": source}
     if not executable:
+        if name == "yt-dlp":
+            lock = locked_tool(name)
+            result.update(
+                {
+                    "minimum_version": lock["minimum_version"],
+                    "version_ok": False,
+                    "isolated": False,
+                    "ready": False,
+                }
+            )
         return result
-    version_args = {
-        "python3": ["--version"],
-        "node": ["--version"],
-        "npm": ["--version"],
-        "ffmpeg": ["-version"],
-        "ffprobe": ["-version"],
-        "yt-dlp": ["--version"],
-        "rhubarb": ["--version"],
-    }.get(name, ["--version"])
-    try:
-        proc = subprocess.run(
-            [executable, *version_args],
-            capture_output=True,
-            text=True,
-            timeout=8,
-            check=False,
+    result["version"] = executable_version(Path(executable), name)
+    if name == "yt-dlp":
+        lock = locked_tool(name)
+        result.update(
+            {
+                "minimum_version": lock["minimum_version"],
+                "version_ok": version_meets_minimum(result["version"], str(lock["minimum_version"])),
+                "isolated": source == "isolated",
+            }
         )
-        line = (proc.stdout or proc.stderr).splitlines()
-        result["version"] = redact(line[0], 240) if line else "unknown"
-    except (OSError, subprocess.TimeoutExpired):
-        result["version"] = "unknown"
+        result["ready"] = bool(result["available"] and result["version_ok"] and result["isolated"])
+    else:
+        result["ready"] = result["available"]
     return result
 
 
@@ -344,19 +523,62 @@ def writable_status(path: Path) -> dict[str, Any]:
     }
 
 
+def bundled_asset_status(skill: str, root: Path) -> dict[str, Any]:
+    try:
+        manifest = load_manifest(root)
+        return {**verify(root, manifest), "path": str(root)}
+    except AssetPackError as exc:
+        return {"ok": False, "path": str(root), "error": str(exc)}
+
+
+def whiteboard_asset_status() -> dict[str, Any]:
+    root = SKILLS_ROOT / "content-prod-video-create-whiteboard-explainer" / "assets"
+    manifest_path = root / "hand-marker.json"
+    image_path = root / "hand-marker.png"
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        expected = manifest["sha256"]
+        ok = image_path.is_file() and file_sha256(image_path) == expected
+        return {
+            "ok": ok,
+            "path": str(root),
+            "asset_id": manifest.get("asset_id"),
+            "width": manifest.get("width"),
+            "height": manifest.get("height"),
+            "tip": manifest.get("tip"),
+            "mirror": manifest.get("mirror"),
+            "error": None if ok else "hand-marker.png is missing or failed SHA-256 verification",
+        }
+    except (OSError, json.JSONDecodeError, KeyError, TypeError) as exc:
+        return {"ok": False, "path": str(root), "error": f"Invalid hand marker manifest: {exc}"}
+
+
 def doctor(args: argparse.Namespace) -> int:
     if args.skill and not (SKILLS_ROOT / args.skill / "SKILL.md").is_file():
         return emit({"ok": False, "error": f"Unknown skill: {args.skill}"}, error=True)
 
-    tools = {name: command_version(name) for name in ("python3", "node", "npm", "ffmpeg", "ffprobe", "yt-dlp", "rhubarb")}
+    tools = {
+        name: command_version(name)
+        for name in ("python3", "node", "npm", "ffmpeg", "ffprobe", "yt-dlp", "rhubarb", "godot", "blender")
+    }
     tools["playwright"] = playwright_status()
     tools["chromium"] = chromium_status()
     required = set(SKILL_TOOLS.get(args.skill, ())) if args.skill else {"python3"}
+    optional = set(SKILL_OPTIONAL_TOOLS.get(args.skill, ())) if args.skill else set()
     missing_required = sorted(name for name in required if not tools[name]["available"])
+    incompatible_required = sorted(
+        name
+        for name in required
+        if tools[name]["available"] and not tools[name].get("ready", tools[name]["available"])
+    )
     output = writable_status(DEFAULT_OUTPUT_ROOT / (args.skill or "doctor"))
     configs = {name: {"path": str(CONFIG_HOME / filename), "exists": (CONFIG_HOME / filename).is_file()} for name, filename in CONFIG_FILES.items()}
+    assets = {skill: bundled_asset_status(skill, root) for skill, root in SKILL_ASSET_PACKS.items()}
+    assets["content-prod-video-create-whiteboard-explainer"] = whiteboard_asset_status()
+    selected_assets = {args.skill: assets[args.skill]} if args.skill in assets else (assets if args.skill is None else {})
+    assets_ok = all(status["ok"] for status in selected_assets.values())
     payload = {
-        "ok": not missing_required and output["writable"] and platform.system() == "Darwin",
+        "ok": not missing_required and not incompatible_required and assets_ok and output["writable"] and platform.system() == "Darwin",
         "plugin_version": VERSION,
         "target": "macOS",
         "platform": platform.platform(),
@@ -367,17 +589,42 @@ def doctor(args: argparse.Namespace) -> int:
         "config": configs,
         "output": output,
         "required_tools": sorted(required),
+        "optional_tools": sorted(optional),
         "missing_required": missing_required,
+        "incompatible_required": incompatible_required,
+        "assets": selected_assets,
     }
     if args.json:
         print(json.dumps(payload, ensure_ascii=False, indent=2))
     else:
         print(f"Content Studio {VERSION} doctor: {'ready' if payload['ok'] else 'attention required'}")
         for name, status in tools.items():
-            print(f"- {name}: {'ok' if status['available'] else 'missing'}")
+            ready = status.get("ready", status["available"])
+            print(f"- {name}: {'ok' if ready else ('incompatible' if status['available'] else 'missing')}")
         if missing_required:
             print(f"Missing for selected scope: {', '.join(missing_required)}")
+        if incompatible_required:
+            print(f"Incompatible for selected scope: {', '.join(incompatible_required)}")
+        for skill, status in selected_assets.items():
+            print(f"- assets {skill}: {'ok' if status['ok'] else 'invalid'}")
     return 0
+
+
+def setup_tool_plan(profile: str) -> list[dict[str, Any]]:
+    if profile not in {"media", "all"}:
+        return []
+    lock = locked_tool("yt-dlp")
+    platform_lock = lock["platform"]
+    return [
+        {
+            "name": "yt-dlp",
+            "version": lock["version"],
+            "minimum_version": lock["minimum_version"],
+            "asset": platform_lock["asset"],
+            "sha256": platform_lock["sha256"],
+            "destination": str(locked_tool_path("yt-dlp")),
+        }
+    ]
 
 
 def setup_commands(profile: str) -> list[list[str]]:
@@ -395,18 +642,32 @@ def setup_commands(profile: str) -> list[list[str]]:
 
 def setup(args: argparse.Namespace) -> int:
     commands = setup_commands(args.profile)
+    tool_plan = setup_tool_plan(args.profile)
     state_path = RUNTIME_HOME / "setup-state.json"
     if args.dry_run:
-        return emit({"ok": True, "dry_run": True, "profile": args.profile, "runtime": str(RUNTIME_HOME), "commands": commands})
+        return emit(
+            {
+                "ok": True,
+                "dry_run": True,
+                "profile": args.profile,
+                "runtime": str(RUNTIME_HOME),
+                "commands": commands,
+                "locked_tools": tool_plan,
+            }
+        )
 
     if platform.system() != "Darwin":
-        return emit({"ok": False, "error": "Content Studio 0.2.0 setup supports macOS only"}, error=True)
+        return emit({"ok": False, "error": f"Content Studio {VERSION} setup supports macOS only"}, error=True)
     if shutil.which("python3") is None:
         return emit({"ok": False, "error": "python3 is required on PATH"}, error=True)
     if args.profile in {"media", "all"} and shutil.which("npm") is None:
         return emit({"ok": False, "error": "npm is required on PATH for media/all"}, error=True)
 
-    expected = {"version": VERSION, "profile": args.profile}
+    expected = {
+        "version": VERSION,
+        "profile": args.profile,
+        "locked_tools": {item["name"]: item["version"] for item in tool_plan},
+    }
     if state_path.is_file():
         try:
             current = json.loads(state_path.read_text(encoding="utf-8"))
@@ -414,8 +675,17 @@ def setup(args: argparse.Namespace) -> int:
             current = {}
         python_ready = (RUNTIME_HOME / "python" / "bin" / "python").is_file()
         media_ready = (RUNTIME_HOME / "node_modules" / ".bin" / "playwright").is_file()
-        if current == expected and python_ready and (args.profile == "minimal" or media_ready):
-            return emit({"ok": True, "profile": args.profile, "runtime": str(RUNTIME_HOME), "already_ready": True})
+        yt_dlp_ready = command_version("yt-dlp").get("ready") is True
+        if current == expected and python_ready and (args.profile == "minimal" or (media_ready and yt_dlp_ready)):
+            return emit(
+                {
+                    "ok": True,
+                    "profile": args.profile,
+                    "runtime": str(RUNTIME_HOME),
+                    "already_ready": True,
+                    "tools": [command_version(item["name"]) for item in tool_plan],
+                }
+            )
 
     RUNTIME_HOME.mkdir(parents=True, exist_ok=True)
     shutil.copy2(RUNTIME_SOURCE / "package.json", RUNTIME_HOME / "package.json")
@@ -423,14 +693,25 @@ def setup(args: argparse.Namespace) -> int:
     env = os.environ.copy()
     env["PLAYWRIGHT_BROWSERS_PATH"] = str(RUNTIME_HOME / "browsers")
     completed: list[list[str]] = []
+    installed_tools: list[dict[str, Any]] = []
     try:
         for command in commands:
             subprocess.run(command, check=True, env=env)
             completed.append(command)
-    except (OSError, subprocess.CalledProcessError) as exc:
+        for item in tool_plan:
+            installed_tools.append(install_locked_tool(item["name"]))
+    except (OSError, subprocess.CalledProcessError, RuntimeToolError) as exc:
         return emit({"ok": False, "error": redact(str(exc)), "completed_steps": len(completed)}, error=True)
     state_path.write_text(json.dumps(expected, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return emit({"ok": True, "profile": args.profile, "runtime": str(RUNTIME_HOME), "already_ready": False})
+    return emit(
+        {
+            "ok": True,
+            "profile": args.profile,
+            "runtime": str(RUNTIME_HOME),
+            "already_ready": False,
+            "tools": installed_tools,
+        }
+    )
 
 
 def run_script(args: argparse.Namespace) -> int:
@@ -473,6 +754,8 @@ def run_script(args: argparse.Namespace) -> int:
     env["CONTENT_STUDIO_OUTPUT_DIR"] = str(output_dir)
     env["CONTENT_STUDIO_CONFIG_HOME"] = str(CONFIG_HOME)
     env["PLAYWRIGHT_BROWSERS_PATH"] = str(RUNTIME_HOME / "browsers")
+    existing_path = env.get("PATH", "")
+    env["PATH"] = os.pathsep.join(part for part in (str(runtime_tools_home()), existing_path) if part)
     node_modules = RUNTIME_HOME / "node_modules"
     if node_modules.is_dir():
         env["NODE_PATH"] = str(node_modules)
@@ -510,6 +793,30 @@ def run_script(args: argparse.Namespace) -> int:
     )
 
 
+def run_tool(args: argparse.Namespace) -> int:
+    status = command_version(args.tool)
+    if not status.get("ready") or not status.get("isolated"):
+        return emit(
+            {
+                "ok": False,
+                "error": f"Isolated {args.tool} is missing or incompatible; run content-studio setup --profile media",
+                "tool": status,
+            },
+            error=True,
+        )
+    tool_args = list(args.tool_args)
+    if tool_args[:1] == ["--"]:
+        tool_args = tool_args[1:]
+    env = os.environ.copy()
+    existing_path = env.get("PATH", "")
+    env["PATH"] = os.pathsep.join(part for part in (str(runtime_tools_home()), existing_path) if part)
+    try:
+        proc = subprocess.run([str(locked_tool_path(args.tool)), *tool_args], env=env, check=False)
+    except OSError as exc:
+        return emit({"ok": False, "error": redact(str(exc)), "tool": args.tool}, error=True)
+    return proc.returncode
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(prog="content-studio")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -530,6 +837,11 @@ def parse_args() -> argparse.Namespace:
     run_parser.add_argument("script")
     run_parser.add_argument("script_args", nargs=argparse.REMAINDER)
     run_parser.set_defaults(func=run_script)
+
+    tool_parser = subparsers.add_parser("tool", help="Run a locked executable from the isolated runtime")
+    tool_parser.add_argument("tool", choices=("yt-dlp",))
+    tool_parser.add_argument("tool_args", nargs=argparse.REMAINDER)
+    tool_parser.set_defaults(func=run_tool)
     return parser.parse_args()
 
 

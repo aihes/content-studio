@@ -1,4 +1,0 @@
-interface:
-  display_name: "Content Asset Search Media Assets"
-  short_description: "Help with Content Asset Search Media Assets tasks"
-  default_prompt: "Use $content-asset-search-media-assets to complete this content workflow with explicit outputs and verification."

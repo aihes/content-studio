@@ -1,4 +1,0 @@
-interface:
-  display_name: "Content Prod Img Ian Xiaohei Illustrations"
-  short_description: "Help with Content Prod Img Ian Xiaohei Illustrations tasks"
-  default_prompt: "Use $content-prod-img-ian-xiaohei-illustrations to complete this content workflow with explicit outputs and verification."

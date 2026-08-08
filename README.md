@@ -2,9 +2,9 @@
 
 [English](README.md) | [简体中文](README_CN.md)
 
-Content Studio is a public Codex plugin containing 20 source-backed content research and production Skills. The repository is the canonical source; installed Skill folders are build or installation outputs, not editing locations.
+Content Studio is a public Codex plugin containing 21 source-backed content research and production Skills. The repository is the canonical source; installed Skill folders are build or installation outputs, not editing locations.
 
-Version `0.2.0` targets macOS and intentionally excludes account publishing, internal operations, personal voice clones, personal characters, credentials, private data sources, logs, and generated media.
+Version `0.3.0` targets macOS and intentionally excludes account publishing, internal operations, personal voice clones, personal characters, credentials, private data sources, logs, and generated media.
 
 ## Install
 
@@ -21,7 +21,7 @@ No Skill installs dependencies implicitly. Inspect the machine first:
 
 ```bash
 plugins/content-studio/bin/content-studio doctor --json
-plugins/content-studio/bin/content-studio doctor --json --skill content-prod-img-social-card-maker
+plugins/content-studio/bin/content-studio doctor --json --skill content-prod-img-html-css-social-card-renderer
 ```
 
 Install a versioned runtime only through an explicit command:
@@ -31,7 +31,8 @@ plugins/content-studio/bin/content-studio setup --profile minimal
 plugins/content-studio/bin/content-studio setup --profile media
 ```
 
-The runtime is stored under `~/.local/share/content-studio/0.2.0`. Setup never invokes Homebrew or `sudo`.
+The runtime is stored under `~/.local/share/content-studio/0.3.0`. Setup never invokes Homebrew or `sudo`.
+The `media` and `all` profiles install the SHA-256-verified `yt-dlp` version pinned in `plugins/content-studio/runtime/tools.lock.json`. YouTube commands use `content-studio tool yt-dlp -- ...`, and bundled X scripts receive the same isolated tool first on `PATH`.
 
 Run bundled scripts through the stable JSON wrapper:
 
@@ -44,47 +45,51 @@ plugins/content-studio/bin/content-studio run \
 
 ## Skill Tree
 
-The plugin keeps all Skill directories flat under `plugins/content-studio/skills/`, as required by Codex. The tree below is the capability map: each leaf is one discoverable Skill, for a total of 20.
+The plugin keeps all Skill directories flat under `plugins/content-studio/skills/`, as required by Codex. The tree below is the capability map: each leaf is one discoverable Skill, for a total of 21.
 
 ```text
-content-studio (20 Skills)
+content-studio (21 Skills)
 ├── assets (5) — find, evaluate, and prepare source material
-│   ├── content-asset-img-image-styles — visual-style and image-prompt reference library
-│   ├── content-asset-search-media-assets — licensed image, video, audio, and GIF discovery
+│   ├── content-asset-img-imagegen-style-library — Codex ImageGen style and prompt reference library
+│   ├── content-asset-licensed-media-finder — licensed image, video, audio, and GIF discovery
 │   ├── content-asset-video-video-highlight-skill — long-video indexing, clip plans, highlights, and recap pages
 │   ├── content-asset-x-toolkit — read-only public X research and media capture
 │   └── content-asset-youtube-toolkit — YouTube search, metadata, authorized downloads, clips, and subtitles
-├── ideas (2) — decide what to create and how to frame it
-│   ├── content-idea-living-minds-council — source-grounded council of living thinkers for decisions
-│   └── content-idea-topic-discovery — multi-source topic discovery, evidence gathering, and ranking
+├── ideas (3) — find current signals, verify news, and decide how to frame it
+│   ├── content-idea-ai-news-radar — four-line AI-news verification, ranking, and daily infographic
+│   ├── content-idea-china-social-radar — bounded Chinese social search with explicit paid fallback
+│   └── content-idea-living-minds-council — source-grounded council of living thinkers for decisions
 └── production (13) — turn research and ideas into publishable deliverables
     ├── writing (1)
     │   └── content-prod-blog-content-creator — evidence-backed blogs, tutorials, and analysis
     ├── images (2)
-    │   ├── content-prod-img-ian-xiaohei-illustrations — hand-drawn Xiaohei/Ian-style article illustrations
-    │   └── content-prod-img-social-card-maker — social carousels and WeChat cover graphics
+    │   ├── content-prod-img-imagegen-ian-xiaohei-illustrations — Xiaohei/Ian article illustrations generated with Codex ImageGen
+    │   └── content-prod-img-html-css-social-card-renderer — deterministic HTML/CSS social cards rendered with Playwright
     ├── 3d (1)
     │   └── content-prod-model3d-seed3d-model-generation — image-to-PBR 3D generation and validation
     ├── audio (2)
     │   ├── content-prod-music-doubao-music-generation — songs, background music, and audio mixing
     │   └── content-prod-voice-doubao-tts-generation — Mandarin narration, mastering, and video mix-in
     └── video (7)
-        ├── content-prod-video-create-robot-circle-presenter — circular robot presenter with lip-sync cues
-        ├── content-prod-video-gamified-tutorial-video — game-like teaching with levels and progression
-        ├── content-prod-video-remotion-lottie-video — deterministic React, Remotion, and Lottie composition
-        ├── content-prod-video-retro-pixel-explainer-video — retro-pixel explainer videos
-        ├── content-prod-video-seedance-video-generation — text/image-to-video generation and finishing
-        ├── content-prod-video-shape-morph-animation — closed-shape morph animation
-        └── content-prod-video-whiteboard-explainer-video — narrated whiteboard explainers with synchronized reveals
+        ├── engines and providers (2)
+        │   ├── content-prod-video-compose-remotion-video — deterministic final composition with Remotion, Lottie, audio, and captions
+        │   └── content-prod-video-generate-seedance-shot — paid text/image-to-video shot generation and verification
+        ├── complete visual formats (3)
+        │   ├── content-prod-video-create-gamified-tutorial — asset-backed game-like teaching with levels and progression
+        │   ├── content-prod-video-create-retro-pixel-explainer — bundled-sprite retro-pixel explainer videos
+        │   └── content-prod-video-create-whiteboard-explainer — narrated whiteboard explainers with synchronized hand reveals
+        └── reusable components (2)
+            ├── content-prod-video-add-robot-presenter-overlay — circular robot presenter with lip-sync cues
+            └── content-prod-video-create-shape-morph-effect — closed-shape morph effect for larger compositions
 ```
 
-Choose `content-asset-*` when you need inputs, `content-idea-*` when you need a topic or decision frame, and `content-prod-*` when you need a finished artifact. For video, `content-prod-video-remotion-lottie-video` is the general compositor, while the other video Skills provide specialized formats or generation paths.
+Choose `content-asset-*` when you need inputs, `content-idea-*` when you need a topic or decision frame, and `content-prod-*` when you need a finished artifact. For video, `content-prod-video-compose-remotion-video` is the general compositor, while the other video Skills provide specialized formats or generation paths.
 
-The old-to-new name mapping is in [docs/migration-0.2.0.md](docs/migration-0.2.0.md).
+The current breaking-name mapping is in [docs/migration-0.3.0.md](docs/migration-0.3.0.md). Earlier prototype migrations remain in [docs/migration-0.2.0.md](docs/migration-0.2.0.md).
 
 ## 20-Skill Casebook
 
-The self-demo casebook runs every public Skill once against one shared topic: “How one plugin goes from topic discovery to a finished video.” The committed summary contains the terminal status of all 20 cases plus small WebP previews; full local inputs, commands, media, hashes, Provider attempt counts, QA, and the filterable HTML report remain under the Git-ignored workspace output directory.
+The self-demo casebook records the 20 public Skills present in the completed 2026-08-08 reference run against one shared topic: “How one plugin goes from topic discovery to a finished video.” The later `content-idea-china-social-radar` addition has its own dry-run and bounded live smoke contract and is not retroactively presented as part of that historical run. The committed summary contains the terminal status of those 20 cases plus small WebP previews; full local inputs, commands, media, hashes, Provider attempt counts, QA, and the filterable HTML report remain under the Git-ignored workspace output directory.
 
 - [Casebook summary and previews](docs/cases/content-studio-self-demo/README.md)
 - Full local report after running the casebook: `outputs/content-studio/casebook/content-studio-self-demo-20260808/report/index.html`
@@ -98,7 +103,7 @@ Provider configuration lives under `~/.config/content-studio/`. Precedence is co
 
 For one persistent user-level file shared by globally installed copies, copy `.env.example` to `~/.config/content-studio/.env` and set mode `600`. A repository-root `.env` is also supported for local source development and is Git-ignored. The runner filters managed variables by Skill, so an asset script is not given TTS, music, Seedance, or Seed3D credentials.
 
-Licensed-media keys belong in `media-assets.env`. Read-only social-research keys belong in `social-research.env`, including `TWITTERAPI_IO_API_KEY` for bounded X capture/search, `TIKHUB_API_KEY` for public Chinese-social URL capture, and `SCRAPECREATORS_API_KEY` for compatible cross-platform recent-content research. Optional headless web search can use one of `BRAVE_API_KEY`, `EXA_API_KEY`, `SERPER_API_KEY`, or `PARALLEL_API_KEY`. These variables never grant account-publishing permission, and the plugin does not silently call a paid provider merely because a key exists.
+Licensed-media keys belong in `media-assets.env`. Read-only social-research keys belong in `social-research.env`. X single-post capture runs `yt-dlp`, uses `TWITTERAPI_IO_API_KEY` when configured, and falls back to the external `browser-kitesurf` Skill when earlier layers return no text. `TIKHUB_API_KEY` is reserved for explicitly authorized, bounded Chinese-social search. `SCRAPECREATORS_API_KEY` remains a compatibility name for host-side research workflows. Optional headless web search can use one of `BRAVE_API_KEY`, `EXA_API_KEY`, `SERPER_API_KEY`, or `PARALLEL_API_KEY`. These variables never grant account-publishing permission, and the plugin does not call TikHub merely because a key exists.
 
 Scripts accept explicit output arguments. The shared runner exposes `CONTENT_STUDIO_OUTPUT_DIR` and defaults to `outputs/content-studio/<skill>` in the current workspace. Nothing writes into the installed plugin directory.
 

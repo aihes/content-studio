@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI News Radar"
+  short_description: "Verify and rank current AI news across four signal lines"
+  default_prompt: "Use $content-idea-ai-news-radar to produce a source-backed AI news brief across domestic, international, social, and frontier signals."
