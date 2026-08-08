@@ -5,14 +5,19 @@ import os
 import tempfile
 import time
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 import importlib.util
 
-from deploy.multica.content_studio_worker import Worker, WorkerError
+from deploy.multica.content_studio_worker import Worker, WorkerError, shanghai_day
 
 
 class MulticaWorkerTest(unittest.TestCase):
+    def test_paid_budget_uses_the_asia_shanghai_calendar_day(self) -> None:
+        self.assertEqual(shanghai_day(datetime(2026, 8, 8, 13, 30, tzinfo=timezone.utc)), "2026-08-08")
+        self.assertEqual(shanghai_day(datetime(2026, 8, 8, 16, 30, tzinfo=timezone.utc)), "2026-08-09")
+
     def test_server_routing_covers_the_public_21_exactly_once(self) -> None:
         repo = Path(__file__).resolve().parents[1]
         runner_path = repo / "plugins" / "content-studio" / "scripts" / "content_studio.py"

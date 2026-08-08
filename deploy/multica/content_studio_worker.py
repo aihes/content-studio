@@ -21,6 +21,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from queue import Queue
 from urllib.parse import unquote, urlparse
+from zoneinfo import ZoneInfo
 
 VERSION = "0.3.1"
 MAX_REQUEST_BYTES = 64 * 1024
@@ -35,6 +36,7 @@ SAFE_TEXT_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
 SECRET_RE = re.compile(
     r"(?i)((?:api[_-]?key|token|secret|authorization|cookie|password)\s*[:=]\s*)[^\s,}\]]+"
 )
+SHANGHAI_TZ = ZoneInfo("Asia/Shanghai")
 
 
 class WorkerError(RuntimeError):
@@ -52,8 +54,11 @@ def now_iso() -> str:
     return datetime.now().astimezone().isoformat(timespec="seconds")
 
 
-def shanghai_day() -> str:
-    return datetime.fromtimestamp(time.time() + 8 * 3600).strftime("%Y-%m-%d")
+def shanghai_day(at: datetime | None = None) -> str:
+    current = at or datetime.now(tz=SHANGHAI_TZ)
+    if current.tzinfo is None:
+        raise ValueError("shanghai_day requires a timezone-aware datetime")
+    return current.astimezone(SHANGHAI_TZ).date().isoformat()
 
 
 def sha256(path: Path) -> str:
