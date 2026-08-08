@@ -25,6 +25,7 @@ EXPECTED_EXAMPLE_KEYS = {
     "COVERR_APP_ID",
     "UNSPLASH_ACCESS_KEY",
     "FREESOUND_API_KEY",
+    "FREESOUND_CLIENT_ID",
     "FREESOUND_OAUTH_TOKEN",
     "GIPHY_API_KEY",
     "OPENVERSE_CLIENT_ID",
@@ -38,6 +39,7 @@ EXPECTED_EXAMPLE_KEYS = {
     "TIKHUB_API_KEY",
     "TIKHUB_BASE_URL",
     "SCRAPECREATORS_API_KEY",
+    "SCRAPE_CREATORS_API_KEY",
     "BRAVE_API_KEY",
     "EXA_API_KEY",
     "SERPER_API_KEY",
@@ -45,6 +47,32 @@ EXPECTED_EXAMPLE_KEYS = {
     "APIFY_API_TOKEN",
     "INCLUDE_SOURCES",
     "EXCLUDE_SOURCES",
+    "FIRECRAWL_API_KEY",
+    "PERPLEXITY_API_KEY",
+    "OPENROUTER_API_KEY",
+    "OPENAI_API_KEY",
+    "XAI_API_KEY",
+    "GOOGLE_API_KEY",
+    "GEMINI_API_KEY",
+    "GOOGLE_GENAI_API_KEY",
+    "GROQ_API_KEY",
+    "LAST30DAYS_API_KEY",
+    "LAST30DAYS_API_BASE",
+    "XQUIK_API_KEY",
+    "TRUTHSOCIAL_TOKEN",
+    "XIAOHONGSHU_API_BASE",
+    "VOLC_SPEECH_API_KEY",
+    "VOLC_SPEECH_RESOURCE_ID",
+    "DASHSCOPE_API_KEY",
+    "QWEN_TTS_MODEL",
+    "QWEN_TTS_VOICE",
+    "VOLC_TTS_SECRET_KEY",
+    "VOLCENGINE_ACCESS_KEY_ID",
+    "VOLCENGINE_SECRET_ACCESS_KEY",
+    "VOLC_ARK_API_KEY",
+    "VOLC_ARK_ENDPOINT_ID",
+    "VOLC_ARK_MODEL",
+    "TRIPO_API_KEY",
 }
 
 SENSITIVE_KEY_MARKERS = ("API_KEY", "TOKEN", "SECRET", "PASSWORD", "ACCESS_KEY", "CLIENT_ID", "APPID", "APP_ID")
@@ -191,6 +219,45 @@ def shared_env_contract(temp: Path) -> int:
     return 1
 
 
+def env_migration_contract(temp: Path) -> int:
+    destination = temp / "content-studio.env"
+    source_one = temp / "source-one.env"
+    source_two = temp / "source-two.env"
+    destination.write_text(
+        "# destination\nPEXELS_API_KEY=\nVOLC_TTS_API_KEY=keep-existing\nFIRECRAWL_API_KEY=\n",
+        encoding="utf-8",
+    )
+    source_one.write_text(
+        "PEXELS_API_KEY=source-media-placeholder\nVOLC_TTS_API_KEY=must-not-overwrite\nUNDECLARED_KEY=must-not-copy\n",
+        encoding="utf-8",
+    )
+    source_two.write_text("FIRECRAWL_API_KEY=source-crawler-placeholder\n", encoding="utf-8")
+    process = run(
+        [
+            sys.executable,
+            str(ROOT / "scripts" / "migrate_env_values.py"),
+            "--destination",
+            str(destination),
+            "--source",
+            str(source_one),
+            "--source",
+            str(source_two),
+        ]
+    )
+    migrated = destination.read_text(encoding="utf-8")
+    if "PEXELS_API_KEY=source-media-placeholder" not in migrated:
+        raise RuntimeError("env migration did not fill a blank declared key")
+    if "VOLC_TTS_API_KEY=keep-existing" not in migrated or "must-not-overwrite" in migrated:
+        raise RuntimeError("env migration overwrote a non-empty destination value")
+    if "UNDECLARED_KEY" in migrated:
+        raise RuntimeError("env migration copied an undeclared key")
+    if "source-media-placeholder" in process.stdout or "source-crawler-placeholder" in process.stdout:
+        raise RuntimeError("env migration printed a value")
+    if destination.stat().st_mode & 0o077:
+        raise RuntimeError("env migration did not enforce mode 600")
+    return 1
+
+
 def dry_runs(temp: Path) -> int:
     tts = SKILLS / "content-prod-voice-doubao-tts-generation" / "scripts"
     music = SKILLS / "content-prod-music-doubao-music-generation" / "scripts" / "volcengine-ai-music.py"
@@ -268,6 +335,7 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="content-studio-smoke-") as temp_dir:
         temp = Path(temp_dir)
         checks += shared_env_contract(temp)
+        checks += env_migration_contract(temp)
         checks += dry_runs(temp)
         checks += artifact_checks(temp)
     print(json.dumps({"ok": True, "checks": checks}, indent=2))

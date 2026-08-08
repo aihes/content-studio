@@ -182,6 +182,15 @@ chmod 600 ~/.config/content-studio/.env
 
 然后只填写标记为“已使用”且你确实需要的 Key。统一 runner 会按目标 Skill 的白名单注入变量，例如素材 Skill 只获得素材 Provider Key，不会获得 TTS、音乐、Seedance 或 Seed3D 凭据。
 
+如果旧项目已有 `.env`，可以只迁移名称匹配且目标仍为空的值；脚本不会打印值、不会覆盖目标中的非空值，也不会复制模板未声明的变量：
+
+```bash
+python3 scripts/migrate_env_values.py \
+  --destination ~/.config/content-studio/.env \
+  --source /path/to/old-project/.env \
+  --source /path/to/another-project/.env
+```
+
 在本仓库开发时，也可以创建已被 Git 忽略的本地配置：
 
 ```bash
@@ -212,6 +221,8 @@ chmod 600 .env
 | ScrapeCreators | `SCRAPECREATORS_API_KEY` | 搜索 X、TikTok、Instagram、Threads、Pinterest、LinkedIn 等近期公开内容。 |
 | Web 搜索 | `BRAVE_API_KEY`、`EXA_API_KEY`、`SERPER_API_KEY` 或 `PARALLEL_API_KEY` 任选一个 | 没有内置 Web Search 时的选题研究补充。 |
 | Apify | `APIFY_API_TOKEN` | 旧社媒爬虫的兼容备用，优先使用 ScrapeCreators。 |
+| Firecrawl | `FIRECRAWL_API_KEY` | 旧公开网页抓取连接器的兼容配置；当前公共 Skill 不直接调用。 |
+| 推理/搜索兼容 | `PERPLEXITY_API_KEY`、`OPENROUTER_API_KEY`、`OPENAI_API_KEY`、`XAI_API_KEY`、`GOOGLE_API_KEY` 等 | 旧 Last30Days 后端变量；当前 Content Studio 使用宿主能力，不绕过宿主调用。 |
 
 把这些变量放在：
 

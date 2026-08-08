@@ -131,8 +131,18 @@ def signed_headers(
 class VolcMusicClient:
     def __init__(self, env_file: Path):
         values = parse_env(env_file)
-        self.access_key = os.environ.get("VOLCENGINE_AI_MUSIC_ACCESS_KEY_ID") or values.get("VOLCENGINE_AI_MUSIC_ACCESS_KEY_ID")
-        self.secret_key = os.environ.get("VOLCENGINE_AI_MUSIC_SECRET_ACCESS_KEY") or values.get("VOLCENGINE_AI_MUSIC_SECRET_ACCESS_KEY")
+        self.access_key = (
+            os.environ.get("VOLCENGINE_AI_MUSIC_ACCESS_KEY_ID")
+            or values.get("VOLCENGINE_AI_MUSIC_ACCESS_KEY_ID")
+            or os.environ.get("VOLCENGINE_ACCESS_KEY_ID")
+            or values.get("VOLCENGINE_ACCESS_KEY_ID")
+        )
+        self.secret_key = (
+            os.environ.get("VOLCENGINE_AI_MUSIC_SECRET_ACCESS_KEY")
+            or values.get("VOLCENGINE_AI_MUSIC_SECRET_ACCESS_KEY")
+            or os.environ.get("VOLCENGINE_SECRET_ACCESS_KEY")
+            or values.get("VOLCENGINE_SECRET_ACCESS_KEY")
+        )
         self.host = os.environ.get("VOLCENGINE_AI_MUSIC_HOST") or values.get("VOLCENGINE_AI_MUSIC_HOST") or "open.volcengineapi.com"
         self.region = os.environ.get("VOLCENGINE_AI_MUSIC_REGION") or values.get("VOLCENGINE_AI_MUSIC_REGION") or "cn-beijing"
         self.service = os.environ.get("VOLCENGINE_AI_MUSIC_SERVICE") or values.get("VOLCENGINE_AI_MUSIC_SERVICE") or "imagination"

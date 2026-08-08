@@ -52,6 +52,7 @@ def load_config(env_file: str | None) -> dict[str, str]:
     values = parse_env(Path(env_file).expanduser() if env_file else DEFAULT_ENV_FILE)
     for key in [
         "ARK_API_KEY",
+        "VOLC_ARK_API_KEY",
         "ARK_CONTENT_GENERATION_ENDPOINT",
         "SEEDANCE_MODEL",
         "SEEDANCE_DEFAULT_RATIO",
@@ -194,7 +195,7 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
     args = parse_args()
     config = load_config(args.env_file)
-    api_key = config.get("ARK_API_KEY")
+    api_key = config.get("ARK_API_KEY") or config.get("VOLC_ARK_API_KEY")
     endpoint = config.get("ARK_CONTENT_GENERATION_ENDPOINT")
     model = config.get("SEEDANCE_MODEL", "doubao-seedance-2-0-260128")
     out_dir = Path(args.output_dir).expanduser().resolve()

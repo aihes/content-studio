@@ -24,10 +24,14 @@ The public configuration contract keeps research credentials separate from accou
 | ScrapeCreators | `SCRAPECREATORS_API_KEY` | Cross-platform recent-content search for X, TikTok, Instagram, Threads, Pinterest, and LinkedIn in compatible research workflows. |
 | Web search backends | one of `BRAVE_API_KEY`, `EXA_API_KEY`, `SERPER_API_KEY`, `PARALLEL_API_KEY` | Optional headless web discovery when the agent has no built-in web search. |
 | Apify | `APIFY_API_TOKEN` | Compatibility fallback for older social crawlers; prefer ScrapeCreators. |
+| Firecrawl | `FIRECRAWL_API_KEY` | Compatibility contract for the old host-side public web crawler. |
+| Optional research backends | `PERPLEXITY_API_KEY`, `OPENROUTER_API_KEY`, `OPENAI_API_KEY`, `XAI_API_KEY`, `GOOGLE_API_KEY`, `GEMINI_API_KEY`, `GOOGLE_GENAI_API_KEY`, `GROQ_API_KEY` | Legacy Last30Days reasoning/search providers; not called by current public Skills. |
 
 Put these variables in `~/.config/content-studio/social-research.env`. They are provider credentials for public, read-only research only. They do not authorize posting, replying, liking, following, account administration, private-content access, CAPTCHA bypass, or broad unbounded crawling.
 
 The `content-asset-x-toolkit` bundled media downloader still uses `yt-dlp` and only reads a browser session after explicit user authorization. Setting `TWITTERAPI_IO_API_KEY` does not cause the downloader to read cookies or publish anything. TwitterAPI.io, TikHub, and ScrapeCreators variables are also available as a stable compatibility contract for a host or future public read-only adapter; Content Studio `0.2.0` does not silently call paid providers merely because a key exists.
+
+Public configuration deliberately excludes account-publishing secrets, browser cookies, private KnowFlow operations, Notion/private-source tokens, internal ElevenLabs gateways, private Volcengine VOD libraries, and OSS account credentials. Those belong to the future private extension or the external Skill that owns them.
 
 Licensed media-search variables belong in `~/.config/content-studio/media-assets.env`. See the provider matrix in `plugins/content-studio/skills/content-asset-search-media-assets/references/providers.md` for supported media types and license handling.
 
