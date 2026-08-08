@@ -42,13 +42,46 @@ plugins/content-studio/bin/content-studio run \
   --text "你好" --output outputs/content-studio/voice.wav --dry-run
 ```
 
-## Included Skills
+## Skill Tree
 
-- Assets: image styles, media search, video highlights, X toolkit, YouTube toolkit.
-- Ideas: Living Minds Council, topic discovery.
-- Production: blog, Ian illustrations, social cards, Seed3D, Doubao Music, robot presenter, gamified tutorial, high-quality AI short video, Remotion/Lottie, retro pixel, Seedance, shape morph, whiteboard, Doubao TTS.
+The plugin keeps all Skill directories flat under `plugins/content-studio/skills/`, as required by Codex. The tree below is the capability map: each leaf is one discoverable Skill, for a total of 21.
 
-The exact names and old-to-new mapping are in [docs/migration-0.2.0.md](docs/migration-0.2.0.md).
+```text
+content-studio (21 Skills)
+├── assets (5) — find, evaluate, and prepare source material
+│   ├── content-asset-img-image-styles — visual-style and image-prompt reference library
+│   ├── content-asset-search-media-assets — licensed image, video, audio, and GIF discovery
+│   ├── content-asset-video-video-highlight-skill — long-video indexing, clip plans, highlights, and recap pages
+│   ├── content-asset-x-toolkit — read-only public X research and media capture
+│   └── content-asset-youtube-toolkit — YouTube search, metadata, authorized downloads, clips, and subtitles
+├── ideas (2) — decide what to create and how to frame it
+│   ├── content-idea-living-minds-council — source-grounded council of living thinkers for decisions
+│   └── content-idea-topic-discovery — multi-source topic discovery, evidence gathering, and ranking
+└── production (14) — turn research and ideas into publishable deliverables
+    ├── writing (1)
+    │   └── content-prod-blog-content-creator — evidence-backed blogs, tutorials, and analysis
+    ├── images (2)
+    │   ├── content-prod-img-ian-xiaohei-illustrations — hand-drawn Xiaohei/Ian-style article illustrations
+    │   └── content-prod-img-social-card-maker — social carousels and WeChat cover graphics
+    ├── 3d (1)
+    │   └── content-prod-model3d-seed3d-model-generation — image-to-PBR 3D generation and validation
+    ├── audio (2)
+    │   ├── content-prod-music-doubao-music-generation — songs, background music, and audio mixing
+    │   └── content-prod-voice-doubao-tts-generation — Mandarin narration, mastering, and video mix-in
+    └── video (8)
+        ├── content-prod-video-create-robot-circle-presenter — circular robot presenter with lip-sync cues
+        ├── content-prod-video-gamified-tutorial-video — game-like teaching with levels and progression
+        ├── content-prod-video-high-quality-ai-short-video — end-to-end, source-grounded short-video workflow
+        ├── content-prod-video-remotion-lottie-video — deterministic React, Remotion, and Lottie composition
+        ├── content-prod-video-retro-pixel-explainer-video — retro-pixel explainer videos
+        ├── content-prod-video-seedance-video-generation — text/image-to-video generation and finishing
+        ├── content-prod-video-shape-morph-animation — closed-shape morph animation
+        └── content-prod-video-whiteboard-explainer-video — narrated whiteboard explainers with synchronized reveals
+```
+
+Choose `content-asset-*` when you need inputs, `content-idea-*` when you need a topic or decision frame, and `content-prod-*` when you need a finished artifact. For video, `content-prod-video-high-quality-ai-short-video` is the end-to-end orchestrator, `content-prod-video-remotion-lottie-video` is the general compositor, and the other video Skills provide specialized formats or generation paths.
+
+The old-to-new name mapping is in [docs/migration-0.2.0.md](docs/migration-0.2.0.md).
 
 ## Configuration and Outputs
 
