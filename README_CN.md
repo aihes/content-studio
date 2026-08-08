@@ -172,11 +172,35 @@ codex plugin add content-studio@content-studio-local
 
 | 能力 | 默认配置文件 |
 | --- | --- |
+| 公共素材搜索 | `media-assets.env` |
+| X / 社媒只读研究 | `social-research.env` |
 | 豆包 TTS | `volcengine-tts.env` |
 | 豆包 AI Music | `volcengine-ai-music.env` |
 | Ark Seedance | `seedance.env` |
 | ShengSuanYun Seed3D | `shengsuanyun.env` |
 | 可选 Lark 选题源 | `lark-groups.json` |
+
+### 素材搜索与社媒研究 Key
+
+公共素材搜索按需配置 Pexels、Pixabay、Coverr、Unsplash、Freesound、GIPHY 等 Provider。社媒研究沿用之前的只读 Provider 配置：
+
+| Provider | 主要变量 | 用途 |
+| --- | --- | --- |
+| TwitterAPI.io | `TWITTERAPI_IO_API_KEY` | 抓取单条公开 X 内容和执行有上限的 X 搜索。 |
+| TikHub | `TIKHUB_API_KEY` | 解析公开的小红书、B站、知乎、微信公众号和 YouTube 链接。 |
+| ScrapeCreators | `SCRAPECREATORS_API_KEY` | 搜索 X、TikTok、Instagram、Threads、Pinterest、LinkedIn 等近期公开内容。 |
+| Web 搜索 | `BRAVE_API_KEY`、`EXA_API_KEY`、`SERPER_API_KEY` 或 `PARALLEL_API_KEY` 任选一个 | 没有内置 Web Search 时的选题研究补充。 |
+| Apify | `APIFY_API_TOKEN` | 旧社媒爬虫的兼容备用，优先使用 ScrapeCreators。 |
+
+把这些变量放在：
+
+```text
+~/.config/content-studio/social-research.env
+```
+
+这些 Key 只用于公开内容的只读研究，不代表发布授权。公共插件不会因为检测到 Key 就自动调用付费接口，也不会发布、点赞、关注、读取私密内容或绕过验证码。当前 X 媒体下载脚本仍使用 `yt-dlp`；TwitterAPI.io、TikHub 和 ScrapeCreators 同时作为宿主连接器及后续公共只读适配器的稳定配置名。
+
+完整变量清单见 [环境变量示例](.env.example)，Provider 的当前接入状态和边界见 [配置说明](docs/configuration.md)。
 
 可参考仓库中的 [环境变量示例](.env.example)，但不要把真实值复制进仓库。建议将配置文件权限设为 `600`：
 

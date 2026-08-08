@@ -17,6 +17,37 @@ PLUGIN = ROOT / "plugins" / "content-studio"
 SKILLS = PLUGIN / "skills"
 CLI = PLUGIN / "bin" / "content-studio"
 
+EXPECTED_EXAMPLE_KEYS = {
+    "PEXELS_API_KEY",
+    "PIXABAY_API_KEY",
+    "COVERR_API_KEY",
+    "COVERR_APP_ID",
+    "UNSPLASH_ACCESS_KEY",
+    "FREESOUND_API_KEY",
+    "FREESOUND_OAUTH_TOKEN",
+    "GIPHY_API_KEY",
+    "OPENVERSE_CLIENT_ID",
+    "OPENVERSE_CLIENT_SECRET",
+    "ADOBE_STOCK_API_KEY",
+    "ADOBE_STOCK_PRODUCT",
+    "SHUTTERSTOCK_CLIENT_ID",
+    "SHUTTERSTOCK_CLIENT_SECRET",
+    "TWITTERAPI_IO_API_KEY",
+    "TWITTERAPI_IO_BASE_URL",
+    "TIKHUB_API_KEY",
+    "TIKHUB_BASE_URL",
+    "SCRAPECREATORS_API_KEY",
+    "BRAVE_API_KEY",
+    "EXA_API_KEY",
+    "SERPER_API_KEY",
+    "PARALLEL_API_KEY",
+    "APIFY_API_TOKEN",
+    "INCLUDE_SOURCES",
+    "EXCLUDE_SOURCES",
+}
+
+SENSITIVE_KEY_MARKERS = ("API_KEY", "TOKEN", "SECRET", "PASSWORD", "ACCESS_KEY", "CLIENT_ID", "APPID", "APP_ID")
+
 
 def run(command: list[str], *, env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
     process = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, env=env, check=False)
@@ -63,6 +94,26 @@ def help_checks() -> int:
         count += 1
     run([str(CLI), "--help"])
     return count + 1
+
+
+def configuration_contract() -> int:
+    values: dict[str, str] = {}
+    for raw_line in (ROOT / ".env.example").read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        values[key.strip()] = value.strip()
+    missing = sorted(EXPECTED_EXAMPLE_KEYS - values.keys())
+    if missing:
+        raise RuntimeError(f".env.example is missing provider keys: {missing}")
+    nonempty_secrets = sorted(
+        key for key, value in values.items()
+        if value and any(marker in key for marker in SENSITIVE_KEY_MARKERS)
+    )
+    if nonempty_secrets:
+        raise RuntimeError(f".env.example contains non-empty provider secrets: {nonempty_secrets}")
+    return 1
 
 
 def dry_runs(temp: Path) -> int:
@@ -136,7 +187,7 @@ def artifact_checks(temp: Path) -> int:
 
 
 def main() -> int:
-    checks = syntax_checks() + help_checks()
+    checks = syntax_checks() + help_checks() + configuration_contract()
     with tempfile.TemporaryDirectory(prefix="content-studio-smoke-") as temp_dir:
         temp = Path(temp_dir)
         checks += dry_runs(temp)

@@ -54,6 +54,8 @@ The exact names and old-to-new mapping are in [docs/migration-0.2.0.md](docs/mig
 
 Provider configuration lives under `~/.config/content-studio/`. Precedence is command-line argument, process environment, provider config, then public default. No public default contains a personal identity, private source, or custom voice identifier.
 
+Licensed-media keys belong in `media-assets.env`. Read-only social-research keys belong in `social-research.env`, including `TWITTERAPI_IO_API_KEY` for bounded X capture/search, `TIKHUB_API_KEY` for public Chinese-social URL capture, and `SCRAPECREATORS_API_KEY` for compatible cross-platform recent-content research. Optional headless web search can use one of `BRAVE_API_KEY`, `EXA_API_KEY`, `SERPER_API_KEY`, or `PARALLEL_API_KEY`. These variables never grant account-publishing permission, and the plugin does not silently call a paid provider merely because a key exists.
+
 Scripts accept explicit output arguments. The shared runner exposes `CONTENT_STUDIO_OUTPUT_DIR` and defaults to `outputs/content-studio/<skill>` in the current workspace. Nothing writes into the installed plugin directory.
 
 See [docs/configuration.md](docs/configuration.md), [docs/security.md](docs/security.md), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

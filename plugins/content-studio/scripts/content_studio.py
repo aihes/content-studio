@@ -24,6 +24,8 @@ CONFIG_HOME = Path.home() / ".config" / "content-studio"
 DEFAULT_OUTPUT_ROOT = Path.cwd() / "outputs" / "content-studio"
 
 CONFIG_FILES = {
+    "media-assets": "media-assets.env",
+    "social-research": "social-research.env",
     "volcengine-tts": "volcengine-tts.env",
     "volcengine-ai-music": "volcengine-ai-music.env",
     "seedance": "seedance.env",
