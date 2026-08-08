@@ -206,7 +206,7 @@ def fetch_twitterapi(
     endpoint = f"{base_url.rstrip('/')}/twitter/tweets?{urllib.parse.urlencode({'tweet_ids': tweet_id})}"
     request = urllib.request.Request(
         endpoint,
-        headers={"X-API-Key": api_key, "User-Agent": "content-studio-x-toolkit/0.3.0"},
+        headers={"X-API-Key": api_key, "User-Agent": "content-studio-x-toolkit/0.3.1"},
     )
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:

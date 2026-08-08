@@ -23,7 +23,7 @@ Build a visual explanation, not a decorated slide deck. Make each scene express 
      --aspect 16:9 --duration 100
    ```
 
-   The generated folder includes pinned Remotion dependencies, scripts, a synchronized transparent real-hand marker PNG, and a runnable region-reveal example. Run `pnpm install`, then `pnpm studio` inside the production.
+   The generated folder includes a public-registry `package-lock.json`, pinned Remotion dependencies, scripts, a synchronized transparent real-hand marker PNG, and a runnable region-reveal example. Run `npm ci`, then `npm run studio` inside the production.
 
 5. Fill `preproduction/whiteboard-plan.json` and `scenes.json`. Use one claim, one visual metaphor, and at most one relationship diagram per scene. Use [references/visual-system.md](references/visual-system.md) for composition and animation rules.
 6. Generate or select animation-friendly assets: pure white or transparent background, charcoal line art, no embedded text, no watermark, and separated subjects. Copy chosen assets into `public/whiteboard-assets/`; never depend on generated-image temporary paths. Read [references/asset-production.md](references/asset-production.md).

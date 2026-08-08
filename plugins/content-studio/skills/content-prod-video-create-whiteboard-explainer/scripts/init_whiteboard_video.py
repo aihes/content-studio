@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 import shutil
 from pathlib import Path
 
@@ -106,9 +105,8 @@ def main() -> int:
         ],
     }
 
-    package_name = re.sub(r"[^a-z0-9-]+", "-", production.name.lower()).strip("-")
     package_metadata = {
-        "name": package_name or "whiteboard-video",
+        "name": "content-studio-whiteboard-production",
         "version": "1.0.0",
         "private": True,
         "scripts": {
@@ -133,11 +131,11 @@ def main() -> int:
     production_metadata = {
         "id": production.name,
         "commands": {
-            "install": "pnpm install",
-            "studio": "pnpm studio",
-            "typecheck": "pnpm typecheck",
-            "still": "pnpm still",
-            "render": "pnpm render",
+            "install": "npm ci",
+            "studio": "npm run studio",
+            "typecheck": "npm run typecheck",
+            "still": "npm run still",
+            "render": "npm run render",
         },
         "format": {"width": width, "height": height, "fps": 30},
     }
@@ -270,6 +268,9 @@ export const WhiteboardExplainer: React.FC = () => {
     skill_root = Path(__file__).resolve().parents[1]
     created = {
         "package.json": write_json_if_missing(production / "package.json", package_metadata),
+        "package-lock.json": copy_if_missing(
+            skill_root / "assets/package-lock.json", production / "package-lock.json"
+        ),
         ".gitignore": write_text_if_missing(
             production / ".gitignore", "node_modules/\nout/\n.remotion/\n.DS_Store\n"
         ),

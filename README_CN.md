@@ -10,7 +10,7 @@ Content Studio 是一个面向 Codex 的公共内容生产插件，包含 21 个
 - 生产过程可重复，脚本、配置和输出位置有统一约定；
 - 发布与私人配置保持隔离，公共插件不登录账号、不自动发布，也不内置个人音色、私有数据源或凭据。
 
-当前版本为 `0.3.0`，优先支持 macOS。
+当前版本为 `0.3.1`，优先支持 macOS，并增加明确的 Linux/Multica 服务器交接模式。
 
 ## 快速开始
 
@@ -62,10 +62,29 @@ codex plugin add content-studio@content-studio-local
 运行时安装到：
 
 ```text
-~/.local/share/content-studio/0.3.0/
+~/.local/share/content-studio/0.3.1/
 ```
 
 `setup` 不会调用 Homebrew 或 `sudo`。`media` 和 `all` profile 会按 `plugins/content-studio/runtime/tools.lock.json` 下载并校验锁定的 macOS `yt-dlp`；ffmpeg、ffprobe、Rhubarb 等系统程序仍需由用户自行安装并通过 `PATH` 被发现。
+
+### 4. Linux / Multica 服务器模式
+
+受控服务器使用独立 target，复用系统 Chromium 和已有媒体工具，不下载浏览器，也不安装 Godot、Blender 或 Rhubarb：
+
+```bash
+CONTENT_STUDIO_RUNTIME_HOME=/opt/content-studio/runtime/0.3.1 \
+CONTENT_STUDIO_CHROMIUM_PATH=/usr/bin/chromium-browser \
+./plugins/content-studio/bin/content-studio setup --profile server
+
+./plugins/content-studio/bin/content-studio doctor \
+  --json --target multica-server \
+  --skill content-prod-video-create-whiteboard-explainer
+```
+
+`doctor` 会明确返回 `native`、`host-connector` 或 `render-handoff`。独立的
+`deploy/multica/skills/content-studio-server` 是部署编排层，不计入公共插件的
+21 个 Skill；它只持有可撤销连接器能力，不持有 Provider Key。重型视频工程
+写入 `artifacts/content-studio/<project-id>/render-package/`，由本地 Mac 完成渲染和媒体 QA。
 
 ## 在 Codex 中怎么用
 

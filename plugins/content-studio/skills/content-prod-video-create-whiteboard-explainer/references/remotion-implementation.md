@@ -6,12 +6,12 @@ The initializer creates a standalone project:
 
 ```bash
 cd /absolute/path/to/production
-pnpm install
-pnpm typecheck
-pnpm studio
+npm ci
+npm run typecheck
+npm run studio
 ```
 
-Use `pnpm still` for the default review frame and `pnpm render` for delivery.
+Use `npm run still` for the default review frame and `npm run render` for delivery.
 
 ## Deterministic Timing
 

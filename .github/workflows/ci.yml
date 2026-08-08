@@ -31,11 +31,13 @@ jobs:
           for skill in plugins/content-studio/skills/content-*; do
             python .ci-tools/quick_validate.py "$skill"
           done
+          python .ci-tools/quick_validate.py deploy/multica/skills/content-studio-server
 
       - name: Offline and dry-run smoke tests
         run: |
           python -m py_compile scripts/build_asset_manifests.py scripts/casebook.py scripts/generate_casebook_local.py scripts/collect_casebook_public.py scripts/finish_casebook_media.py
           python scripts/smoke_test.py
+          python -m unittest tests.test_multica_worker
           python scripts/casebook.py validate docs/cases/content-studio-self-demo --summary-only
 
       - name: Install locked Playwright runtime
@@ -57,3 +59,28 @@ jobs:
           node plugins/content-studio/skills/content-prod-img-html-css-social-card-renderer/scripts/render-social-deck.mjs plugins/content-studio/skills/content-prod-img-html-css-social-card-renderer/assets/template-swiss-card.html --output-dir "$RUNNER_TEMP/social-card"
           node plugins/content-studio/skills/content-prod-img-html-css-social-card-renderer/scripts/render-social-deck.mjs plugins/content-studio/examples/social-card-anonymous.html --output-dir "$RUNNER_TEMP/social-card-anonymous"
           node plugins/content-studio/skills/content-prod-img-html-css-social-card-renderer/scripts/validate-social-deck.mjs plugins/content-studio/skills/content-prod-img-html-css-social-card-renderer/assets/template-swiss-card.html
+
+  linux-multica-target:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate Linux Doctor and server setup plan
+        run: |
+          python -m unittest tests.test_multica_worker
+          plugins/content-studio/bin/content-studio setup --profile server --dry-run > "$RUNNER_TEMP/setup.json"
+          plugins/content-studio/bin/content-studio doctor --json --target multica-server > "$RUNNER_TEMP/doctor.json"
+          plugins/content-studio/bin/content-studio doctor --json --target multica-server --skill content-prod-video-create-whiteboard-explainer > "$RUNNER_TEMP/handoff.json"
+          python - "$RUNNER_TEMP/setup.json" "$RUNNER_TEMP/doctor.json" "$RUNNER_TEMP/handoff.json" <<'PY'
+          import json, sys
+          setup, doctor, handoff = (json.load(open(path, encoding="utf-8")) for path in sys.argv[1:])
+          assert setup["ok"] and setup["profile"] == "server"
+          assert doctor["target"] == "multica-server"
+          assert handoff["execution_mode"] == "render-handoff"
+          PY

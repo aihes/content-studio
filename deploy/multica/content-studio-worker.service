@@ -1,0 +1,30 @@
+[Unit]
+Description=Content Studio restricted host worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=content-studio
+Group=content-studio
+EnvironmentFile=/etc/content-studio.env
+Environment=CONTENT_STUDIO_RELEASE_ROOT=/opt/content-studio/current
+Environment=CONTENT_STUDIO_RUNTIME_HOME=/opt/content-studio/runtime/0.3.1
+Environment=CONTENT_STUDIO_CONFIG_HOME=/etc/content-studio
+Environment=CONTENT_STUDIO_CHROMIUM_PATH=/usr/bin/chromium-browser
+Environment=CONTENT_STUDIO_JOB_ROOT=/var/lib/content-studio/jobs
+Environment=CONTENT_STUDIO_DB_PATH=/var/lib/content-studio/content-studio.db
+Environment=CONTENT_STUDIO_ALLOWED_INPUT_ROOT=/var/lib/content-studio/inputs
+ExecStart=/opt/content-studio/runtime/0.3.1/python/bin/python /opt/content-studio/current/deploy/multica/content_studio_worker.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/content-studio
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

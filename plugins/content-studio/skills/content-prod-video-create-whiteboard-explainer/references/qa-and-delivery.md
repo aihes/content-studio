@@ -25,9 +25,9 @@ At reveal midpoints, verify the marker tip follows the visible boundary. Check t
 ## Commands
 
 ```bash
-pnpm typecheck
-pnpm still
-pnpm render
+npm run typecheck
+npm run still
+npm run render
 ffprobe -v error \
   -show_entries stream=index,codec_type,codec_name,width,height,r_frame_rate,pix_fmt \
   -show_entries format=duration \

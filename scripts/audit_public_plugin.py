@@ -77,8 +77,8 @@ def check_manifest(errors: list[str]) -> None:
     if manifest.get("name") != "content-studio":
         errors.append("manifest name must be content-studio")
     version = str(manifest.get("version", ""))
-    if not re.fullmatch(r"0\.3\.0(?:\+codex\.[0-9A-Za-z.-]+)?", version):
-        errors.append("manifest version must be 0.3.0 with only an optional +codex.<cachebuster> suffix")
+    if not re.fullmatch(r"0\.3\.1(?:\+codex\.[0-9A-Za-z.-]+)?", version):
+        errors.append("manifest version must be 0.3.1 with only an optional +codex.<cachebuster> suffix")
     if manifest.get("skills") != "./skills/":
         errors.append("manifest skills path must be ./skills/")
 
@@ -93,7 +93,7 @@ def check_runtime_tools(errors: list[str]) -> None:
         errors.append(f"invalid runtime tool lock: {exc}")
         return
     if yt_dlp.get("version") != yt_dlp.get("minimum_version"):
-        errors.append("yt-dlp locked and minimum versions must match for 0.3.0")
+        errors.append("yt-dlp locked and minimum versions must match for 0.3.1")
     if not str(darwin.get("url", "")).startswith("https://github.com/yt-dlp/yt-dlp/releases/download/"):
         errors.append("yt-dlp lock must use an official GitHub release asset")
     if not re.fullmatch(r"[0-9a-f]{64}", str(darwin.get("sha256", ""))):

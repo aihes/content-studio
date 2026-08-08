@@ -4,7 +4,7 @@
 
 Content Studio is a public Codex plugin containing 21 source-backed content research and production Skills. The repository is the canonical source; installed Skill folders are build or installation outputs, not editing locations.
 
-Version `0.3.0` targets macOS and intentionally excludes account publishing, internal operations, personal voice clones, personal characters, credentials, private data sources, logs, and generated media.
+Version `0.3.1` targets macOS and adds an explicit Linux/Multica server handoff target. It intentionally excludes account publishing, internal operations, personal voice clones, personal characters, credentials, private data sources, logs, and generated media.
 
 ## Install
 
@@ -31,8 +31,23 @@ plugins/content-studio/bin/content-studio setup --profile minimal
 plugins/content-studio/bin/content-studio setup --profile media
 ```
 
-The runtime is stored under `~/.local/share/content-studio/0.3.0`. Setup never invokes Homebrew or `sudo`.
+The runtime is stored under `~/.local/share/content-studio/0.3.1`. Setup never invokes Homebrew or `sudo`.
 The `media` and `all` profiles install the SHA-256-verified `yt-dlp` version pinned in `plugins/content-studio/runtime/tools.lock.json`. YouTube commands use `content-studio tool yt-dlp -- ...`, and bundled X scripts receive the same isolated tool first on `PATH`.
+
+For a controlled Linux/Multica host, use the explicit server target. It reuses
+system Chromium and existing media tools, skips browser download, and reports
+each public Skill as `native`, `host-connector`, or `render-handoff`:
+
+```bash
+CONTENT_STUDIO_RUNTIME_HOME=/opt/content-studio/runtime/0.3.1 \
+CONTENT_STUDIO_CHROMIUM_PATH=/usr/bin/chromium-browser \
+plugins/content-studio/bin/content-studio setup --profile server
+plugins/content-studio/bin/content-studio doctor --json --target multica-server
+```
+
+The separate `deploy/multica/skills/content-studio-server` deployment Skill is
+not part of the public 21-Skill plugin. It routes restricted host jobs and builds
+Mac render handoff packages without exposing Provider credentials to an Agent.
 
 Run bundled scripts through the stable JSON wrapper:
 
