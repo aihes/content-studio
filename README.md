@@ -1,5 +1,7 @@
 # Content Studio
 
+[English](README.md) | [简体中文](README_CN.md)
+
 Content Studio is a public Codex plugin containing 21 source-backed content research and production Skills. The repository is the canonical source; installed Skill folders are build or installation outputs, not editing locations.
 
 Version `0.2.0` targets macOS and intentionally excludes account publishing, internal operations, personal voice clones, personal characters, credentials, private data sources, logs, and generated media.
