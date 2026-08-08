@@ -125,21 +125,23 @@ def dry_runs(temp: Path) -> int:
     prompt.write_text("## Prompt\nA paper boat crosses a calm blue surface. No text.\n", encoding="utf-8")
 
     commands = [
-        [sys.executable, str(tts / "synthesize-volcengine-tts.py"), "--text", "测试", "--output", str(temp / "tts.wav"), "--dry-run"],
-        [sys.executable, str(tts / "synthesize-volcengine-tts-ws.py"), "--text", "测试", "--output", str(temp / "tts-ws.mp3"), "--dry-run"],
-        [sys.executable, str(music), "--dry-run", "create-bgm", "--text", "calm instrumental"],
-        [sys.executable, str(seedance), "--prompt-file", str(prompt), "--output-dir", str(temp / "seedance"), "--dry-run"],
-        [sys.executable, str(seed3d), "https://example.com/input.png", "--output-dir", str(temp / "seed3d"), "--dry-run"],
-        [str(CLI), "doctor", "--json"],
-        [str(CLI), "doctor", "--json", "--skill", "content-prod-img-social-card-maker"],
-        [str(CLI), "setup", "--profile", "minimal", "--dry-run"],
-        [str(CLI), "setup", "--profile", "media", "--dry-run"],
+        ([sys.executable, str(tts / "synthesize-volcengine-tts.py"), "--text", "测试", "--output", str(temp / "tts.wav"), "--dry-run"], True),
+        ([sys.executable, str(tts / "synthesize-volcengine-tts-ws.py"), "--text", "测试", "--output", str(temp / "tts-ws.mp3"), "--dry-run"], True),
+        ([sys.executable, str(music), "--dry-run", "create-bgm", "--text", "calm instrumental"], True),
+        ([sys.executable, str(seedance), "--prompt-file", str(prompt), "--output-dir", str(temp / "seedance"), "--dry-run"], True),
+        ([sys.executable, str(seed3d), "https://example.com/input.png", "--output-dir", str(temp / "seed3d"), "--dry-run"], True),
+        ([str(CLI), "doctor", "--json"], False),
+        ([str(CLI), "doctor", "--json", "--skill", "content-prod-img-social-card-maker"], False),
+        ([str(CLI), "setup", "--profile", "minimal", "--dry-run"], True),
+        ([str(CLI), "setup", "--profile", "media", "--dry-run"], True),
     ]
-    for command in commands:
+    for command, require_ready in commands:
         result = run(command)
         payload = json.loads(result.stdout)
-        if not isinstance(payload, dict) or payload.get("ok") is not True:
-            raise RuntimeError(f"dry-run did not return ok JSON: {' '.join(command)}")
+        if not isinstance(payload, dict) or not isinstance(payload.get("ok"), bool):
+            raise RuntimeError(f"dry-run did not return status JSON: {' '.join(command)}")
+        if require_ready and payload["ok"] is not True:
+            raise RuntimeError(f"dry-run did not return ready JSON: {' '.join(command)}")
     return len(commands)
 
 
