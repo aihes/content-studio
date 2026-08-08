@@ -1,0 +1,159 @@
+{
+  "schema_version": "1",
+  "casebook_id": "content-studio-self-demo-20260808",
+  "title": "Content Studio：一个插件如何完成从选题到成片",
+  "language": "zh-CN",
+  "created_at": "2026-08-08T03:29:37+00:00",
+  "status": "complete",
+  "cases": [
+    {
+      "category": "assets",
+      "skill": "content-asset-img-image-styles",
+      "title": "教育插画风格选择与封面验证",
+      "status": "pass",
+      "result": "cases/content-asset-img-image-styles/result.json"
+    },
+    {
+      "category": "assets",
+      "skill": "content-asset-search-media-assets",
+      "title": "有许可证的工作台素材搜索与选择",
+      "status": "pass",
+      "result": "cases/content-asset-search-media-assets/result.json"
+    },
+    {
+      "category": "assets",
+      "skill": "content-asset-video-video-highlight-skill",
+      "title": "最终短片的双 Highlight 与 recap",
+      "status": "pass",
+      "result": "cases/content-asset-video-video-highlight-skill/result.json"
+    },
+    {
+      "category": "assets",
+      "skill": "content-asset-x-toolkit",
+      "title": "OpenAI Developers X 帖子只读研究",
+      "status": "pass",
+      "result": "cases/content-asset-x-toolkit/result.json"
+    },
+    {
+      "category": "assets",
+      "skill": "content-asset-youtube-toolkit",
+      "title": "OpenAI Codex 官方视频元数据与字幕检查",
+      "status": "pass",
+      "result": "cases/content-asset-youtube-toolkit/result.json"
+    },
+    {
+      "category": "ideas",
+      "skill": "content-idea-living-minds-council",
+      "title": "公开与私有插件边界的多视角决策",
+      "status": "pass",
+      "result": "cases/content-idea-living-minds-council/result.json"
+    },
+    {
+      "category": "ideas",
+      "skill": "content-idea-topic-discovery",
+      "title": "Content Studio 自说明选题发现与评分",
+      "status": "pass",
+      "result": "cases/content-idea-topic-discovery/result.json"
+    },
+    {
+      "category": "production",
+      "skill": "content-prod-blog-content-creator",
+      "title": "从选题到成片的中文证据型文章",
+      "status": "pass",
+      "result": "cases/content-prod-blog-content-creator/result.json"
+    },
+    {
+      "category": "production",
+      "skill": "content-prod-img-ian-xiaohei-illustrations",
+      "title": "21 个 Skill 串联的小黑正文插图",
+      "status": "pass",
+      "result": "cases/content-prod-img-ian-xiaohei-illustrations/result.json"
+    },
+    {
+      "category": "production",
+      "skill": "content-prod-img-social-card-maker",
+      "title": "三张竖卡与微信双封面",
+      "status": "pass",
+      "result": "cases/content-prod-img-social-card-maker/result.json"
+    },
+    {
+      "category": "production",
+      "skill": "content-prod-model3d-seed3d-model-generation",
+      "title": "通用机器人图片转 PBR GLB",
+      "status": "pass",
+      "result": "cases/content-prod-model3d-seed3d-model-generation/result.json"
+    },
+    {
+      "category": "production",
+      "skill": "content-prod-music-doubao-music-generation",
+      "title": "30 秒克制科技感纯音乐 BGM",
+      "status": "pass",
+      "result": "cases/content-prod-music-doubao-music-generation/result.json"
+    },
+    {
+      "category": "production",
+      "skill": "content-prod-video-create-robot-circle-presenter",
+      "title": "Rhubarb 嘴型驱动的机器人讲解员",
+      "status": "pass",
+      "result": "cases/content-prod-video-create-robot-circle-presenter/result.json"
+    },
+    {
+      "category": "production",
+      "skill": "content-prod-video-gamified-tutorial-video",
+      "title": "收集证据晶体的关卡式教学片段",
+      "status": "pass",
+      "result": "cases/content-prod-video-gamified-tutorial-video/result.json"
+    },
+    {
+      "category": "production",
+      "skill": "content-prod-video-high-quality-ai-short-video",
+      "title": "30 秒证据型 Content Studio 总片",
+      "status": "pass",
+      "result": "cases/content-prod-video-high-quality-ai-short-video/result.json"
+    },
+    {
+      "category": "production",
+      "skill": "content-prod-video-remotion-lottie-video",
+      "title": "研究到交付的代码驱动动效",
+      "status": "pass",
+      "result": "cases/content-prod-video-remotion-lottie-video/result.json"
+    },
+    {
+      "category": "production",
+      "skill": "content-prod-video-retro-pixel-explainer-video",
+      "title": "像素机器人穿越三个内容节点",
+      "status": "pass",
+      "result": "cases/content-prod-video-retro-pixel-explainer-video/result.json"
+    },
+    {
+      "category": "production",
+      "skill": "content-prod-video-seedance-video-generation",
+      "title": "Seedance 生成的内容工作台镜头",
+      "status": "pass",
+      "result": "cases/content-prod-video-seedance-video-generation/result.json"
+    },
+    {
+      "category": "production",
+      "skill": "content-prod-video-shape-morph-animation",
+      "title": "Skill 圆角图标变为播放按钮",
+      "status": "pass",
+      "result": "cases/content-prod-video-shape-morph-animation/result.json"
+    },
+    {
+      "category": "production",
+      "skill": "content-prod-video-whiteboard-explainer-video",
+      "title": "Brief 到 QA 的白板解释",
+      "status": "pass",
+      "result": "cases/content-prod-video-whiteboard-explainer-video/result.json"
+    },
+    {
+      "category": "production",
+      "skill": "content-prod-voice-doubao-tts-generation",
+      "title": "统一中文旁白与增强母带",
+      "status": "pass",
+      "result": "cases/content-prod-voice-doubao-tts-generation/result.json"
+    }
+  ],
+  "completed_at": "2026-08-08T04:00:09+00:00",
+  "source_reference": "The Git commit containing this summary and the local result hashes."
+}

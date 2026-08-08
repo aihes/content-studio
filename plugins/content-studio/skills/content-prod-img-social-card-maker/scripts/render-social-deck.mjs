@@ -34,11 +34,11 @@ try {
   if (!sections.length) throw new Error("no section.poster elements found");
   const files = [];
   for (let index = 0; index < sections.length; index += 1) {
-    const metadata = await sections[index].evaluate((element) => ({
-      id: element.id || element.dataset.id || `card-${index + 1}`,
+    const metadata = await sections[index].evaluate((element, sectionIndex) => ({
+      id: element.id || element.dataset.id || `card-${sectionIndex + 1}`,
       width: element.clientWidth,
       height: element.clientHeight,
-    }));
+    }), index);
     const safeId = metadata.id.replace(/[^A-Za-z0-9._-]+/g, "-");
     const output = path.join(outputDir, `${String(index + 1).padStart(2, "0")}-${safeId}.png`);
     await sections[index].screenshot({path: output, animations: "disabled"});

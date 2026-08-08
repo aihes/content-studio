@@ -131,6 +131,16 @@ codex plugin add content-studio@content-studio-local
 | `content-prod-video-whiteboard-explainer-video` | 制作白板式知识、产品和流程解释视频。 |
 | `content-prod-voice-doubao-tts-generation` | 使用官方或用户有权使用的豆包音色生成中文旁白并做母带处理。 |
 
+## 21-Skill 自说明案例库
+
+仓库内置一套围绕同一主题的 21-Skill 案例库：“一个插件如何完成从选题到成片”。它不是只列示例提示词，而是给每个 Skill 留下真实终态：输入、脱敏命令、输出、哈希、Provider 调用次数、媒体探测和 QA。
+
+- [查看 Git 中的脱敏摘要与 WebP 预览](docs/cases/content-studio-self-demo/README.md)
+- 完整本地 HTML 报告：`outputs/content-studio/casebook/content-studio-self-demo-20260808/report/index.html`
+- 完整本地结果索引：`outputs/content-studio/casebook/content-studio-self-demo-20260808/manifest.json`
+
+2026-08-08 参考运行的 21 个案例均为终态 `pass`。TTS、音乐、Seed3D、Seedance 各只提交一次；全程不登录账号、不发布内容。完整媒体和 Provider 原始运行文件处于 Git 忽略目录，公开仓库只保留 5 MB 以内的轻量摘要。
+
 ## 常见组合工作流
 
 ### 选题到博客

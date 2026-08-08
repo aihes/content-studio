@@ -83,6 +83,16 @@ Choose `content-asset-*` when you need inputs, `content-idea-*` when you need a 
 
 The old-to-new name mapping is in [docs/migration-0.2.0.md](docs/migration-0.2.0.md).
 
+## 21-Skill Casebook
+
+The self-demo casebook runs every public Skill once against one shared topic: “How one plugin goes from topic discovery to a finished video.” The committed summary contains the terminal status of all 21 cases plus small WebP previews; full local inputs, commands, media, hashes, Provider attempt counts, QA, and the filterable HTML report remain under the Git-ignored workspace output directory.
+
+- [Casebook summary and previews](docs/cases/content-studio-self-demo/README.md)
+- Full local report after running the casebook: `outputs/content-studio/casebook/content-studio-self-demo-20260808/report/index.html`
+- Full local results: `outputs/content-studio/casebook/content-studio-self-demo-20260808/manifest.json`
+
+The 2026-08-08 reference run reached 21 terminal `pass` results. Paid providers were submitted at most once each; no account was logged in and nothing was published.
+
 ## Configuration and Outputs
 
 Provider configuration lives under `~/.config/content-studio/`. Precedence is command-line argument, process environment, explicitly selected env file, repository `.env`, provider config, shared user `.env`, then public default. No public default contains a personal identity, private source, or custom voice identifier.
@@ -100,6 +110,7 @@ See [docs/configuration.md](docs/configuration.md), [docs/security.md](docs/secu
 ```bash
 python3 scripts/audit_public_plugin.py
 python3 scripts/smoke_test.py
+python3 scripts/casebook.py validate docs/cases/content-studio-self-demo --summary-only
 python3 /path/to/plugin-creator/scripts/validate_plugin.py plugins/content-studio
 ```
 
