@@ -39,6 +39,8 @@ jobs:
         working-directory: plugins/content-studio/runtime
 
       - name: Install Chromium without system package mutation
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/plugins/content-studio/runtime/browsers
         run: npx playwright install chromium
         working-directory: plugins/content-studio/runtime
 
