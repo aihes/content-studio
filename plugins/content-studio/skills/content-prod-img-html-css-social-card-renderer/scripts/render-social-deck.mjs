@@ -25,7 +25,10 @@ if (!fs.existsSync(htmlPath)) {
 }
 fs.mkdirSync(outputDir, {recursive: true});
 
-const browser = await chromium.launch({args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]});
+const browser = await chromium.launch({
+  executablePath: process.env.CONTENT_STUDIO_CHROMIUM_PATH || undefined,
+  args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-sandbox"],
+});
 try {
   const page = await browser.newPage({viewport: {width: 2300, height: 1700}, deviceScaleFactor: 1});
   await page.goto(pathToFileURL(htmlPath).href, {waitUntil: "domcontentloaded"});

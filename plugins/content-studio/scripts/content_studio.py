@@ -24,13 +24,17 @@ if str(SCRIPT_ROOT) not in sys.path:
 
 from asset_pack import AssetPackError, load_manifest, verify
 
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 PLUGIN_ROOT = Path(__file__).resolve().parents[1]
 SKILLS_ROOT = PLUGIN_ROOT / "skills"
 RUNTIME_SOURCE = PLUGIN_ROOT / "runtime"
-RUNTIME_HOME = Path.home() / ".local" / "share" / "content-studio" / VERSION
+RUNTIME_HOME = Path(
+    os.environ.get("CONTENT_STUDIO_RUNTIME_HOME", Path.home() / ".local" / "share" / "content-studio" / VERSION)
+).expanduser()
 TOOLS_LOCK_PATH = RUNTIME_SOURCE / "tools.lock.json"
-CONFIG_HOME = Path.home() / ".config" / "content-studio"
+CONFIG_HOME = Path(
+    os.environ.get("CONTENT_STUDIO_CONFIG_HOME", Path.home() / ".config" / "content-studio")
+).expanduser()
 REPOSITORY_ENV_FILE = (
     PLUGIN_ROOT.parents[1] / ".env"
     if PLUGIN_ROOT.parent.name == "plugins"
@@ -216,6 +220,30 @@ SKILL_TOOLS = {
 
 SKILL_OPTIONAL_TOOLS = {
     "content-prod-video-create-gamified-tutorial": ("blender",),
+}
+
+SERVER_EXECUTION_MODES = {
+    "content-asset-img-imagegen-style-library": "native",
+    "content-asset-licensed-media-finder": "host-connector",
+    "content-asset-video-video-highlight-skill": "host-connector",
+    "content-asset-x-toolkit": "host-connector",
+    "content-asset-youtube-toolkit": "host-connector",
+    "content-idea-ai-news-radar": "native",
+    "content-idea-china-social-radar": "host-connector",
+    "content-idea-living-minds-council": "native",
+    "content-prod-blog-content-creator": "native",
+    "content-prod-img-html-css-social-card-renderer": "host-connector",
+    "content-prod-img-imagegen-ian-xiaohei-illustrations": "native",
+    "content-prod-model3d-seed3d-model-generation": "host-connector",
+    "content-prod-music-doubao-music-generation": "host-connector",
+    "content-prod-video-add-robot-presenter-overlay": "render-handoff",
+    "content-prod-video-compose-remotion-video": "render-handoff",
+    "content-prod-video-create-gamified-tutorial": "render-handoff",
+    "content-prod-video-create-retro-pixel-explainer": "render-handoff",
+    "content-prod-video-create-shape-morph-effect": "render-handoff",
+    "content-prod-video-create-whiteboard-explainer": "render-handoff",
+    "content-prod-video-generate-seedance-shot": "host-connector",
+    "content-prod-voice-doubao-tts-generation": "host-connector",
 }
 
 SKILL_ASSET_PACKS = {
@@ -442,7 +470,7 @@ def build_skill_env(
     return env
 
 
-def command_version(name: str) -> dict[str, Any]:
+def command_version(name: str, *, target: str = "macos") -> dict[str, Any]:
     isolated = locked_tool_path(name) if name == "yt-dlp" else None
     if isolated is not None and isolated.is_file():
         executable = str(isolated)
@@ -475,7 +503,11 @@ def command_version(name: str) -> dict[str, Any]:
                 "isolated": source == "isolated",
             }
         )
-        result["ready"] = bool(result["available"] and result["version_ok"] and result["isolated"])
+        result["ready"] = bool(
+            result["available"]
+            and result["version_ok"]
+            and (result["isolated"] or target == "multica-server")
+        )
     else:
         result["ready"] = result["available"]
     return result
@@ -488,6 +520,26 @@ def playwright_status() -> dict[str, Any]:
 
 
 def chromium_status() -> dict[str, Any]:
+    configured = os.environ.get("CONTENT_STUDIO_CHROMIUM_PATH", "").strip()
+    if configured:
+        configured_path = Path(configured).expanduser()
+        available = configured_path.is_file() and os.access(configured_path, os.X_OK)
+        return {
+            "available": available,
+            "path": str(configured_path),
+            "source": "CONTENT_STUDIO_CHROMIUM_PATH",
+            "locations": [str(configured_path)] if available else [],
+        }
+    system = next(
+        (
+            path
+            for name in ("chromium-browser", "chromium", "google-chrome-stable", "google-chrome")
+            if (path := shutil.which(name))
+        ),
+        None,
+    )
+    if system:
+        return {"available": True, "path": system, "source": "path", "locations": [system]}
     roots = [
         RUNTIME_HOME / "browsers",
         Path.home() / "Library" / "Caches" / "ms-playwright",
@@ -499,7 +551,7 @@ def chromium_status() -> dict[str, Any]:
             continue
         for candidate in root.glob("chromium*"):
             matches.append(str(candidate))
-    return {"available": bool(matches), "locations": matches[:6]}
+    return {"available": bool(matches), "path": None, "source": "playwright-cache", "locations": matches[:6]}
 
 
 def font_status() -> dict[str, Any]:
@@ -507,6 +559,8 @@ def font_status() -> dict[str, Any]:
         Path("/System/Library/Fonts/PingFang.ttc"),
         Path("/System/Library/Fonts/Supplemental/Arial Unicode.ttf"),
         Path("/Library/Fonts/NotoSansCJK-Regular.ttc"),
+        Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"),
+        Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.otf"),
     ]
     found = [str(path) for path in candidates if path.exists()]
     return {"available": bool(found), "paths": found}
@@ -558,12 +612,16 @@ def doctor(args: argparse.Namespace) -> int:
         return emit({"ok": False, "error": f"Unknown skill: {args.skill}"}, error=True)
 
     tools = {
-        name: command_version(name)
+        name: command_version(name, target=args.target)
         for name in ("python3", "node", "npm", "ffmpeg", "ffprobe", "yt-dlp", "rhubarb", "godot", "blender")
     }
     tools["playwright"] = playwright_status()
     tools["chromium"] = chromium_status()
-    required = set(SKILL_TOOLS.get(args.skill, ())) if args.skill else {"python3"}
+    execution_mode = SERVER_EXECUTION_MODES.get(args.skill) if args.target == "multica-server" and args.skill else None
+    if args.target == "multica-server" and execution_mode in {"native", "render-handoff"}:
+        required = {"python3"}
+    else:
+        required = set(SKILL_TOOLS.get(args.skill, ())) if args.skill else {"python3"}
     optional = set(SKILL_OPTIONAL_TOOLS.get(args.skill, ())) if args.skill else set()
     missing_required = sorted(name for name in required if not tools[name]["available"])
     incompatible_required = sorted(
@@ -578,9 +636,14 @@ def doctor(args: argparse.Namespace) -> int:
     selected_assets = {args.skill: assets[args.skill]} if args.skill in assets else (assets if args.skill is None else {})
     assets_ok = all(status["ok"] for status in selected_assets.values())
     payload = {
-        "ok": not missing_required and not incompatible_required and assets_ok and output["writable"] and platform.system() == "Darwin",
+        "ok": not missing_required
+        and not incompatible_required
+        and assets_ok
+        and output["writable"]
+        and (platform.system() == "Darwin" if args.target == "macos" else platform.system() == "Linux"),
         "plugin_version": VERSION,
-        "target": "macOS",
+        "target": args.target,
+        "execution_mode": execution_mode,
         "platform": platform.platform(),
         "skill": args.skill,
         "runtime": {"path": str(RUNTIME_HOME), "exists": RUNTIME_HOME.is_dir()},
@@ -629,14 +692,16 @@ def setup_tool_plan(profile: str) -> list[dict[str, Any]]:
 
 def setup_commands(profile: str) -> list[list[str]]:
     python = RUNTIME_HOME / "python" / "bin" / "python"
+    bootstrap_python = (shutil.which("python3.11") if profile == "server" else sys.executable) or sys.executable
     commands = [
-        [sys.executable, "-m", "venv", str(RUNTIME_HOME / "python")],
+        [bootstrap_python, "-m", "venv", str(RUNTIME_HOME / "python")],
         [str(python), "-m", "pip", "install", "--disable-pip-version-check", "--requirement", str(RUNTIME_SOURCE / "requirements-minimal.lock")],
     ]
-    if profile in {"media", "all"}:
+    if profile in {"media", "all", "server"}:
         commands.append([str(python), "-m", "pip", "install", "--disable-pip-version-check", "--requirement", str(RUNTIME_SOURCE / "requirements-media.lock")])
         commands.append(["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund", "--prefix", str(RUNTIME_HOME)])
-        commands.append([str(RUNTIME_HOME / "node_modules" / ".bin" / "playwright"), "install", "chromium"])
+        if profile != "server":
+            commands.append([str(RUNTIME_HOME / "node_modules" / ".bin" / "playwright"), "install", "chromium"])
     return commands
 
 
@@ -656,12 +721,14 @@ def setup(args: argparse.Namespace) -> int:
             }
         )
 
-    if platform.system() != "Darwin":
+    if args.profile != "server" and platform.system() != "Darwin":
         return emit({"ok": False, "error": f"Content Studio {VERSION} setup supports macOS only"}, error=True)
+    if args.profile == "server" and platform.system() != "Linux":
+        return emit({"ok": False, "error": f"Content Studio {VERSION} server setup supports Linux only"}, error=True)
     if shutil.which("python3") is None:
         return emit({"ok": False, "error": "python3 is required on PATH"}, error=True)
-    if args.profile in {"media", "all"} and shutil.which("npm") is None:
-        return emit({"ok": False, "error": "npm is required on PATH for media/all"}, error=True)
+    if args.profile in {"media", "all", "server"} and shutil.which("npm") is None:
+        return emit({"ok": False, "error": "npm is required on PATH for media/all/server"}, error=True)
 
     expected = {
         "version": VERSION,
@@ -675,8 +742,13 @@ def setup(args: argparse.Namespace) -> int:
             current = {}
         python_ready = (RUNTIME_HOME / "python" / "bin" / "python").is_file()
         media_ready = (RUNTIME_HOME / "node_modules" / ".bin" / "playwright").is_file()
-        yt_dlp_ready = command_version("yt-dlp").get("ready") is True
-        if current == expected and python_ready and (args.profile == "minimal" or (media_ready and yt_dlp_ready)):
+        yt_dlp_ready = command_version(
+            "yt-dlp", target="multica-server" if args.profile == "server" else "macos"
+        ).get("ready") is True
+        runtime_ready = args.profile == "minimal" or (
+            media_ready and (chromium_status()["available"] if args.profile == "server" else yt_dlp_ready)
+        )
+        if current == expected and python_ready and runtime_ready:
             return emit(
                 {
                     "ok": True,
@@ -692,6 +764,8 @@ def setup(args: argparse.Namespace) -> int:
     shutil.copy2(RUNTIME_SOURCE / "package-lock.json", RUNTIME_HOME / "package-lock.json")
     env = os.environ.copy()
     env["PLAYWRIGHT_BROWSERS_PATH"] = str(RUNTIME_HOME / "browsers")
+    if args.profile == "server":
+        env["PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD"] = "1"
     completed: list[list[str]] = []
     installed_tools: list[dict[str, Any]] = []
     try:
@@ -753,6 +827,9 @@ def run_script(args: argparse.Namespace) -> int:
         return emit({"ok": False, "error": redact(str(exc))}, error=True)
     env["CONTENT_STUDIO_OUTPUT_DIR"] = str(output_dir)
     env["CONTENT_STUDIO_CONFIG_HOME"] = str(CONFIG_HOME)
+    env["CONTENT_STUDIO_RUNTIME_HOME"] = str(RUNTIME_HOME)
+    if os.environ.get("CONTENT_STUDIO_CHROMIUM_PATH"):
+        env["CONTENT_STUDIO_CHROMIUM_PATH"] = os.environ["CONTENT_STUDIO_CHROMIUM_PATH"]
     env["PLAYWRIGHT_BROWSERS_PATH"] = str(RUNTIME_HOME / "browsers")
     existing_path = env.get("PATH", "")
     env["PATH"] = os.pathsep.join(part for part in (str(runtime_tools_home()), existing_path) if part)
@@ -824,10 +901,11 @@ def parse_args() -> argparse.Namespace:
     doctor_parser = subparsers.add_parser("doctor", help="Read-only dependency and configuration checks")
     doctor_parser.add_argument("--json", action="store_true")
     doctor_parser.add_argument("--skill")
+    doctor_parser.add_argument("--target", choices=("macos", "multica-server"), default="macos")
     doctor_parser.set_defaults(func=doctor)
 
     setup_parser = subparsers.add_parser("setup", help="Install the isolated, versioned runtime")
-    setup_parser.add_argument("--profile", choices=("minimal", "media", "all"), required=True)
+    setup_parser.add_argument("--profile", choices=("minimal", "media", "all", "server"), required=True)
     setup_parser.add_argument("--dry-run", action="store_true")
     setup_parser.set_defaults(func=setup)
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Studio Server"
+  short_description: "Route Content Studio tasks across Multica and host work"
+  default_prompt: "Use $content-studio-server to route this content task to native reasoning, the restricted host worker, or a local render handoff package."

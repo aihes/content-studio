@@ -48,7 +48,8 @@ if (!fs.existsSync(htmlPath)) {
 
 const url = "file://" + htmlPath;
 const browser = await chromium.launch({
-  args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+  executablePath: process.env.CONTENT_STUDIO_CHROMIUM_PATH || undefined,
+  args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-sandbox"],
 });
 const ctx = await browser.newContext({
   viewport: { width: 1400, height: 1700 },
