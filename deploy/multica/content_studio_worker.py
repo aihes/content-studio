@@ -90,7 +90,7 @@ class Worker:
         self.plugin_root = self.release_root / "plugins" / "content-studio"
         self.runner = self.plugin_root / "bin" / "content-studio"
         self.allowed_input_root = Path(
-            os.environ.get("CONTENT_STUDIO_ALLOWED_INPUT_ROOT", "/var/lib/knowledge-admin/content-studio-inputs")
+            os.environ.get("CONTENT_STUDIO_ALLOWED_INPUT_ROOT", "/var/lib/content-studio/inputs")
         ).resolve()
         self.daily_limit = float(os.environ.get("CONTENT_STUDIO_DAILY_LIMIT_CNY", "50"))
         self.token = os.environ.get("CONTENT_STUDIO_WORKER_TOKEN", "")
