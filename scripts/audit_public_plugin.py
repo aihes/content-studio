@@ -31,7 +31,6 @@ EXPECTED_SKILLS = {
     "content-prod-music-doubao-music-generation",
     "content-prod-video-create-robot-circle-presenter",
     "content-prod-video-gamified-tutorial-video",
-    "content-prod-video-high-quality-ai-short-video",
     "content-prod-video-remotion-lottie-video",
     "content-prod-video-retro-pixel-explainer-video",
     "content-prod-video-seedance-video-generation",

@@ -65,7 +65,7 @@
     {
       "category": "production",
       "skill": "content-prod-img-ian-xiaohei-illustrations",
-      "title": "21 个 Skill 串联的小黑正文插图",
+      "title": "20 个 Skill 串联的小黑正文插图",
       "status": "pass",
       "result": "cases/content-prod-img-ian-xiaohei-illustrations/result.json"
     },
@@ -103,13 +103,6 @@
       "title": "收集证据晶体的关卡式教学片段",
       "status": "pass",
       "result": "cases/content-prod-video-gamified-tutorial-video/result.json"
-    },
-    {
-      "category": "production",
-      "skill": "content-prod-video-high-quality-ai-short-video",
-      "title": "30 秒证据型 Content Studio 总片",
-      "status": "pass",
-      "result": "cases/content-prod-video-high-quality-ai-short-video/result.json"
     },
     {
       "category": "production",
@@ -154,6 +147,6 @@
       "result": "cases/content-prod-voice-doubao-tts-generation/result.json"
     }
   ],
-  "completed_at": "2026-08-08T04:00:09+00:00",
+  "completed_at": "2026-08-08T05:02:24+00:00",
   "source_reference": "The Git commit containing this summary and the local result hashes."
 }

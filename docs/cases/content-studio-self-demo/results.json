@@ -66,9 +66,9 @@
   {
     "category": "production",
     "skill": "content-prod-img-ian-xiaohei-illustrations",
-    "title": "21 个 Skill 串联的小黑正文插图",
+    "title": "20 个 Skill 串联的小黑正文插图",
     "status": "pass",
-    "note": "3:2 小黑手绘正文插图由内置生图完成，三段中文标签准确并已人工查看。",
+    "note": "3:2 小黑正文插图已生成并人工检查，表达 20 个 Skill 串成一条可检修生产线。",
     "output_count": "3"
   },
   {
@@ -110,14 +110,6 @@
     "status": "pass",
     "note": "12 秒 9:16 证据晶体关卡已交付工程、封面、H.264/AAC MP4 与代表帧。",
     "output_count": "15"
-  },
-  {
-    "category": "production",
-    "skill": "content-prod-video-high-quality-ai-short-video",
-    "title": "30 秒证据型 Content Studio 总片",
-    "status": "pass",
-    "note": "30 秒 1080×1920 总片含 H.264/AAC、字幕、封面、证据包；首轮审片问题已本地修正，Gemini 2.5 Pro 最终门禁与 strict delivery validator 通过。",
-    "output_count": "32"
   },
   {
     "category": "production",

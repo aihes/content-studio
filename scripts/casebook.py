@@ -10,7 +10,6 @@ import html
 import json
 import mimetypes
 import re
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -31,13 +30,12 @@ SKILLS: tuple[tuple[str, str, str], ...] = (
     ("ideas", "content-idea-living-minds-council", "公开与私有插件边界的多视角决策"),
     ("ideas", "content-idea-topic-discovery", "Content Studio 自说明选题发现与评分"),
     ("production", "content-prod-blog-content-creator", "从选题到成片的中文证据型文章"),
-    ("production", "content-prod-img-ian-xiaohei-illustrations", "21 个 Skill 串联的小黑正文插图"),
+    ("production", "content-prod-img-ian-xiaohei-illustrations", "20 个 Skill 串联的小黑正文插图"),
     ("production", "content-prod-img-social-card-maker", "三张竖卡与微信双封面"),
     ("production", "content-prod-model3d-seed3d-model-generation", "通用机器人图片转 PBR GLB"),
     ("production", "content-prod-music-doubao-music-generation", "30 秒克制科技感纯音乐 BGM"),
     ("production", "content-prod-video-create-robot-circle-presenter", "Rhubarb 嘴型驱动的机器人讲解员"),
     ("production", "content-prod-video-gamified-tutorial-video", "收集证据晶体的关卡式教学片段"),
-    ("production", "content-prod-video-high-quality-ai-short-video", "30 秒证据型 Content Studio 总片"),
     ("production", "content-prod-video-remotion-lottie-video", "研究到交付的代码驱动动效"),
     ("production", "content-prod-video-retro-pixel-explainer-video", "像素机器人穿越三个内容节点"),
     ("production", "content-prod-video-seedance-video-generation", "Seedance 生成的内容工作台镜头"),
@@ -189,7 +187,7 @@ def init(root: Path) -> None:
     )
     write_text(
         root / "shared" / "voiceover.txt",
-        """一个好用的内容插件，不是二十一个提示词堆在一起。
+        """一个好用的内容插件，不是二十个提示词堆在一起。
 它先找到可信素材，再把选题、写作、图片、声音和视频串成一条流水线。
 每一步都有明确输入、真实输出和可复核的质量检查。
 Content Studio 的目标很简单：从灵感到成片，过程可见，结果可验。""",
@@ -304,7 +302,7 @@ def validate(root: Path, summary_only: bool = False) -> dict[str, Any]:
     expected = [item[1] for item in SKILLS]
     actual = [item.get("skill") for item in manifest.get("cases", [])]
     if actual != expected:
-        errors.append("manifest does not list the canonical 21 skills exactly once and in order")
+        errors.append("manifest does not list the canonical 20 skills exactly once and in order")
     terminal = {"pass", "partial", "fail", "blocked"}
     if any(item.get("status") not in terminal for item in manifest.get("cases", [])):
         errors.append("manifest contains a non-terminal case")
@@ -362,7 +360,7 @@ def validate(root: Path, summary_only: bool = False) -> dict[str, Any]:
         else:
             results = json.loads(results_path.read_text(encoding="utf-8"))
             if [item.get("skill") for item in results] != expected:
-                errors.append("lightweight results do not list the canonical 21 skills exactly once")
+                errors.append("lightweight results do not list the canonical 20 skills exactly once")
         summary_size = sum(path.stat().st_size for path in iter_files(root))
         if summary_size >= 5 * 1024 * 1024:
             errors.append("lightweight summary is 5 MB or larger")
@@ -406,7 +404,7 @@ def build_report(root: Path, docs: Path | None) -> None:
         table.append(f"| {row['category']} | `{row['skill']}` | {row['status']} | {row['output_count']} | {row['title']} |")
     readme = "\n".join(
         [
-            "# Content Studio 21-Skill 自说明案例库",
+            "# Content Studio 20-Skill 自说明案例库",
             "",
             "主题：一个插件如何完成从选题到成片。完整媒体位于 Git 忽略的本地 casebook；本目录只保留脱敏结果与轻量预览。",
             "",
@@ -426,18 +424,17 @@ def build_report(root: Path, docs: Path | None) -> None:
             )
         )
     page = """<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width'><title>Content Studio Casebook</title><style>
-body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;margin:0;background:#f5f2ea;color:#171717}main{max-width:1180px;margin:auto;padding:64px 28px}h1{font-size:48px;letter-spacing:-2px;margin-bottom:8px}.lead{max-width:720px;color:#555}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}button{background:transparent;border:1px solid #171717;padding:8px 12px;cursor:pointer}button.active{background:#171717;color:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:24px}article{background:#fff;border:1px solid #d8d3c7;padding:22px;min-height:220px}article span{font:12px monospace;color:#1261a0}article h2{font:17px monospace;overflow-wrap:anywhere}article strong{display:inline-block;padding:4px 8px;border:1px solid #171717}small{display:block;margin-top:16px;color:#666;line-height:1.5}nav{display:flex;gap:16px;margin-top:20px}a{color:#1261a0}</style></head><body><main><h1>21 Skills. One visible pipeline.</h1><p class='lead'>Content Studio：一个插件如何完成从选题到成片。每张卡片对应一个真实终态案例，可直接打开本地代表输出。</p><div class='filters'><button class='active' data-key='all'>全部</button><button data-key='assets'>Assets</button><button data-key='ideas'>Ideas</button><button data-key='production'>Production</button><button data-key='pass'>Pass</button><button data-key='partial'>Partial</button><button data-key='fail'>Fail</button><button data-key='blocked'>Blocked</button></div><section class='grid'>__CARDS__</section></main><script>document.querySelectorAll('button').forEach(button=>button.onclick=()=>{document.querySelectorAll('button').forEach(item=>item.classList.remove('active'));button.classList.add('active');const key=button.dataset.key;document.querySelectorAll('article').forEach(card=>card.hidden=key!=='all'&&card.dataset.category!==key&&card.dataset.status!==key)})</script></body></html>""".replace("__CARDS__", "".join(cards))
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;margin:0;background:#f5f2ea;color:#171717}main{max-width:1180px;margin:auto;padding:64px 28px}h1{font-size:48px;letter-spacing:-2px;margin-bottom:8px}.lead{max-width:720px;color:#555}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}button{background:transparent;border:1px solid #171717;padding:8px 12px;cursor:pointer}button.active{background:#171717;color:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:24px}article{background:#fff;border:1px solid #d8d3c7;padding:22px;min-height:220px}article span{font:12px monospace;color:#1261a0}article h2{font:17px monospace;overflow-wrap:anywhere}article strong{display:inline-block;padding:4px 8px;border:1px solid #171717}small{display:block;margin-top:16px;color:#666;line-height:1.5}nav{display:flex;gap:16px;margin-top:20px}a{color:#1261a0}</style></head><body><main><h1>20 Skills. One visible pipeline.</h1><p class='lead'>Content Studio：一个插件如何完成从选题到成片。每张卡片对应一个真实终态案例，可直接打开本地代表输出。</p><div class='filters'><button class='active' data-key='all'>全部</button><button data-key='assets'>Assets</button><button data-key='ideas'>Ideas</button><button data-key='production'>Production</button><button data-key='pass'>Pass</button><button data-key='partial'>Partial</button><button data-key='fail'>Fail</button><button data-key='blocked'>Blocked</button></div><section class='grid'>__CARDS__</section></main><script>document.querySelectorAll('button').forEach(button=>button.onclick=()=>{document.querySelectorAll('button').forEach(item=>item.classList.remove('active'));button.classList.add('active');const key=button.dataset.key;document.querySelectorAll('article').forEach(card=>card.hidden=key!=='all'&&card.dataset.category!==key&&card.dataset.status!==key)})</script></body></html>""".replace("__CARDS__", "".join(cards))
     write_text(root / "report" / "index.html", page)
     if docs:
         docs.mkdir(parents=True, exist_ok=True)
         preview_sources = {
             "contact-sheet": root / "report/contact-sheet.webp",
             "image-styles": root / "cases/content-asset-img-image-styles/output/cover-educational.png",
-            "ian-illustration": root / "cases/content-prod-img-ian-xiaohei-illustrations/output/21-skill-pipeline-illustration.png",
+            "ian-illustration": root / "cases/content-prod-img-ian-xiaohei-illustrations/output/20-skill-pipeline-illustration.png",
             "social-card": root / "cases/content-prod-img-social-card-maker/output/rendered/01-card-1.png",
             "seed3d": root / "cases/content-prod-model3d-seed3d-model-generation/output/preview/content-studio-robot-contact-sheet.png",
             "seedance": root / "cases/content-prod-video-seedance-video-generation/qa/seedance-mid.png",
-            "final-video": root / "cases/content-prod-video-high-quality-ai-short-video/qa/final-mid.png",
         }
         preview_lines = ["## 轻量预览"]
         from PIL import Image

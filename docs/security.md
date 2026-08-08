@@ -8,7 +8,7 @@ Run the repository audit before every commit:
 python3 scripts/audit_public_plugin.py
 ```
 
-The audit checks the exact 21-Skill allowlist, metadata, sensitive assignments, personal and internal paths, forbidden build/output directories, relative links, asset provenance, and compressed package size.
+The audit checks the exact 20-Skill allowlist, metadata, sensitive assignments, personal and internal paths, forbidden build/output directories, relative links, asset provenance, and compressed package size.
 
 Provider scripts support dry-run validation. CI and default smoke tests never call a paid API, log into an account, or publish content. Complete provider responses are not printed; runner stderr is redacted and truncated.
 

@@ -13,7 +13,7 @@ Use `$content-prod-img-social-card-maker` for content planning, layout, HTML ren
 
 ## Mandarin Video
 
-1. Choose `$content-prod-video-high-quality-ai-short-video`, `$content-prod-video-remotion-lottie-video`, `$content-prod-video-whiteboard-explainer-video`, or another selected production Skill.
+1. Choose `$content-prod-video-remotion-lottie-video`, `$content-prod-video-whiteboard-explainer-video`, or another specialized production Skill.
 2. Generate narration with `$content-prod-voice-doubao-tts-generation` using an official or otherwise authorized voice.
 3. Add instrumental audio with `$content-prod-music-doubao-music-generation` only when it serves the story.
 4. Compose locally, inspect representative frames, and validate the final H.264/AAC package.

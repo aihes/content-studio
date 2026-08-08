@@ -1,4 +1,4 @@
-# Content Studio 21-Skill 自说明案例库
+# Content Studio 20-Skill 自说明案例库
 
 主题：一个插件如何完成从选题到成片。完整媒体位于 Git 忽略的本地 casebook；本目录只保留脱敏结果与轻量预览。
 
@@ -12,13 +12,12 @@
 | ideas | `content-idea-living-minds-council` | pass | 2 | 公开与私有插件边界的多视角决策 |
 | ideas | `content-idea-topic-discovery` | pass | 2 | Content Studio 自说明选题发现与评分 |
 | production | `content-prod-blog-content-creator` | pass | 2 | 从选题到成片的中文证据型文章 |
-| production | `content-prod-img-ian-xiaohei-illustrations` | pass | 3 | 21 个 Skill 串联的小黑正文插图 |
+| production | `content-prod-img-ian-xiaohei-illustrations` | pass | 3 | 20 个 Skill 串联的小黑正文插图 |
 | production | `content-prod-img-social-card-maker` | pass | 7 | 三张竖卡与微信双封面 |
 | production | `content-prod-model3d-seed3d-model-generation` | pass | 15 | 通用机器人图片转 PBR GLB |
 | production | `content-prod-music-doubao-music-generation` | pass | 4 | 30 秒克制科技感纯音乐 BGM |
 | production | `content-prod-video-create-robot-circle-presenter` | pass | 7 | Rhubarb 嘴型驱动的机器人讲解员 |
 | production | `content-prod-video-gamified-tutorial-video` | pass | 15 | 收集证据晶体的关卡式教学片段 |
-| production | `content-prod-video-high-quality-ai-short-video` | pass | 32 | 30 秒证据型 Content Studio 总片 |
 | production | `content-prod-video-remotion-lottie-video` | pass | 16 | 研究到交付的代码驱动动效 |
 | production | `content-prod-video-retro-pixel-explainer-video` | pass | 8 | 像素机器人穿越三个内容节点 |
 | production | `content-prod-video-seedance-video-generation` | pass | 4 | Seedance 生成的内容工作台镜头 |
@@ -41,5 +40,3 @@
 ![seed3d](previews/seed3d.webp)
 
 ![seedance](previews/seedance.webp)
-
-![final-video](previews/final-video.webp)

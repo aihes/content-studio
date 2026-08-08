@@ -183,7 +183,6 @@ SKILL_TOOLS = {
     "content-prod-music-doubao-music-generation": ("ffmpeg", "ffprobe"),
     "content-prod-video-create-robot-circle-presenter": ("ffmpeg", "ffprobe", "rhubarb"),
     "content-prod-video-gamified-tutorial-video": ("ffmpeg", "ffprobe"),
-    "content-prod-video-high-quality-ai-short-video": ("ffmpeg", "ffprobe"),
     "content-prod-video-remotion-lottie-video": ("node", "ffmpeg", "ffprobe"),
     "content-prod-video-retro-pixel-explainer-video": ("ffmpeg", "ffprobe"),
     "content-prod-video-seedance-video-generation": ("ffmpeg", "ffprobe"),

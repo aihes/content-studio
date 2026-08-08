@@ -242,7 +242,7 @@ def make_pipeline_frames(duration: int, size: tuple[int, int], mode: str) -> lis
             if mode == "final":
                 second = t * 30
                 subtitle = (
-                    "一个好用的内容插件，不是二十一个提示词堆在一起。" if second < 5.8 else
+                    "一个好用的内容插件，不是二十个提示词堆在一起。" if second < 5.8 else
                     "它先找到可信素材，再把选题、写作、图片、声音和视频串成一条流水线。" if second < 14.3 else
                     "每一步都有明确输入、真实输出和可复核的质量检查。" if second < 20.4 else
                     "Content Studio：从灵感到成片，过程可见，结果可验。" if second < 25.7 else ""
@@ -260,7 +260,7 @@ def make_pipeline_frames(duration: int, size: tuple[int, int], mode: str) -> lis
                         text_y += 47
             if mode == "final" and t >= 0.78:
                 draw.rounded_rectangle((55, int(height * 0.88), width - 55, int(height * 0.945)), radius=22, fill="#F6B84C")
-                draw.text((82, int(height * 0.895)), "21 个 Skill · 输入、输出、QA 都可复核", font=font(32), fill="#111820")
+                draw.text((82, int(height * 0.895)), "20 个 Skill · 输入、输出、QA 都可复核", font=font(32), fill="#111820")
         frames.append(image)
     return frames
 
@@ -310,7 +310,7 @@ def create_text_cases(root: Path) -> None:
 
 ## 综合方案
 
-1. 公开版保持 21 个 Skill 和一个 runner。
+1. 公开版保持 20 个 Skill 和一个 runner。
 2. 发布/内网能力只引用公开实现，不复制。
 3. 以包体积、配置泄漏、Skill 重复发现和跨 Skill 相对路径作为拆分信号。
 4. 每个版本用案例库验证真实输入输出，而不只跑结构校验。
@@ -323,11 +323,11 @@ def create_text_cases(root: Path) -> None:
         ("一个插件如何完成从选题到成片", 10, "可用本仓库、公开帖子、官方视频和真实产物验证"),
         ("为什么 Skill 不能只是提示词", 9, "运行合同和 QA 提供清晰差异化"),
         ("内容工具的 API Key 应该放在哪里", 8, "配置与安全问题具体，但视觉潜力略弱"),
-        ("用 21 个案例审计一个内容插件", 9, "真实运行结果具有强证据和复用价值"),
+        ("用 20 个案例审计一个内容插件", 9, "真实运行结果具有强证据和复用价值"),
         ("公开插件与私人发布能力如何分层", 8, "安全边界重要，受众相对偏工程"),
     ]
     write_json(case(root, skill) / "output" / "ranked-topics.json", [{"rank": i + 1, "topic": t, "score": s, "rationale": r} for i, (t, s, r) in enumerate(topics)])
-    write(case(root, skill) / "output" / "ranked-topics.md", "# 选题排名\n\n" + "\n".join(f"{i+1}. **{t}** — {s}/10：{r}" for i, (t, s, r) in enumerate(topics)) + "\n\n推荐：一个插件如何完成从选题到成片。下一步是运行 21 个案例并保留失败证据。")
+    write(case(root, skill) / "output" / "ranked-topics.md", "# 选题排名\n\n" + "\n".join(f"{i+1}. **{t}** — {s}/10：{r}" for i, (t, s, r) in enumerate(topics)) + "\n\n推荐：一个插件如何完成从选题到成片。下一步是运行 20 个案例并保留失败证据。")
     provider_record(root, skill)
 
     skill = "content-prod-blog-content-creator"
@@ -335,9 +335,9 @@ def create_text_cases(root: Path) -> None:
 
 很多所谓的内容工具，真正交付的只是一个提示词。输入一句话，模型吐出一段文字，成功与否全靠感觉。Content Studio 想解决的是另一类问题：当内容生产同时涉及公开素材、选题判断、写作、配图、声音、视频和质量检查时，怎样让每一步都看得见、跑得动、出了问题也知道停在哪里。
 
-## 不是 21 个孤立按钮
+## 不是 20 个孤立按钮
 
-Content Studio 0.2.0 包含 21 个公开 Skill，但它们共享同一套运行合同。Assets 负责找到并审查输入；Ideas 负责决定什么值得做；Production 负责把判断变成文章、图片、音频、3D 和视频。Skill 名称保留了 `content-asset-*`、`content-idea-*` 和 `content-prod-*` 前缀，因此一个新任务不用猜能力属于哪一层。
+Content Studio 0.2.0 包含 20 个公开 Skill，但它们共享同一套运行合同。Assets 负责找到并审查输入；Ideas 负责决定什么值得做；Production 负责把判断变成文章、图片、音频、3D 和视频。Skill 名称保留了 `content-asset-*`、`content-idea-*` 和 `content-prod-*` 前缀，因此一个新任务不用猜能力属于哪一层。
 
 这棵树的价值不在数量，而在边界。例如 X Toolkit 只读取公开内容，不发布、不点赞，也不会隐式读取浏览器 Cookie；YouTube Toolkit 先检查 metadata、formats 和字幕，再决定是否下载用户有权使用的素材。账号发布和内网运维仍留在私有扩展，避免公开插件获得不必要的权限。
 
@@ -351,7 +351,7 @@ Topic Discovery 把候选选题按受众价值、证据、差异化和生产可�
 
 Blog Skill 交付 Markdown 和来源；Image Styles 只负责风格选择与 prompt，不冒充生图引擎；Ian 插图和 Social Card 则分别处理正文隐喻和平台版式。TTS、音乐、Seed3D、Seedance 都属于可能付费的 Provider，因此每次提交前要锁定参数、输出目录和预算，失败后不能自动重试消费额度。
 
-视频部分也不是一个万能模板。Remotion/Lottie 负责确定性时间线；白板视频负责把机制画出来；像素和游戏化视频让状态变化承担教学意义；Shape Morph 处理闭合轮廓的对应关系；Robot Presenter 只改变嘴型层，不让角色整体抖动。High-Quality Short Video 最后才负责把这些证据和镜头组装成完整叙事。
+视频部分也不是一个万能模板。Remotion/Lottie 负责确定性时间线和最终合成；白板视频负责把机制画出来；像素和游戏化视频让状态变化承担教学意义；Shape Morph 处理闭合轮廓的对应关系；Robot Presenter 只改变嘴型层，不让角色整体抖动。需要完整成片时，由具体生产 Skill 按叙事任务组合这些能力，不再保留职责宽泛的总编排 Skill。
 
 ## “文件存在”不等于成功
 
@@ -380,7 +380,7 @@ Content Studio 的目标因此很简单：从灵感到成片，过程可见，�
     write(case(root, skill) / "output" / "shot-list.md", """# 配图策略
 
 - 位置：文章“生产过程必须留下合同”之后。
-- 核心意思：21 个 Skill 不是散落工具，而是一条可检修的生产线。
+- 核心意思：20 个 Skill 不是散落工具，而是一条可检修的生产线。
 - 隐喻：小黑推着一辆装有“证据”的手推车，穿过研究、创作、验证三座奇怪机器；每座机器只处理一种东西。
 - 中文批注：`先找证据`、`再做内容`、`最后验收`。
 - 画面：16:9、纯白背景、黑色手绘线稿，少量红橙蓝，大量留白；禁止 PPT 卡片和左上角类型标题。
@@ -419,17 +419,12 @@ def create_project_scaffolds(root: Path) -> None:
     ])
     command_record(root, skill, "initialize gamified project", ["python3", "init_project.py", "Content Studio 证据关卡", "--aspect", "9:16", "--duration", "12"], process.returncode)
     if target.exists():
-        write_json(target / "approval.json", {"selected_concept_id": "evidence-crystal-quest", "aspect_ratio": "9:16", "duration": 12, "language": "zh", "approval_timestamp": "2026-08-08T00:00:00Z", "approval_basis": "用户批准 21-Skill 自说明案例库实施计划"})
+        write_json(target / "approval.json", {"selected_concept_id": "evidence-crystal-quest", "aspect_ratio": "9:16", "duration": 12, "language": "zh", "approval_timestamp": "2026-08-08T00:00:00Z", "approval_basis": "用户批准自说明案例库实施计划；当前公开插件保留 20 个 Skill"})
         write_json(target / "preproduction" / "concept-options.json", {"options": [
             {"id": "evidence-crystal-quest", "title": "证据晶体关卡", "engine": "Remotion", "recommended": True},
             {"id": "pipeline-runner", "title": "流水线跑酷", "engine": "Godot", "recommended": False},
             {"id": "qa-arena", "title": "QA 竞技场", "engine": "Blender+Remotion", "recommended": False},
         ]})
-
-    skill = "content-prod-video-high-quality-ai-short-video"
-    target = case(root, skill) / "output" / "production"
-    process = run(["python3", str(SKILLS / skill / "scripts" / "init_ai_short_video.py"), str(target), "--topic", "Content Studio：一个插件如何完成从选题到成片", "--audience", "中文内容创作者", "--platform", "bilibili", "--duration", "30"])
-    command_record(root, skill, "initialize high-quality short", ["python3", "init_ai_short_video.py", "production", "--duration", "30"], process.returncode)
 
     skill = "content-prod-video-remotion-lottie-video"
     target = case(root, skill) / "output" / "source"
@@ -453,7 +448,6 @@ def create_local_videos(root: Path) -> None:
     create_video_case(root, "content-prod-video-retro-pixel-explainer-video", "retro", 10, (720, 1280))
     create_video_case(root, "content-prod-video-shape-morph-animation", "shape", 4, (1080, 1080))
     create_video_case(root, "content-prod-video-whiteboard-explainer-video", "whiteboard", 15, (720, 1280))
-    create_video_case(root, "content-prod-video-high-quality-ai-short-video", "final", 30, (1080, 1920))
     skill = "content-prod-video-shape-morph-animation"
     source = SKILLS / skill / "scripts" / "morph.ts"
     shutil.copy2(source, case(root, skill) / "output" / "morph.ts")
@@ -465,10 +459,10 @@ def make_social_cards(root: Path) -> None:
     target = case(root, skill)
     html_path = target / "output" / "index.html"
     cards = [
-        ("xhs", "01", "21 个 Skill\n不是 21 个提示词", "一条从研究到交付、每一步都能复核的内容流水线。"),
+        ("xhs", "01", "20 个 Skill\n不是 20 个提示词", "一条从研究到交付、每一步都能复核的内容流水线。"),
         ("xhs", "02", "先找到证据\n再开始创作", "Assets 找来源，Ideas 做判断，Production 才生成成品。"),
         ("xhs", "03", "成功有证据\n失败有边界", "输入、输出、命令、哈希和 QA 都留在案例目录。"),
-        ("wide", "WECHAT", "Content Studio：从选题到成片", "21 个 Skill 的真实输入、输出与运行结果"),
+        ("wide", "WECHAT", "Content Studio：从选题到成片", "20 个 Skill 的真实输入、输出与运行结果"),
         ("square", "CS", "从选题\n到成片", "Content Studio"),
     ]
     sections = []
@@ -485,13 +479,11 @@ def make_social_cards(root: Path) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
-    parser.add_argument("--only", choices=("all", "social", "videos", "final"), default="all")
+    parser.add_argument("--only", choices=("all", "social", "videos"), default="all")
     args = parser.parse_args()
     root = args.root.expanduser().resolve()
     if args.only == "social":
         make_social_cards(root)
-    elif args.only == "final":
-        create_video_case(root, "content-prod-video-high-quality-ai-short-video", "final", 30, (1080, 1920))
     elif args.only == "videos":
         create_local_videos(root)
     else:

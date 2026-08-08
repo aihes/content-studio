@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README_CN.md)
 
-Content Studio 是一个面向 Codex 的公共内容生产插件，包含 21 个可组合的 Skill，覆盖选题研究、素材搜集、博客写作、社交卡片、中文配音、音乐、3D 与视频制作。
+Content Studio 是一个面向 Codex 的公共内容生产插件，包含 20 个可组合的 Skill，覆盖选题研究、素材搜集、博客写作、社交卡片、中文配音、音乐、3D 与视频制作。
 
 它强调三件事：
 
@@ -93,7 +93,7 @@ codex plugin add content-studio@content-studio-local
 请使用 $content-studio:content-prod-video-remotion-lottie-video 初始化一个可重复渲染的视频项目。
 ```
 
-## 21 个公共 Skill
+## 20 个公共 Skill
 
 ### 素材与输入
 
@@ -123,7 +123,6 @@ codex plugin add content-studio@content-studio-local
 | `content-prod-music-doubao-music-generation` | 通过用户配置的豆包音乐服务生成歌曲或视频 BGM。 |
 | `content-prod-video-create-robot-circle-presenter` | 创建通用的圆形机器人讲解角色并生成口型时间线。 |
 | `content-prod-video-gamified-tutorial-video` | 把知识映射成关卡、角色、敌人和反馈机制，制作游戏化教程。 |
-| `content-prod-video-high-quality-ai-short-video` | 编排有证据、有质量门禁的 AI/Agent 短视频生产流程。 |
 | `content-prod-video-remotion-lottie-video` | 用 Remotion、Lottie 和确定性时间线制作代码驱动视频。 |
 | `content-prod-video-retro-pixel-explainer-video` | 制作复古像素风知识解释视频。 |
 | `content-prod-video-seedance-video-generation` | 通过用户配置的 Seedance 服务生成短视频镜头。 |
@@ -131,15 +130,15 @@ codex plugin add content-studio@content-studio-local
 | `content-prod-video-whiteboard-explainer-video` | 制作白板式知识、产品和流程解释视频。 |
 | `content-prod-voice-doubao-tts-generation` | 使用官方或用户有权使用的豆包音色生成中文旁白并做母带处理。 |
 
-## 21-Skill 自说明案例库
+## 20-Skill 自说明案例库
 
-仓库内置一套围绕同一主题的 21-Skill 案例库：“一个插件如何完成从选题到成片”。它不是只列示例提示词，而是给每个 Skill 留下真实终态：输入、脱敏命令、输出、哈希、Provider 调用次数、媒体探测和 QA。
+仓库内置一套围绕同一主题的 20-Skill 案例库：“一个插件如何完成从选题到成片”。它不是只列示例提示词，而是给每个 Skill 留下真实终态：输入、脱敏命令、输出、哈希、Provider 调用次数、媒体探测和 QA。
 
 - [查看 Git 中的脱敏摘要与 WebP 预览](docs/cases/content-studio-self-demo/README.md)
 - 完整本地 HTML 报告：`outputs/content-studio/casebook/content-studio-self-demo-20260808/report/index.html`
 - 完整本地结果索引：`outputs/content-studio/casebook/content-studio-self-demo-20260808/manifest.json`
 
-2026-08-08 参考运行的 21 个案例均为终态 `pass`。TTS、音乐、Seed3D、Seedance 各只提交一次；全程不登录账号、不发布内容。完整媒体和 Provider 原始运行文件处于 Git 忽略目录，公开仓库只保留 5 MB 以内的轻量摘要。
+移除职责重复的宽泛视频编排 Skill 后，2026-08-08 参考运行保留 20 个终态 `pass` 案例。TTS、音乐、Seed3D、Seedance 各只提交一次；全程不登录账号、不发布内容。完整媒体和 Provider 原始运行文件处于 Git 忽略目录，公开仓库只保留 5 MB 以内的轻量摘要。
 
 ## 常见组合工作流
 
@@ -335,7 +334,7 @@ python3 scripts/smoke_test.py
 python3 /path/to/plugin-creator/scripts/validate_plugin.py plugins/content-studio
 ```
 
-CI 会检查插件 manifest、21 个 Skill、Python/JS/Shell/JSON 语法、敏感数据、相对路径、资产来源、许可证和压缩包体积。默认测试不会登录账号、发布内容或调用付费 API。
+CI 会检查插件 manifest、20 个 Skill、Python/JS/Shell/JSON 语法、敏感数据、相对路径、资产来源、许可证和压缩包体积。默认测试不会登录账号、发布内容或调用付费 API。
 
 更多说明：
 

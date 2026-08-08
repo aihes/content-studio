@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README_CN.md)
 
-Content Studio is a public Codex plugin containing 21 source-backed content research and production Skills. The repository is the canonical source; installed Skill folders are build or installation outputs, not editing locations.
+Content Studio is a public Codex plugin containing 20 source-backed content research and production Skills. The repository is the canonical source; installed Skill folders are build or installation outputs, not editing locations.
 
 Version `0.2.0` targets macOS and intentionally excludes account publishing, internal operations, personal voice clones, personal characters, credentials, private data sources, logs, and generated media.
 
@@ -44,10 +44,10 @@ plugins/content-studio/bin/content-studio run \
 
 ## Skill Tree
 
-The plugin keeps all Skill directories flat under `plugins/content-studio/skills/`, as required by Codex. The tree below is the capability map: each leaf is one discoverable Skill, for a total of 21.
+The plugin keeps all Skill directories flat under `plugins/content-studio/skills/`, as required by Codex. The tree below is the capability map: each leaf is one discoverable Skill, for a total of 20.
 
 ```text
-content-studio (21 Skills)
+content-studio (20 Skills)
 ├── assets (5) — find, evaluate, and prepare source material
 │   ├── content-asset-img-image-styles — visual-style and image-prompt reference library
 │   ├── content-asset-search-media-assets — licensed image, video, audio, and GIF discovery
@@ -57,7 +57,7 @@ content-studio (21 Skills)
 ├── ideas (2) — decide what to create and how to frame it
 │   ├── content-idea-living-minds-council — source-grounded council of living thinkers for decisions
 │   └── content-idea-topic-discovery — multi-source topic discovery, evidence gathering, and ranking
-└── production (14) — turn research and ideas into publishable deliverables
+└── production (13) — turn research and ideas into publishable deliverables
     ├── writing (1)
     │   └── content-prod-blog-content-creator — evidence-backed blogs, tutorials, and analysis
     ├── images (2)
@@ -68,10 +68,9 @@ content-studio (21 Skills)
     ├── audio (2)
     │   ├── content-prod-music-doubao-music-generation — songs, background music, and audio mixing
     │   └── content-prod-voice-doubao-tts-generation — Mandarin narration, mastering, and video mix-in
-    └── video (8)
+    └── video (7)
         ├── content-prod-video-create-robot-circle-presenter — circular robot presenter with lip-sync cues
         ├── content-prod-video-gamified-tutorial-video — game-like teaching with levels and progression
-        ├── content-prod-video-high-quality-ai-short-video — end-to-end, source-grounded short-video workflow
         ├── content-prod-video-remotion-lottie-video — deterministic React, Remotion, and Lottie composition
         ├── content-prod-video-retro-pixel-explainer-video — retro-pixel explainer videos
         ├── content-prod-video-seedance-video-generation — text/image-to-video generation and finishing
@@ -79,19 +78,19 @@ content-studio (21 Skills)
         └── content-prod-video-whiteboard-explainer-video — narrated whiteboard explainers with synchronized reveals
 ```
 
-Choose `content-asset-*` when you need inputs, `content-idea-*` when you need a topic or decision frame, and `content-prod-*` when you need a finished artifact. For video, `content-prod-video-high-quality-ai-short-video` is the end-to-end orchestrator, `content-prod-video-remotion-lottie-video` is the general compositor, and the other video Skills provide specialized formats or generation paths.
+Choose `content-asset-*` when you need inputs, `content-idea-*` when you need a topic or decision frame, and `content-prod-*` when you need a finished artifact. For video, `content-prod-video-remotion-lottie-video` is the general compositor, while the other video Skills provide specialized formats or generation paths.
 
 The old-to-new name mapping is in [docs/migration-0.2.0.md](docs/migration-0.2.0.md).
 
-## 21-Skill Casebook
+## 20-Skill Casebook
 
-The self-demo casebook runs every public Skill once against one shared topic: “How one plugin goes from topic discovery to a finished video.” The committed summary contains the terminal status of all 21 cases plus small WebP previews; full local inputs, commands, media, hashes, Provider attempt counts, QA, and the filterable HTML report remain under the Git-ignored workspace output directory.
+The self-demo casebook runs every public Skill once against one shared topic: “How one plugin goes from topic discovery to a finished video.” The committed summary contains the terminal status of all 20 cases plus small WebP previews; full local inputs, commands, media, hashes, Provider attempt counts, QA, and the filterable HTML report remain under the Git-ignored workspace output directory.
 
 - [Casebook summary and previews](docs/cases/content-studio-self-demo/README.md)
 - Full local report after running the casebook: `outputs/content-studio/casebook/content-studio-self-demo-20260808/report/index.html`
 - Full local results: `outputs/content-studio/casebook/content-studio-self-demo-20260808/manifest.json`
 
-The 2026-08-08 reference run reached 21 terminal `pass` results. Paid providers were submitted at most once each; no account was logged in and nothing was published.
+The 2026-08-08 reference run now retains 20 terminal `pass` results after removing the redundant broad video orchestrator. Paid providers were submitted at most once each; no account was logged in and nothing was published.
 
 ## Configuration and Outputs
 

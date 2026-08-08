@@ -322,12 +322,7 @@ def artifact_checks(temp: Path) -> int:
     if not (remotion_output / "package-lock.json").is_file():
         raise RuntimeError("Remotion initializer did not copy the lockfile")
 
-    short_video = SKILLS / "content-prod-video-high-quality-ai-short-video"
-    short_output = temp / "short-video"
-    run([sys.executable, str(short_video / "scripts" / "init_ai_short_video.py"), str(short_output)])
-    if not (short_output / "production.json").is_file():
-        raise RuntimeError("short-video initializer did not create production.json")
-    return 4
+    return 3
 
 
 def main() -> int:

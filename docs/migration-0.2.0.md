@@ -13,10 +13,10 @@ The repository is now the only editing source. Existing `~/.agents/skills/conten
 | `doubao-tts-generation` | `content-prod-voice-doubao-tts-generation` |
 | `seedance-video-generation` | `content-prod-video-seedance-video-generation` |
 | `xhs-note-creator` renderer capability | `content-prod-img-social-card-maker` |
-| `tiktok-video-generator` | `content-prod-video-high-quality-ai-short-video` and `content-prod-video-remotion-lottie-video` |
+| `tiktok-video-generator` | `content-prod-video-remotion-lottie-video` |
 | plugin `imagegen` copy | Codex built-in image generation |
 
-No legacy aliases are shipped.
+The former broad `content-prod-video-high-quality-ai-short-video` orchestrator was removed after casebook review because it duplicated preproduction, composition, and QA responsibilities already owned by the concrete video Skills. No legacy aliases are shipped.
 
 ## Removed Without a Stable Successor
 

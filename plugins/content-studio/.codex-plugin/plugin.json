@@ -20,7 +20,7 @@
   "interface": {
     "displayName": "Content Studio",
     "shortDescription": "Research, design, and produce content with verifiable workflows.",
-    "longDescription": "Content Studio provides 21 public Codex skills for topic discovery, licensed asset sourcing, illustrations, social cards, Mandarin voice and music, deterministic video production, and delivery verification. Publishing, private operations, personal voices, credentials, and brand presets are intentionally excluded.",
+    "longDescription": "Content Studio provides 20 public Codex skills for topic discovery, licensed asset sourcing, illustrations, social cards, Mandarin voice and music, deterministic video production, and delivery verification. Publishing, private operations, personal voices, credentials, and brand presets are intentionally excluded.",
     "developerName": "Content Studio Contributors",
     "category": "Productivity",
     "capabilities": [
