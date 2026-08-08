@@ -200,7 +200,7 @@ codex plugin add content-studio@content-studio-local
 
 这些 Key 只用于公开内容的只读研究，不代表发布授权。公共插件不会因为检测到 Key 就自动调用付费接口，也不会发布、点赞、关注、读取私密内容或绕过验证码。当前 X 媒体下载脚本仍使用 `yt-dlp`；TwitterAPI.io、TikHub 和 ScrapeCreators 同时作为宿主连接器及后续公共只读适配器的稳定配置名。
 
-完整变量清单见 [环境变量示例](.env.example)，Provider 的当前接入状态和边界见 [配置说明](docs/configuration.md)。
+完整变量清单见 [环境变量示例](.env.example)。每个变量前都标明了用途、对应 Skill，以及“已使用／兼容预留／暂未接入”状态；Provider 的整体边界见 [配置说明](docs/configuration.md)。
 
 可参考仓库中的 [环境变量示例](.env.example)，但不要把真实值复制进仓库。建议将配置文件权限设为 `600`：
 

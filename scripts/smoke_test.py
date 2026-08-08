@@ -47,6 +47,7 @@ EXPECTED_EXAMPLE_KEYS = {
 }
 
 SENSITIVE_KEY_MARKERS = ("API_KEY", "TOKEN", "SECRET", "PASSWORD", "ACCESS_KEY", "CLIENT_ID", "APPID", "APP_ID")
+CONFIG_ANNOTATION_MARKERS = ("[已使用", "[兼容预留", "[暂未接入", "[兼容别名")
 
 
 def run(command: list[str], *, env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
@@ -98,12 +99,16 @@ def help_checks() -> int:
 
 def configuration_contract() -> int:
     values: dict[str, str] = {}
-    for raw_line in (ROOT / ".env.example").read_text(encoding="utf-8").splitlines():
+    annotations: dict[str, str] = {}
+    lines = (ROOT / ".env.example").read_text(encoding="utf-8").splitlines()
+    for index, raw_line in enumerate(lines):
         line = raw_line.strip()
         if not line or line.startswith("#") or "=" not in line:
             continue
         key, value = line.split("=", 1)
-        values[key.strip()] = value.strip()
+        key = key.strip()
+        values[key] = value.strip()
+        annotations[key] = lines[index - 1].strip() if index else ""
     missing = sorted(EXPECTED_EXAMPLE_KEYS - values.keys())
     if missing:
         raise RuntimeError(f".env.example is missing provider keys: {missing}")
@@ -113,6 +118,17 @@ def configuration_contract() -> int:
     )
     if nonempty_secrets:
         raise RuntimeError(f".env.example contains non-empty provider secrets: {nonempty_secrets}")
+    incomplete_annotations = sorted(
+        key for key, annotation in annotations.items()
+        if not annotation.startswith("# ")
+        or not any(marker in annotation for marker in CONFIG_ANNOTATION_MARKERS)
+        or "Skill：" not in annotation
+    )
+    if incomplete_annotations:
+        raise RuntimeError(
+            ".env.example variables need a Chinese status, purpose, and Skill annotation: "
+            f"{incomplete_annotations}"
+        )
     return 1
 
 
