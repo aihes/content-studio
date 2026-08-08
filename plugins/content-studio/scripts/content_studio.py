@@ -697,8 +697,9 @@ def setup_commands(profile: str) -> list[list[str]]:
         [bootstrap_python, "-m", "venv", str(RUNTIME_HOME / "python")],
         [str(python), "-m", "pip", "install", "--disable-pip-version-check", "--requirement", str(RUNTIME_SOURCE / "requirements-minimal.lock")],
     ]
-    if profile in {"media", "all", "server"}:
+    if profile in {"media", "all"}:
         commands.append([str(python), "-m", "pip", "install", "--disable-pip-version-check", "--requirement", str(RUNTIME_SOURCE / "requirements-media.lock")])
+    if profile in {"media", "all", "server"}:
         commands.append(["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund", "--prefix", str(RUNTIME_HOME)])
         if profile != "server":
             commands.append([str(RUNTIME_HOME / "node_modules" / ".bin" / "playwright"), "install", "chromium"])

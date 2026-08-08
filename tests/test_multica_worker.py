@@ -30,6 +30,10 @@ class MulticaWorkerTest(unittest.TestCase):
         self.assertEqual(client.MODES, runner.SERVER_EXECUTION_MODES)
         counts = {mode: list(client.MODES.values()).count(mode) for mode in set(client.MODES.values())}
         self.assertEqual(counts, {"native": 5, "host-connector": 10, "render-handoff": 6})
+        commands = runner.setup_commands("server")
+        self.assertFalse(any("requirements-media.lock" in part for command in commands for part in command))
+        self.assertTrue(any(command[:2] == ["npm", "ci"] for command in commands))
+        self.assertFalse(any(command[-2:] == ["install", "chromium"] for command in commands))
 
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory(prefix="content-studio-worker-test-")
