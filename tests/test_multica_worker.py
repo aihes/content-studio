@@ -106,6 +106,23 @@ class MulticaWorkerTest(unittest.TestCase):
         database = Path(os.environ["CONTENT_STUDIO_DB_PATH"]).read_bytes()
         self.assertNotIn(b"not-allowed", database)
 
+    def test_raw_provider_responses_are_pruned_before_artifact_listing(self) -> None:
+        output = Path(self.temp.name) / "provider-output"
+        (output / "logs").mkdir(parents=True)
+        (output / "logs" / "latest-response.json").write_text('{"signed_url":"secret"}', encoding="utf-8")
+        (output / "video.mp4").write_bytes(b"video")
+        self.worker.prune_private_output("seedance.generate", output)
+        self.assertFalse((output / "logs").exists())
+        self.assertTrue((output / "video.mp4").is_file())
+
+        (output / "request-payload.json").write_text('{"prompt":"private"}', encoding="utf-8")
+        (output / "query-final.json").write_text('{"url":"signed"}', encoding="utf-8")
+        (output / "bgm.mp3").write_bytes(b"audio")
+        self.worker.prune_private_output("music.generate", output)
+        self.assertFalse((output / "request-payload.json").exists())
+        self.assertFalse((output / "query-final.json").exists())
+        self.assertTrue((output / "bgm.mp3").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

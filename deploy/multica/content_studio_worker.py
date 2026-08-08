@@ -87,6 +87,11 @@ class Worker:
         "seedance.generate": {"prompt", "duration", "ratio", "resolution"},
         "tts.generate": {"text", "format", "mastering_preset"},
     }
+    PRIVATE_OUTPUTS = {
+        "music.generate": ("request-payload.json", "create-response.json", "query-final.json", "query-*.json"),
+        "seedance.generate": ("logs",),
+        "seed3d.generate": ("logs",),
+    }
 
     def __init__(self) -> None:
         self.job_root = Path(os.environ.get("CONTENT_STUDIO_JOB_ROOT", "/var/lib/content-studio/jobs")).resolve()
@@ -235,6 +240,7 @@ class Worker:
             env.setdefault("CONTENT_STUDIO_CONFIG_HOME", "/etc/content-studio")
             env.setdefault("CONTENT_STUDIO_RUNTIME_HOME", f"/opt/content-studio/runtime/{VERSION}")
             proc = subprocess.run(command, cwd=self.release_root, env=env, capture_output=True, text=True, timeout=1800, check=False)
+            self.prune_private_output(action, output)
             if proc.returncode:
                 raise WorkerError("action-failed", redact(proc.stderr or proc.stdout or "Action failed"), 500)
             self.artifacts(job_id)
@@ -343,6 +349,17 @@ class Worker:
             relative = path.relative_to(output).as_posix()
             files.append({"id": hashlib.sha256(relative.encode()).hexdigest()[:24], "path": relative, "size": size, "sha256": sha256(path)})
         return files
+
+    def prune_private_output(self, action: str, output: Path) -> None:
+        for pattern in self.PRIVATE_OUTPUTS.get(action, ()):
+            for candidate in output.glob(pattern):
+                resolved = candidate.resolve()
+                if output.resolve() not in resolved.parents:
+                    raise WorkerError("action-failed", "Private Provider output escaped the job directory", 500)
+                if candidate.is_dir() and not candidate.is_symlink():
+                    shutil.rmtree(candidate)
+                else:
+                    candidate.unlink(missing_ok=True)
 
     def public_job(self, row: sqlite3.Row) -> dict:
         files = self.artifacts(row["id"]) if row["status"] == "succeeded" else []
