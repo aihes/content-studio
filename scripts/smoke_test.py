@@ -392,6 +392,44 @@ def x_public_contract() -> int:
     if url != "https://x.com/example/status/123456" or tweet_id != "123456":
         raise RuntimeError("X public URL normalization failed")
 
+    from io import BytesIO
+    from unittest.mock import patch
+
+    # Never replace yt-dlp text with a different post from a partial batch.
+    with patch.object(module.urllib.request, "build_opener") as opener:
+        lookup = opener.return_value.open
+        lookup.return_value = BytesIO(b'{"tweets":[{"id":"999","text":"other"}]}')
+        options = {"api_key": "test", "base_url": "https://data.example/v1", "timeout": 10}
+        try:
+            module.fetch_twitterapi(tweet_id, url, **options)
+        except module.FetchFailure as exc:
+            if str(exc) != "twitterapi-empty-result":
+                raise
+        else:
+            raise RuntimeError("Unexpected fallback to an unrelated tweet")
+        if lookup.call_count != 1 or lookup.call_args.args[0].full_url != (
+            "https://data.example/v1/twitter/tweets?tweet_ids=123456"
+        ):
+            raise RuntimeError("Custom single-post endpoint was not respected")
+        handler = opener.call_args.args[0]
+        if handler.redirect_request(lookup.call_args.args[0], None, 302, "", {}, "https://other.example") is not None:
+            raise RuntimeError("Single-post lookup followed a redirect")
+        lookup.return_value = BytesIO(b'{"tweets":[{"id":"123456","text":"correct"}]}')
+        if module.fetch_twitterapi(tweet_id, url, **options)["content"]["text"] != "correct":
+            raise RuntimeError("Requested tweet was not normalized")
+
+    with (
+        patch.dict(os.environ, {"TWITTERAPI_IO_API_KEY": "test", "TWITTERAPI_IO_BASE_URL": module.DEFAULT_TWITTERAPI_BASE}),
+        patch.object(sys, "argv", [str(script), url, "--no-kitesurf"]),
+        patch.object(module, "fetch_ytdlp", return_value={"content": {"text": "kept"}}),
+        patch.object(module, "fetch_twitterapi", side_effect=module.FetchFailure("twitterapi-http-410")),
+        patch.object(module, "emit") as emit,
+    ):
+        module.main()
+        payload = emit.call_args.args[0]
+        if payload["content"]["text"] != "kept" or "--no-twitterapi" not in payload["attempts"][1]["hint"]:
+            raise RuntimeError("Discontinued lookup lost prior text or migration guidance")
+
     normalized = module.normalize_twitterapi(
         {
             "id": "123456",

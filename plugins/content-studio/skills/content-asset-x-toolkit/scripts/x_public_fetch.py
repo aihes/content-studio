@@ -192,6 +192,13 @@ def normalize_twitterapi(tweet: dict[str, Any], requested_url: str) -> dict[str,
     }
 
 
+class _NoLookupRedirect(urllib.request.HTTPRedirectHandler):
+    """Keep the one-call budget and API key on the configured endpoint."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 def fetch_twitterapi(
     tweet_id: str,
     requested_url: str,
@@ -201,7 +208,8 @@ def fetch_twitterapi(
     timeout: int,
 ) -> dict[str, Any]:
     parsed_base = urllib.parse.urlparse(base_url)
-    if parsed_base.scheme != "https" or not parsed_base.netloc:
+    if (parsed_base.scheme != "https" or not parsed_base.hostname
+            or parsed_base.username is not None or parsed_base.query or parsed_base.fragment):
         raise FetchFailure("twitterapi-invalid-base-url")
     endpoint = f"{base_url.rstrip('/')}/twitter/tweets?{urllib.parse.urlencode({'tweet_ids': tweet_id})}"
     request = urllib.request.Request(
@@ -209,7 +217,7 @@ def fetch_twitterapi(
         headers={"X-API-Key": api_key, "User-Agent": "content-studio-x-toolkit/0.3.0"},
     )
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
+        with urllib.request.build_opener(_NoLookupRedirect()).open(request, timeout=timeout) as response:
             payload = json.loads(response.read())
     except urllib.error.HTTPError as exc:
         raise FetchFailure(f"twitterapi-http-{exc.code}") from None
@@ -223,8 +231,6 @@ def fetch_twitterapi(
     if not isinstance(tweets, list):
         raise FetchFailure("twitterapi-invalid-response")
     tweet = next((item for item in tweets if isinstance(item, dict) and str(item.get("id")) == tweet_id), None)
-    if tweet is None:
-        tweet = next((item for item in tweets if isinstance(item, dict)), None)
     if tweet is None:
         raise FetchFailure("twitterapi-empty-result")
     return normalize_twitterapi(tweet, requested_url)
@@ -532,7 +538,13 @@ def main() -> int:
             source = "twitterapi.io"
             record_attempt(attempts, "twitterapi.io", "success")
         except FetchFailure as exc:
-            record_attempt(attempts, "twitterapi.io", "failed", error=str(exc))
+            hint = {}
+            if str(exc) == "twitterapi-http-410" and args.twitterapi_base_url.rstrip("/") == DEFAULT_TWITTERAPI_BASE:
+                hint["hint"] = (
+                    "TwitterAPI.io has shut down. Set TWITTERAPI_IO_BASE_URL and "
+                    "TWITTERAPI_IO_API_KEY together for a compatible service or use --no-twitterapi."
+                )
+            record_attempt(attempts, "twitterapi.io", "failed", error=str(exc), **hint)
 
     if has_text(content):
         record_attempt(attempts, "kitesurf", "skipped-not-needed")

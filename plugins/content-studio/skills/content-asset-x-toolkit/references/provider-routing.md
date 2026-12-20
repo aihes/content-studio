@@ -5,12 +5,18 @@ Read this before changing the single-post fallback order or enabling credentials
 ## Fixed order
 
 1. Run `yt-dlp` once with `--skip-download`, a bounded socket timeout, and zero retries.
-2. If `TWITTERAPI_IO_API_KEY` exists and the URL contains a numeric status ID, call TwitterAPI.io once.
+2. If `TWITTERAPI_IO_API_KEY` exists and the URL contains a numeric status ID, call the configured single-post API once.
 3. If no usable post text exists, use the installed `browser-kitesurf` helper once for token verification and once for the `content` Quick Action.
 
 Do not call Kitesurf after a prior layer has already returned usable text. Do not treat successful media metadata as proof that the complete post body was captured.
 
-## TwitterAPI.io
+## TwitterAPI.io-compatible lookup
+
+The original service has shut down (HTTP 410). To migrate, change both the
+HTTPS base URL and key together. Use a key issued by that host. Keep any
+existing custom URL if it already works. Use `--no-twitterapi` to skip this
+step without changing the other providers. Redirects and responses that
+omit the requested ID count as failed attempts.
 
 - Endpoint: `GET <TWITTERAPI_IO_BASE_URL>/twitter/tweets?tweet_ids=<ID>`.
 - Authentication: `X-API-Key` from `TWITTERAPI_IO_API_KEY`.
